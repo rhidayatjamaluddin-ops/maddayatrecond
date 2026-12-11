@@ -4,7 +4,17 @@
 .stockcard{padding:0;overflow:hidden;display:flex;flex-direction:column}.stockphoto{height:190px;background:linear-gradient(140deg,#eee7de,#f8f5ef);overflow:hidden}.stockphoto>img{width:100%;height:100%;object-fit:cover;display:block}.stockphoto .noimg{padding:22px;text-align:center}.noimg svg{width:100%;max-height:125px}.noimg small{display:block;color:#8d7974;font-size:12px}.stockbody{padding:17px;flex:1;display:flex;flex-direction:column}.stockbody h3{font-size:17px;min-height:42px;margin:8px 0 5px}.stockbody p{margin:7px 0}.stocktags{display:flex;justify-content:space-between;gap:8px;align-items:center}.status{font-size:11px;background:#f1e8de;padding:3px 6px;border-radius:4px}.stockprice{color:#781c35;font:bold 25px Georgia;margin:9px 0}.stockbtn{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}.stockbtn a,.stockbtn button{font-size:12px;padding:9px 12px}.outline-dark{background:#fff;color:#450d1d;border:1px solid #9e7f6a}.catalogtoolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0 20px}.catalogtoolbar label{display:flex;align-items:center;gap:8px;margin:0}.catalogtoolbar select{width:auto;padding:9px}.loadwrap{text-align:center;margin-top:25px}#detail{width:min(760px,94%);max-width:760px;max-height:90vh;overflow:auto}#detail h2{font-size:28px;margin-top:16px}.detail-photo{width:100%;height:290px;object-fit:contain;background:#160d12;border-radius:10px}.thumbrail{display:flex;overflow-x:auto;gap:7px;margin:9px 0}.thumbrail button{padding:2px;background:#fff;border:1px solid #ddd;flex:none}.thumbrail img{width:90px;height:60px;object-fit:cover}.noimg{text-align:center;padding:18px;background:#f7f2eb;border-radius:10px}#carSpecs{font-size:14px;line-height:1.6;white-space:normal}#carMeta{margin:10px 0}#detail .actions{margin:15px 0}#detail .actions a,#detail .actions button{margin:0}@media(max-width:700px){.stockphoto{height:170px}.stockbody{padding:13px}.stockbody h3{font-size:15px}.stockprice{font-size:21px}.detail-photo{height:230px}}
 .filters{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}.filters button{padding:12px 5px;font-size:13px}.modelgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.modelcard{padding:0;overflow:hidden;text-align:left;font:inherit;width:100%;display:block;transition:transform .15s,box-shadow .15s}.modelcard:hover{transform:translateY(-3px);box-shadow:0 6px 20px #450d1d20}.modelcard .stockphoto{height:auto;aspect-ratio:4/3}.modelbody{padding:15px}.modelbody h3{margin:0 0 5px}.modelbody strong{display:block;color:#781c35;margin-top:8px;font-size:15px}[hidden]{display:none!important}@media(max-width:900px){.filters{grid-template-columns:repeat(4,minmax(0,1fr))}.modelgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.filters{grid-template-columns:repeat(3,minmax(0,1fr))}.modelgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.modelbody{padding:12px}.modelbody h3{font-size:17px}.modelbody strong{font-size:13px}}</style>
 <link rel="stylesheet" href="assets/home.css">
-</head><body><header><div class="wrap top"><a class="brand" href="#utama" aria-label="Maddayat Recond — Utama"><span class="brand-logo"><img src="assets/maddayat-logo.png" width="4501" height="4501" alt="Maddayat — Loan &amp; Recond Car Specialist"></span></a><button class="menu" id="menu" aria-label="Menu utama" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button><nav id="nav"><a href="#utama">Utama</a><details><summary>Stok kereta</summary><div id="navcats"></div></details><a href="#panduan">Panduan kereta</a><a href="#tentang">Tentang kami</a><a href="#waranti">Servis &amp; waranti</a><a href="#testimoni">Testimoni</a><a href="#hubungi">Hubungi</a><a href="#kalkulator">Kalkulator loan &amp; OTR</a><a class="btn green" href="https://wa.me/60183496909">WhatsApp</a></nav></div></header>
+</head><body><header><div class="wrap top"><a class="brand" href="#utama" aria-label="Maddayat Recond — Utama"><span class="brand-logo"><img src="assets/maddayat-logo.png" width="4501" height="4501" alt="Maddayat — Loan &amp; Recond Car Specialist"></span></a><button class="menu" id="menu" aria-label="Menu utama" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button><nav id="nav"><a href="#utama">Utama</a><details><summary>Stok kereta</summary><div id="navcats"></div></details><a href="#panduan">Panduan kereta</a><a href="#tentang">Kenali Maddayat</a><a href="#waranti">Servis &amp; waranti</a><a href="#testimoni">Testimoni</a><a href="#hubungi">Hubungi</a><a href="#kalkulator">Kalkulator loan &amp; OTR</a><a class="btn green" href="https://wa.me/60183496909">WhatsApp</a></nav></div>
+  <nav class="quick-nav" aria-label="Pautan utama">
+    <a href="#utama">Utama</a>
+    <a href="#katalog">Kereta</a>
+    <a href="#lokasi-syarikat">Lokasi dan Syarikat</a>
+    <a href="#waranti">Waranti</a>
+    <a href="#testimoni">Testimoni</a>
+    <a href="#tentang">Kenali Maddayat</a>
+    <a href="#hubungi">Hubungi</a>
+  </nav>
+</header>
 <main>
 <section class="hero" id="utama">
   <div class="wrap hero-layout">
@@ -15,19 +25,31 @@
         <a class="btn" href="#katalog" id="view-stock">Lihat Kereta</a>
       </div>
     </div>
-    <div class="hero-poster">
-      <img src="assets/maddayat-recond-poster-hero.webp"
-        alt="Maddayat Recond. Kereta bergred tinggi dengan harga berpatutan. Waranti 8 tahun, tuntutan dan perbatuan tanpa had, serta bengkel panel seluruh Malaysia."
-        width="1536" height="1024" fetchpriority="high">
-    </div>
+    <picture class="hero-poster">
+      <source media="(min-width: 901px)" srcset="assets/maddayat-showroom-full.webp">
+      <img src="assets/maddayat-showroom-navy.webp"
+        alt="Ilustrasi Toyota Alphard putih dan Toyota Voxy hitam di showroom"
+        width="1086" height="1448" fetchpriority="high">
+    </picture>
   </div>
+  <ul class="hero-benefits">
+    <li>Loan approval <strong>sepantas 24 jam</strong></li>
+    <li>Warranty <strong>8 tahun</strong></li>
+    <li>Kereta <strong>gred tinggi</strong></li>
+    <li>Laporan auction <strong>original</strong></li>
+    <li>Harga <strong>berpatutan</strong></li>
+  </ul>
 </section>
 <section class="featured" id="servis" aria-labelledby="featured-title">
   <div class="wrap">
     <h2 id="featured-title">Servis Maddayat</h2>
     <div class="service-grid">
       <a class="service-card" href="https://wa.me/60183496909?text=Salam%20Maddayat%2C%20saya%20nak%20semak%20nilai%20trade-in%20kereta%20lama%20untuk%20tukar%20kereta%20baharu.">
-        <img src="assets/servis-trade-in.webp" alt="" width="1774" height="887" loading="lazy">
+        <span class="service-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/>
+          </svg>
+        </span>
         <div class="service-copy">
           <h3>Trade-in kereta lama</h3>
           <p>Tukar kereta lama untuk kereta baharu.</p>
@@ -35,7 +57,11 @@
         </div>
       </a>
       <a class="service-card" href="https://wa.me/60183496909?text=Salam%20Maddayat%2C%20saya%20nak%20tanya%20tentang%20pilihan%20markup%20loan%20dan%20tunai%20bila%20beli%20kereta.">
-        <img src="assets/servis-markup-loan.webp" alt="" width="1774" height="887" loading="lazy">
+        <span class="service-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h1m10 0h1"/>
+          </svg>
+        </span>
         <div class="service-copy">
           <h3>Markup loan</h3>
           <p>Beli kereta dan semak pilihan untuk dapat tunai.</p>
@@ -43,7 +69,11 @@
         </div>
       </a>
       <a class="service-card" href="https://wa.me/60183496909?text=Salam%20Maddayat%2C%20saya%20nak%20tanya%20tentang%20penghantaran%20kereta%20terus%20ke%20rumah.">
-        <img src="assets/servis-penghantaran.webp" alt="" width="1774" height="887" loading="lazy">
+        <span class="service-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 16V6h11v10m0-7h4l3 3v4h-3M3 16h2m4 0h5"/><circle cx="7" cy="16" r="2"/><circle cx="16" cy="16" r="2"/>
+          </svg>
+        </span>
         <div class="service-copy">
           <h3>Penghantaran kereta</h3>
           <p>Hantar kereta terus ke rumah.</p>
@@ -55,7 +85,182 @@
 </section>
 <section class="band alt" id="katalog"><div class="wrap"><div class="eyebrow">KATALOG MODEL</div><h2 id="catalogtitle">Pilih kereta anda</h2><p>Pilih jenama dan model. Lihat unit sebenar, harga dan spesifikasi selepas memilih model.</p><button id="backmodels" type="button" hidden>← Kembali ke pilihan model</button><p>Unit dan harga berdasarkan pricelist bertarikh 9 Disember 2026. Status dan harga akhir tertakluk kepada pengesahan sebelum tempahan.</p><input id="q" type="search" placeholder="Cari nama model" aria-label="Cari model"><div class="filters" id="filters"></div><div class="catalogtoolbar"><span id="results" class="muted">Memuatkan stok…</span><label>Susun ikut <select id="sort"><option value="default">Senarai pricelist</option><option value="newest">Tahun terbaru</option><option value="priceAsc" selected>Harga rendah ke tinggi</option><option value="priceDesc">Harga tinggi ke rendah</option></select></label></div><div class="grid" id="cars"></div><p class="loadwrap"><button type="button" id="more" hidden>Tunjuk lagi</button></p></div></section><section class="band alt"><div class="wrap grid"><div><div class="num" id="count"></div>Unit dengan harga dalam pricelist</div><div><div class="num">01</div>Semakan unit melalui WhatsApp</div><div><div class="num">A–Z</div>Panduan proses pembelian</div></div></section>
 <section class="band"><div class="wrap split"><div><div class="eyebrow">CARI UNIT IMPIAN</div><h2>Tak jumpa kereta yang anda cari?</h2><p>Beritahu model, tahun dan bajet pilihan. Maddayat boleh membantu menyemak pilihan unit.</p><a class="btn" href="https://wa.me/60183496909?text=Salam%20Maddayat%2C%20saya%20nak%20cari%20unit%20recond">Minta carian unit</a></div><form class="card" id="lead"><h3>Bantu saya pilih kereta</h3><label>Nama<input name="nama" required></label><label>Nombor WhatsApp<input name="telefon" type="tel" required></label><label>Model pilihan<input name="model" required></label><label>Bajet (RM)<input name="bajet" type="number" min="0"></label><button class="green">Hantar melalui WhatsApp</button><p class="muted">Maklumat dihantar hanya apabila anda meneruskan mesej WhatsApp.</p></form></div></section>
-<section class="band dark" id="waranti"><div class="wrap"><div class="eyebrow">SELEPAS PEMBELIAN</div><h2>Servis &amp; waranti</h2><div class="grid"><article class="card"><h3>Semakan perlindungan</h3><p>Ketahui komponen yang dilindungi, pengecualian dan tempoh waranti sebelum membeli.</p></article><article class="card"><h3>Persediaan unit</h3><p>Semak keadaan dan keperluan servis sebelum penyerahan.</p></article><article class="card"><h3>Sokongan selepas jualan</h3><p>Hubungi Maddayat untuk penerangan pakej dan prosedur tuntutan yang tersedia.</p></article></div><p class="muted">Terma, tempoh dan pakej sebenar tertakluk kepada pengesahan bertulis.</p></div></section>
+<section class="band dark" id="waranti"><div class="wrap"><div class="eyebrow">SELEPAS PEMBELIAN</div><h2>Servis &amp; waranti</h2><div class="grid"><article class="card"><h3>Semakan perlindungan</h3><p>Ketahui komponen yang dilindungi, pengecualian dan tempoh waranti sebelum membeli.</p></article><article class="card"><h3>Persediaan unit</h3><p>Semak keadaan dan keperluan servis sebelum penyerahan.</p></article><article class="card"><h3>Sokongan selepas jualan</h3><p>Hubungi Maddayat untuk penerangan pakej dan prosedur tuntutan yang tersedia.</p></article></div>
+  <div class="warranty-coverage">
+    <h3>EZCare Millennia Premier Warranty Plan</h3>
+    <figure class="warranty-poster">
+      <a href="assets/ezcare-millennia-premier.jpg" target="_blank" rel="noopener">
+        <img src="assets/ezcare-millennia-premier.jpg" width="828" height="1150" loading="lazy" decoding="async"
+          alt="Poster EZCare Millennia Premier dengan carta komponen yang dilindungi">
+        <span>Buka poster saiz penuh</span>
+      </a>
+    </figure>
+    <p>Pilih kategori untuk lihat komponen yang dilindungi dalam pelan ini.</p>
+    <div class="warranty-categories faq">
+      <details>
+        <summary>Enjin</summary>
+        <ul>
+          <li>Camshaft Intake</li>
+          <li>Camshaft Exhaust</li>
+          <li>Camshaft Sensor Intake</li>
+          <li>Connecting Rod</li>
+          <li>Crankshaft</li>
+          <li>Crankshaft Sensor</li>
+          <li>Cylinder Block</li>
+          <li>Cylinder Head</li>
+          <li>Eccentric Shaft</li>
+          <li>EGR Valve</li>
+          <li>Emission Control Air Pump</li>
+          <li>Engine Oil Level Sensor</li>
+          <li>Engine Vacuum Pump</li>
+          <li>Engine Variable Solenoid Valve</li>
+          <li>Exhaust Valve</li>
+          <li>Intake Manifold</li>
+          <li>Intake Valve</li>
+          <li>Knock Sensor</li>
+          <li>Nozzle</li>
+          <li>NOX Sensor</li>
+          <li>Oil Pressure Sensor</li>
+          <li>Oil Pump</li>
+          <li>Oxygen Sensor</li>
+          <li>Piston Set</li>
+          <li>Pressure Regulator Valve</li>
+          <li>Rocker Arm</li>
+          <li>Tappets</li>
+          <li>Throttle Body</li>
+          <li>Valvetronic Motor</li>
+          <li>Variable Cam Timing</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Transmisi</summary>
+        <ul>
+          <li>All Types of Solenoid Valve</li>
+          <li>Gearbox Control Module</li>
+          <li>Gear Oil Pump</li>
+          <li>Gear Set</li>
+          <li>Gear Shaft</li>
+          <li>Gear Speed Sensor</li>
+          <li>Mechatronic</li>
+          <li>Temperature Sensor</li>
+          <li>Torque Converter</li>
+          <li>Valve Body</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Sistem brek</summary>
+        <ul>
+          <li>ABS/ASC/DCS Control Unit</li>
+          <li>ABS/ASC/DCS Pump</li>
+          <li>Brake Booster</li>
+          <li>Brake Master Pump</li>
+          <li>Parking Brake Motor</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Sistem bahan api</summary>
+        <ul>
+          <li>Fuel Float</li>
+          <li>Fuel Injector</li>
+          <li>Fuel Pressure Pump (kecuali AdBlue Pump Assembly)</li>
+          <li>Fuel Pump</li>
+          <li>Fuel Regulator</li>
+          <li>Fuel Level Sensor</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Sistem pencucuhan</summary>
+        <ul>
+          <li>Ignition Coil</li>
+          <li>Starter Motor</li>
+        </ul>
+      </details>
+      <details>
+        <summary>ECU</summary>
+        <ul>
+          <li>Engine Control Unit</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Sistem stereng</summary>
+        <ul>
+          <li>Active Steering</li>
+          <li>Slip Ring</li>
+          <li>Steering Column</li>
+          <li>Steering Motor</li>
+          <li>Steering Motor Adjustment</li>
+          <li>Steering Pump</li>
+          <li>Steering Rack</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Turbo</summary>
+        <ul>
+          <li>Bearing Shaft</li>
+          <li>Control Air/Solenoid Valve</li>
+          <li>Pneumatic Control Cylinder</li>
+          <li>Turbine</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Supercharger</summary>
+        <ul>
+          <li>Phasing Gear</li>
+          <li>Supercharger Rotor</li>
+          <li>Supercharger Valve</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Sistem penyejukan</summary>
+        <ul>
+          <li>Coolant Temperature Sensor</li>
+          <li>Radiator Fan Motor</li>
+          <li>Water Pump</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Pacuan roda depan dan 4 roda</summary>
+        <ul>
+          <li>Rear Differential</li>
+          <li>Transfer Case</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Penyaman udara</summary>
+        <ul>
+          <li>Air-Cond Compressor</li>
+          <li>Air-Cond Temperature Sensor</li>
+          <li>Air-Cond Control Module</li>
+          <li>Auxiliary Fan Motor</li>
+          <li>Blower Motor</li>
+          <li>Stepper Motor</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Gandar belakang</summary>
+        <ul>
+          <li>Differential Case</li>
+          <li>Planetary Gear Set</li>
+          <li>Rear End Gear</li>
+          <li>Ring Gear</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Komponen elektrik</summary>
+        <ul>
+          <li>Alternator/Generator</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Kebocoran minyak besar (upah sahaja)</summary>
+        <ul>
+          <li>Kebocoran minyak yang memerlukan enjin atau transmisi ditanggalkan untuk pembaikan, seperti pada pengedap minyak flywheel dan torque converter.</li>
+        </ul>
+      </details>
+    </div>
+    <p class="muted">Hubungi EZCare di <a href="tel:+601300888287">1 300 88 8287</a> atau <a href="mailto:info@ezcare-warranty.com">info@ezcare-warranty.com</a>.</p>
+  </div>
+<p class="muted">Terma, tempoh dan pakej sebenar tertakluk kepada pengesahan bertulis.</p></div></section>
 <section class="band"><div class="wrap"><h2>Proses tempahan &amp; pembelian</h2><div class="grid" id="steps"></div></div></section>
 <section class="band alt"><div class="wrap"><h2>Sebelum kereta diserahkan</h2><div class="grid"><div class="card"><h3>01. Semak kondisi</h3><p>Laporan lelongan dan pemeriksaan fizikal.</p></div><div class="card"><h3>02. Persediaan</h3><p>Servis dan kerja kemasan mengikut persetujuan.</p></div><div class="card"><h3>03. Pendaftaran</h3><p>Pemeriksaan dan urusan pendaftaran yang berkaitan.</p></div><div class="card"><h3>04. Penyerahan</h3><p>Semak dokumen dan keadaan kereta bersama pelanggan.</p></div></div></div></section>
 <section class="band" id="panduan"><div class="wrap"><h2>Info penting sebelum membeli</h2><div class="grid"><article class="card"><h3>Laporan lelongan</h3><p>Semak gred, sejarah dan catatan kerosakan. Gred sahaja tidak menjamin kondisi semasa.</p></article><article class="card"><h3>Harga body vs OTR</h3><p>Minta pecahan insurans, cukai jalan, pendaftaran dan caj lain sebelum bersetuju.</p></article><article class="card"><h3>Pinjaman &amp; trade-in</h3><p>Bandingkan jumlah bayaran keseluruhan dan nilai kereta lama.</p></article></div></div></section>
@@ -122,8 +327,65 @@
     </ul>
   </div>
 </section>
-<section class="band" id="tentang"><div class="wrap"><h2>Kenapa pilih Maddayat?</h2><div class="grid"><div class="card"><h3>Pilihan mengikut keperluan</h3><p>Bandingkan model, bajet dan kegunaan harian.</p></div><div class="card"><h3>Penerangan harga</h3><p>Fahami pecahan kos sebelum membuat keputusan.</p></div><div class="card"><h3>Urusan pembelian</h3><p>Dapatkan panduan daripada pemilihan hingga penyerahan.</p></div></div></div></section>
-<section class="band dark" id="hubungi"><div class="wrap split"><div><h2>Jom bincang kereta impian anda.</h2><p>Hubungi Maddayat untuk semak stok, harga, trade-in atau atur temujanji showroom.</p><a class="btn green" href="https://wa.me/60183496909">WhatsApp 018-349 6909</a> <a class="btn outline" href="tel:+60183496909">Telefon</a></div><div><h3>Temujanji showroom</h3><p>Lokasi dan waktu temujanji boleh disahkan terus melalui WhatsApp.</p></div></div></section>
+<section class="band" id="tentang" aria-labelledby="tentang-title">
+  <div class="wrap about-maddayat">
+    <img class="about-portrait" src="assets/kenali-maddayat.webp" width="800" height="1000"
+      loading="lazy" decoding="async" alt="Potret Maddayat di showroom">
+    <div class="about-copy">
+      <h2 id="tentang-title">Kenali Maddayat</h2>
+      <p>Saya Maddayat. Saya bantu anda pilih kereta recond ikut bajet dan kegunaan, dari semak unit hingga atur penyerahan.</p>
+      <ul class="about-checks">
+        <li><strong>Semak unit sebenar.</strong> Minta gambar, spesifikasi, gred dan laporan lelongan bagi unit yang anda minat.</li>
+        <li><strong>Fahami kos sebelum tempah.</strong> Minta pecahan harga atas jalan, anggaran ansuran dan nilai trade-in jika ada.</li>
+        <li><strong>Ketahui sokongan selepas beli.</strong> Semak pelan waranti, komponen dilindungi dan pilihan penghantaran bagi unit pilihan anda.</li>
+      </ul>
+      <div class="actions">
+        <a class="btn" href="https://wa.me/60183496909?text=Salam%20Maddayat%2C%20saya%20nak%20semak%20unit%20dan%20harga%20atas%20jalan.">Tanya Maddayat di WhatsApp</a>
+        <a class="btn outline" href="#testimoni">Lihat video serahan</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band dark" id="hubungi">
+  <div class="wrap split">
+    <div>
+      <h2>Jom bincang kereta impian anda.</h2>
+      <p>Hubungi Maddayat untuk semak stok, harga, trade-in atau atur temujanji showroom.</p>
+      <a class="btn green" href="https://wa.me/60183496909">WhatsApp 018-349 6909</a>
+      <a class="btn outline" href="tel:+60183496909">Telefon</a>
+    </div>
+    <div id="lokasi-syarikat">
+      <h3>Lokasi dan Syarikat</h3>
+      <p>Lokasi kami berada di</p>
+      <ul class="showroom-locations">
+        <li>Bangi</li>
+        <li>Jalan Ampang</li>
+        <li>Damansara</li>
+        <li>Shah Alam</li>
+        <li>Butterworth</li>
+        <li>Kuala Terengganu</li>
+        <li>Kajang</li>
+        <li>Gombak</li>
+      </ul>
+      <a class="btn outline" href="https://wa.me/60183496909?text=Salam%20Maddayat%2C%20boleh%20kongsi%20lokasi%20showroom%20dan%20waktu%20temujanji%3F">Tanya lokasi showroom</a>
+    </div>
+  </div>
+  <div class="wrap showroom-partners">
+    <h3>Syarikat &amp; Rakan Kerjasama</h3>
+    <ul class="partner-logos">
+        <li><img src="assets/partners/sinar-group.webp" width="360" height="167" alt="Sinar Group" loading="lazy" decoding="async"></li>
+        <li><img src="assets/partners/sinar-auto.webp" width="360" height="174" alt="Sinar Auto" loading="lazy" decoding="async"></li>
+        <li><img src="assets/partners/wm-motorsports.webp" width="360" height="139" alt="WM Motorsports" loading="lazy" decoding="async"></li>
+        <li><img src="assets/partners/ecw-motorsports.webp" width="480" height="135" alt="ECW Motorsports" loading="lazy" decoding="async"></li>
+        <li><img src="assets/partners/bumi-muhibah-motors.webp" width="360" height="150" alt="Bumi Muhibah Motors" loading="lazy" decoding="async"></li>
+        <li><img src="assets/partners/pmsk.webp" width="360" height="106" alt="PMSK" loading="lazy" decoding="async"></li>
+        <li><img src="assets/partners/dtc-car-hub.webp" width="360" height="239" alt="DTC Car Hub" loading="lazy" decoding="async"></li>
+        <li><img src="assets/partners/dwi-dinars-automobil.webp" width="480" height="346" alt="DwiDinars Automobil" loading="lazy" decoding="async"></li>
+        <li><img src="assets/partners/ezcare-warranty.webp" width="480" height="267" alt="EZCare Warranty" loading="lazy" decoding="async"></li>
+        <li><img src="assets/partners/ezcare-transporter-stacked.webp" width="460" height="360" alt="EZCare Transporter" loading="lazy" decoding="async"></li>
+    </ul>
+  </div>
+</section>
 <section class="band faq"><div class="wrap"><h2>Soalan lazim</h2><details><summary>Adakah semua model dalam katalog ready stock?</summary><p>Tidak. Katalog ini ialah rujukan model. Hubungi kami untuk semakan unit sebenar.</p></details><details><summary>Boleh trade-in kereta lama?</summary><p>Hubungi Maddayat untuk semakan nilai dan baki pinjaman.</p></details><details><summary>Berapa deposit diperlukan?</summary><p>Jumlah bergantung pada harga, pembiayaan dan kelulusan bank.</p></details><details><summary>Bagaimana semak waranti?</summary><p>Minta terma bertulis bagi pakej yang ditawarkan untuk unit pilihan.</p></details></div></section></main><footer><div class="wrap"><strong>MADDAYAT RECOND</strong><p>Kereta recond premium • <a href="https://wa.me/60183496909">018-349 6909</a></p><small>V02 • Katalog pricelist 9 Dis 2026. Stok tertakluk pengesahan.</small></div></footer><a class="btn green wa" href="https://wa.me/60183496909">WhatsApp Maddayat</a><dialog id="detail"><button id="close" type="button">Tutup</button><h2 id="dt"></h2><p id="dd"></p><div id="photobox"></div><div id="carMeta" class="muted"></div><p id="carSpecs"></p><div class="actions"><a id="drivePictures" class="btn outline-dark" target="_blank" rel="noopener">Lihat semua gambar Stock No</a><button id="fromCar" type="button">Kira loan unit ini</button></div><p class="muted">Status, kondisi dan harga akhir mesti disahkan sebelum bayaran.</p><a class="btn green" id="dw">Semak unit &amp; harga</a></dialog>
 <script>
 document.querySelectorAll('.delivery-play').forEach(button => {
