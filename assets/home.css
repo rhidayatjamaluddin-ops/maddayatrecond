@@ -130,6 +130,41 @@ header {
   background: linear-gradient(116deg, #09277a 0%, #0b3cae 47%, #ffda24 47% 47.45%, transparent 47.45%);
 }
 
+.hero-contact {
+  position: absolute;
+  right: clamp(14px, 4vw, 64px);
+  bottom: clamp(12px, 2vw, 28px);
+  z-index: 1;
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.hero-contact img {
+  display: block;
+  width: clamp(60px, 8vw, 105px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 25%;
+  border: 2px solid #ffda24;
+  border-radius: 50%;
+}
+
+.hero-contact span {
+  padding: 6px 10px;
+  border: 1px solid #ffda24;
+  border-radius: 999px;
+  background: #09277a;
+  font-size: clamp(11px, 2.8vw, 14px);
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.hero-contact:hover span { background: #092057; }
+
 .hero-benefits {
   position: absolute;
   top: clamp(16px, 2.6vw, 38px);
