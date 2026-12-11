@@ -84,7 +84,7 @@ header {
   padding: clamp(12px, 2.4vw, 34px) 0 clamp(24px, 4vw, 44px);
   overflow: hidden;
   text-align: center;
-  background: #32040e;
+  background: radial-gradient(ellipse at 75% 35%, #681b22 0%, #33050e 58%, #210a12 100%);
 }
 
 .hero h1 {
@@ -98,51 +98,69 @@ header {
 
 .hero h1 span { display: block; color: #ffd321; }
 
-.hero .hero-intro {
-  margin: .7rem 12px 0;
-  color: #fff3e5;
-  font-size: clamp(14px, 3.05vw, 26px);
-  font-weight: 650;
-  line-height: 1.2;
+.hero-layout {
+  display: grid;
+  justify-items: center;
+  gap: clamp(24px, 4vw, 56px);
 }
 
-.hero-photo {
+.hero-poster {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 560px);
+}
+
+.hero-poster::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -12px;
+  background: url("maddayat-recond-poster-hero.webp") center / 100% 100% no-repeat;
+  filter: blur(18px);
+  opacity: .65;
+}
+
+.hero-poster img {
   display: block;
-  width: min(100%, 1190px);
+  width: 100%;
   height: auto;
-  margin: 0 auto;
-  mask-image: linear-gradient(to bottom, transparent, black 12%, black 92%, transparent);
+  mask-image:
+    linear-gradient(to right, transparent, black 1%, black 99%, transparent),
+    linear-gradient(to bottom, transparent, black .6%, black 99%, transparent);
+  mask-composite: intersect;
 }
 
 .hero-links {
-  position: relative;
-  width: min(87%, 760px);
-  margin: -6px auto 0;
+  width: min(100%, 380px);
+  margin: clamp(16px, 2.2vw, 26px) auto 0;
   display: grid;
-  justify-items: center;
-  gap: 9px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
 }
 
-.hero-stock {
-  width: 100%;
-  padding: clamp(9px, 1.5vw, 17px) 8px;
+.hero-links .btn {
+  display: grid;
+  min-height: 46px;
+  place-items: center;
+  padding: 10px 8px;
   color: #28030b;
   background: linear-gradient(#ffdf39, #ffc700);
   border: 1px solid #ffe36b;
-  border-radius: clamp(8px, 1.4vw, 16px);
-  font: 900 clamp(20px, 5vw, 43px)/1.13 system-ui, sans-serif;
+  border-radius: 9px;
+  font-size: clamp(14px, 2vw, 18px);
+  line-height: 1.2;
 }
 
-.hero-stock:hover { background: #ffe057; }
+.hero-links .btn:hover { background: #ffe057; }
 
-.hero-contact, .trade-link {
-  font-weight: 750;
-  text-decoration-color: #f9c500;
-  text-decoration-thickness: 2px;
-  text-underline-offset: .27em;
+@media (min-width: 901px) {
+  .hero-layout {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+  }
+
+  .hero-copy h1 { font-size: clamp(64px, 7.5vw, 104px); }
 }
-
-.hero-contact { font-size: clamp(16px, 3vw, 25px); }
 
 .featured {
   padding: clamp(16px, 3vw, 34px) 0 clamp(20px, 3.4vw, 36px);
@@ -166,41 +184,67 @@ header {
   background: linear-gradient(90deg, #f1b800, transparent);
 }
 
-.featured-cars {
+.service-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(8px, 1.5vw, 16px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.8vw, 20px);
 }
 
-.featured-car {
+.service-card {
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
-  border-radius: clamp(7px, 1.4vw, 15px);
-  background: var(--burgundy-card);
   border: 1px solid var(--gold-border);
+  border-radius: 12px;
+  background: var(--burgundy-card);
   text-decoration: none;
 }
 
-.featured-car img {
+.service-card:hover { background: #59152c; }
+
+.service-card img {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 2 / 1;
   object-fit: cover;
-  object-position: center 56%;
 }
 
-.featured-car span {
-  display: block;
-  padding: 6px clamp(8px, 2vw, 20px) 9px;
-  font: 900 clamp(15px, 3.2vw, 29px)/1.12 system-ui, sans-serif;
+.service-copy {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px 16px;
 }
 
-.featured-car:hover { background: #64152d; }
+.service-copy h3 { margin: 0; }
 
-.trade-link {
-  display: table;
-  margin: 12px auto 0;
-  font-size: clamp(15px, 3vw, 25px);
+.service-copy p {
+  margin: 5px 0 12px;
+  color: var(--burgundy-muted);
+}
+
+.service-action {
+  margin-top: auto;
+  color: var(--gold-text);
+  font-size: .9rem;
+  font-weight: 750;
+}
+
+.service-card:hover .service-action { text-decoration: underline; }
+
+@media (max-width: 640px) {
+  .service-grid { gap: 6px; }
+  .service-card { border-radius: 7px; }
+  .service-copy { padding: 7px 5px 8px; }
+  .service-copy h3 { font-size: clamp(12px, 3.4vw, 17px); overflow-wrap: anywhere; }
+  .service-copy p { margin: 5px 0 8px; }
+  .service-copy p,
+  .service-action {
+    font-size: clamp(11px, 2.85vw, 14px);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
 }
 
 :root {

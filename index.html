@@ -7,28 +7,50 @@
 </head><body><header><div class="wrap top"><a class="brand" href="#utama" aria-label="Maddayat Recond — Utama"><span class="brand-logo"><img src="assets/maddayat-logo.png" width="4501" height="4501" alt="Maddayat — Loan &amp; Recond Car Specialist"></span></a><button class="menu" id="menu" aria-label="Menu utama" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button><nav id="nav"><a href="#utama">Utama</a><details><summary>Stok kereta</summary><div id="navcats"></div></details><a href="#panduan">Panduan kereta</a><a href="#tentang">Tentang kami</a><a href="#waranti">Servis &amp; waranti</a><a href="#testimoni">Testimoni</a><a href="#hubungi">Hubungi</a><a href="#kalkulator">Kalkulator loan &amp; OTR</a><a class="btn green" href="https://wa.me/60183496909">WhatsApp</a></nav></div></header>
 <main>
 <section class="hero" id="utama">
-  <h1>Cari kereta <span>recond idaman?</span></h1>
-  <p class="hero-intro">Pilihan MPV, SUV dan kereta premium.</p>
-  <img class="hero-photo" src="assets/recond-showroom.webp" alt="Ilustrasi Toyota Alphard putih dan Toyota Voxy hitam di bilik pameran" width="1774" height="887" fetchpriority="high">
-  <div class="hero-links">
-    <a class="btn hero-stock" href="#katalog" id="view-stock">Lihat Stok Recond</a>
-    <a class="hero-contact" href="https://wa.me/60183496909?text=Salam%20Maddayat%2C%20saya%20nak%20tanya%20tentang%20kereta%20recond.">Tanya Maddayat</a>
+  <div class="wrap hero-layout">
+    <div class="hero-copy">
+      <h1>Cari kereta <span>recond idaman?</span></h1>
+      <div class="hero-links">
+        <a class="btn" href="https://wa.me/60183496909?text=Salam%20Maddayat%2C%20saya%20nak%20set%20temujanji%20untuk%20lihat%20kereta.">Set Temujanji</a>
+        <a class="btn" href="#katalog" id="view-stock">Lihat Kereta</a>
+      </div>
+    </div>
+    <div class="hero-poster">
+      <img src="assets/maddayat-recond-poster-hero.webp"
+        alt="Maddayat Recond. Kereta bergred tinggi dengan harga berpatutan. Waranti 8 tahun, tuntutan dan perbatuan tanpa had, serta bengkel panel seluruh Malaysia."
+        width="1536" height="1024" fetchpriority="high">
+    </div>
   </div>
 </section>
-<section class="featured" aria-labelledby="featured-title">
+<section class="featured" id="servis" aria-labelledby="featured-title">
   <div class="wrap">
-    <h2 id="featured-title">Pilihan Kereta Recond</h2>
-    <div class="featured-cars">
-      <a class="featured-car" href="#katalog" data-brand="Toyota" data-model="Voxy">
-        <img src="assets/toyota-voxy.webp" alt="" width="1536" height="1024">
-        <span>Toyota Voxy</span>
+    <h2 id="featured-title">Servis Maddayat</h2>
+    <div class="service-grid">
+      <a class="service-card" href="https://wa.me/60183496909?text=Salam%20Maddayat%2C%20saya%20nak%20semak%20nilai%20trade-in%20kereta%20lama%20untuk%20tukar%20kereta%20baharu.">
+        <img src="assets/servis-trade-in.webp" alt="" width="1774" height="887" loading="lazy">
+        <div class="service-copy">
+          <h3>Trade-in kereta lama</h3>
+          <p>Tukar kereta lama untuk kereta baharu.</p>
+          <span class="service-action">Tanya di WhatsApp <span aria-hidden="true">→</span></span>
+        </div>
       </a>
-      <a class="featured-car" href="#katalog" data-brand="Honda" data-model="MPV Honda" data-query="Stepwagon">
-        <img src="assets/honda-stepwagon.webp" alt="" width="1536" height="1024">
-        <span>Honda Stepwagon</span>
+      <a class="service-card" href="https://wa.me/60183496909?text=Salam%20Maddayat%2C%20saya%20nak%20tanya%20tentang%20pilihan%20markup%20loan%20dan%20tunai%20bila%20beli%20kereta.">
+        <img src="assets/servis-markup-loan.webp" alt="" width="1774" height="887" loading="lazy">
+        <div class="service-copy">
+          <h3>Markup loan</h3>
+          <p>Beli kereta dan semak pilihan untuk dapat tunai.</p>
+          <span class="service-action">Tanya di WhatsApp <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <a class="service-card" href="https://wa.me/60183496909?text=Salam%20Maddayat%2C%20saya%20nak%20tanya%20tentang%20penghantaran%20kereta%20terus%20ke%20rumah.">
+        <img src="assets/servis-penghantaran.webp" alt="" width="1774" height="887" loading="lazy">
+        <div class="service-copy">
+          <h3>Penghantaran kereta</h3>
+          <p>Hantar kereta terus ke rumah.</p>
+          <span class="service-action">Tanya di WhatsApp <span aria-hidden="true">→</span></span>
+        </div>
       </a>
     </div>
-    <a class="trade-link" href="https://wa.me/60183496909?text=Salam%20Maddayat%2C%20saya%20nak%20tanya%20tentang%20servis%20tukar%20beli.">Servis Tukar Beli</a>
   </div>
 </section>
 <section class="band alt" id="katalog"><div class="wrap"><div class="eyebrow">KATALOG MODEL</div><h2 id="catalogtitle">Pilih kereta anda</h2><p>Pilih jenama dan model. Lihat unit sebenar, harga dan spesifikasi selepas memilih model.</p><button id="backmodels" type="button" hidden>← Kembali ke pilihan model</button><p>Unit dan harga berdasarkan pricelist bertarikh 9 Disember 2026. Status dan harga akhir tertakluk kepada pengesahan sebelum tempahan.</p><input id="q" type="search" placeholder="Cari nama model" aria-label="Cari model"><div class="filters" id="filters"></div><div class="catalogtoolbar"><span id="results" class="muted">Memuatkan stok…</span><label>Susun ikut <select id="sort"><option value="default">Senarai pricelist</option><option value="newest">Tahun terbaru</option><option value="priceAsc" selected>Harga rendah ke tinggi</option><option value="priceDesc">Harga tinggi ke rendah</option></select></label></div><div class="grid" id="cars"></div><p class="loadwrap"><button type="button" id="more" hidden>Tunjuk lagi</button></p></div></section><section class="band alt"><div class="wrap grid"><div><div class="num" id="count"></div>Unit dengan harga dalam pricelist</div><div><div class="num">01</div>Semakan unit melalui WhatsApp</div><div><div class="num">A–Z</div>Panduan proses pembelian</div></div></section>
@@ -138,16 +160,6 @@ function navBrands(){$('navcats').replaceChildren();cats.forEach(c=>{const a=doc
 $('view-stock').addEventListener('click', () => {
   $('q').value = '';
   choose('Semua');
-});
-document.querySelectorAll('.featured-car').forEach(link => {
-  link.addEventListener('click', () => {
-    const { brand, model, query = '' } = link.dataset;
-    cat = brand;
-    selectedModel = model;
-    $('q').value = query;
-    shown = 30;
-    if (STOCK.length) render();
-  });
 });
 $('q').oninput=()=>{selectedModel='';shown=30;render()};$('backmodels').onclick=()=>{selectedModel='';shown=30;render()};$('more').onclick=()=>{shown+=30;render()};
 $('sort').onchange=e=>{sortOrder=e.target.value;shown=30;render()};$('close').onclick=()=>$('detail').close();
