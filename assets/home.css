@@ -1,0 +1,304 @@
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("barlow-condensed-bold-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 900;
+  font-display: swap;
+}
+
+header {
+  background: #33050e;
+  border-color: #681b22;
+}
+
+.top {
+  position: relative;
+  min-height: 66px;
+}
+
+.brand {
+  display: block;
+  width: clamp(174px, 28vw, 246px);
+  padding: 3px;
+}
+
+.brand-logo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 3401 / 779;
+}
+
+/* Keep the original letterforms and warm their color for the burgundy header. */
+.brand-logo img {
+  position: absolute;
+  width: 132.34%;
+  max-width: none;
+  height: auto;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50.22%, -49.82%);
+  filter: hue-rotate(15deg) saturate(1.18) brightness(1.12)
+    drop-shadow(0 0 .7px #ffdc76) drop-shadow(0 0 .55px #ffce35);
+}
+
+.menu {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 9px;
+  place-content: center;
+  gap: 5px;
+  background: transparent;
+  color: white;
+}
+
+.menu span {
+  display: block;
+  width: 25px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+#nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 18px;
+  left: auto;
+  width: min(295px, calc(100% - 36px));
+  max-height: calc(100dvh - 72px);
+  overflow: auto;
+  padding: 18px;
+  border: 1px solid #793641;
+  border-radius: 0 0 12px 12px;
+  background: #33050e;
+  box-shadow: 0 12px 32px #17000670;
+}
+
+#nav.open { display: grid; }
+#nav details div { position: static; margin-top: 8px; }
+
+.hero {
+  padding: clamp(12px, 2.4vw, 34px) 0 clamp(24px, 4vw, 44px);
+  overflow: hidden;
+  text-align: center;
+  background: #32040e;
+}
+
+.hero h1 {
+  margin: 0;
+  padding-inline: 10px;
+  color: #fff;
+  font: italic 900 clamp(36px, 11.6vw, 104px)/.88 "Barlow Condensed", "Arial Narrow", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -.015em;
+}
+
+.hero h1 span { display: block; color: #ffd321; }
+
+.hero .hero-intro {
+  margin: .7rem 12px 0;
+  color: #fff3e5;
+  font-size: clamp(14px, 3.05vw, 26px);
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.hero-photo {
+  display: block;
+  width: min(100%, 1190px);
+  height: auto;
+  margin: 0 auto;
+  mask-image: linear-gradient(to bottom, transparent, black 12%, black 92%, transparent);
+}
+
+.hero-links {
+  position: relative;
+  width: min(87%, 760px);
+  margin: -6px auto 0;
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+}
+
+.hero-stock {
+  width: 100%;
+  padding: clamp(9px, 1.5vw, 17px) 8px;
+  color: #28030b;
+  background: linear-gradient(#ffdf39, #ffc700);
+  border: 1px solid #ffe36b;
+  border-radius: clamp(8px, 1.4vw, 16px);
+  font: 900 clamp(20px, 5vw, 43px)/1.13 system-ui, sans-serif;
+}
+
+.hero-stock:hover { background: #ffe057; }
+
+.hero-contact, .trade-link {
+  font-weight: 750;
+  text-decoration-color: #f9c500;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .27em;
+}
+
+.hero-contact { font-size: clamp(16px, 3vw, 25px); }
+
+.featured {
+  padding: clamp(16px, 3vw, 34px) 0 clamp(20px, 3.4vw, 36px);
+  color: var(--burgundy-text);
+}
+
+.featured .wrap { max-width: 1000px; }
+
+.featured h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: clamp(12px, 2vw, 20px);
+  font: italic 900 clamp(24px, 5.1vw, 48px)/1 system-ui, sans-serif;
+}
+
+.featured h2::after {
+  content: "";
+  width: clamp(28px, 14vw, 145px);
+  height: 3px;
+  background: linear-gradient(90deg, #f1b800, transparent);
+}
+
+.featured-cars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 1.5vw, 16px);
+}
+
+.featured-car {
+  overflow: hidden;
+  border-radius: clamp(7px, 1.4vw, 15px);
+  background: var(--burgundy-card);
+  border: 1px solid var(--gold-border);
+  text-decoration: none;
+}
+
+.featured-car img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  object-position: center 56%;
+}
+
+.featured-car span {
+  display: block;
+  padding: 6px clamp(8px, 2vw, 20px) 9px;
+  font: 900 clamp(15px, 3.2vw, 29px)/1.12 system-ui, sans-serif;
+}
+
+.featured-car:hover { background: #64152d; }
+
+.trade-link {
+  display: table;
+  margin: 12px auto 0;
+  font-size: clamp(15px, 3vw, 25px);
+}
+
+:root {
+  --burgundy-base: #230810;
+  --burgundy-card: #3d0d1e;
+  --burgundy-field: #2d0b16;
+  --burgundy-text: #fff6ee;
+  --burgundy-muted: #e4cbd1;
+  --gold-text: #ffda77;
+  --gold-border: #9b6d42;
+  --gold-grain: repeating-linear-gradient(
+    135deg,
+    transparent 0 20px,
+    #dba95412 20px 21px,
+    transparent 21px 42px
+  );
+}
+
+body {
+  color-scheme: dark;
+  background: var(--burgundy-base);
+  color: var(--burgundy-text);
+}
+
+main > .featured,
+main > .band {
+  background:
+    radial-gradient(ellipse at 95% 0%, #77304655, transparent 48%),
+    var(--gold-grain),
+    linear-gradient(125deg, #420b1d, #230810 72%);
+  border-top: 1px solid #9b6d426b;
+}
+
+main > .band.alt {
+  background:
+    radial-gradient(ellipse at 12% 4%, #85523335, transparent 52%),
+    var(--gold-grain),
+    linear-gradient(145deg, #501629, #2b0a15 76%);
+}
+
+.card,
+.faq details,
+dialog {
+  background: var(--burgundy-card);
+  color: var(--burgundy-text);
+  border-color: var(--gold-border);
+}
+
+.card p,
+.muted,
+.dark .muted {
+  color: var(--burgundy-muted);
+}
+
+.eyebrow,
+.num,
+.tag,
+.stockprice,
+.modelbody strong,
+output {
+  color: var(--gold-text);
+}
+
+input,
+select,
+textarea,
+.filters button,
+.outline-dark {
+  background: var(--burgundy-field);
+  color: var(--burgundy-text);
+  border-color: var(--gold-border);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--burgundy-muted);
+}
+
+.filters button.active {
+  background: #f5cf75;
+  color: var(--burgundy-base);
+}
+
+.status {
+  background: #59263a;
+  color: #fff0d4;
+}
+
+.stockphoto,
+.noimg,
+.thumbrail button {
+  background: #280a14;
+  border-color: var(--gold-border);
+}
+
+.noimg small { color: var(--burgundy-muted); }
+
+:focus-visible {
+  outline: 2px solid var(--gold-text);
+  outline-offset: 3px;
+}
