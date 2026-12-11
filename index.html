@@ -84,7 +84,129 @@
   </div>
 </section>
 <section class="band alt" id="katalog"><div class="wrap"><div class="eyebrow">KATALOG MODEL</div><h2 id="catalogtitle">Pilih kereta anda</h2><p>Pilih jenama dan model. Lihat unit sebenar, harga dan spesifikasi selepas memilih model.</p><button id="backmodels" type="button" hidden>← Kembali ke pilihan model</button><p>Unit dan harga berdasarkan pricelist bertarikh 9 Disember 2026. Status dan harga akhir tertakluk kepada pengesahan sebelum tempahan.</p><input id="q" type="search" placeholder="Cari nama model" aria-label="Cari model"><div class="filters" id="filters"></div><div class="catalogtoolbar"><span id="results" class="muted">Memuatkan stok…</span><label>Susun ikut <select id="sort"><option value="default">Senarai pricelist</option><option value="newest">Tahun terbaru</option><option value="priceAsc" selected>Harga rendah ke tinggi</option><option value="priceDesc">Harga tinggi ke rendah</option></select></label></div><div class="grid" id="cars"></div><p class="loadwrap"><button type="button" id="more" hidden>Tunjuk lagi</button></p></div></section>
-<section class="band" id="cari-unit"><div class="wrap split"><div><div class="eyebrow">CARI UNIT IMPIAN</div><h2>Tak jumpa kereta yang anda cari?</h2><p>Beritahu model, tahun dan bajet pilihan. Maddayat boleh membantu menyemak pilihan unit.</p><a class="btn" href="https://wa.me/60183496909?text=Salam%20Maddayat%2C%20saya%20nak%20cari%20unit%20recond">Minta carian unit</a></div><form class="card" id="lead"><h3>Bantu saya pilih kereta</h3><label>Nama<input name="nama" required></label><label>Nombor WhatsApp<input name="telefon" type="tel" required></label><label>Model pilihan<input name="model" required></label><label>Bajet (RM)<input name="bajet" type="number" min="0"></label><button class="green">Hantar melalui WhatsApp</button><p class="muted">Maklumat dihantar hanya apabila anda meneruskan mesej WhatsApp.</p></form></div></section><section class="band dark" id="waranti"><div class="wrap"><div class="eyebrow">SELEPAS PEMBELIAN</div><h2>Servis &amp; waranti</h2><div class="grid"><article class="card"><h3>Semakan perlindungan</h3><p>Ketahui komponen yang dilindungi, pengecualian dan tempoh waranti sebelum membeli.</p></article><article class="card"><h3>Persediaan unit</h3><p>Semak keadaan dan keperluan servis sebelum penyerahan.</p></article><article class="card"><h3>Sokongan selepas jualan</h3><p>Hubungi Maddayat untuk penerangan pakej dan prosedur tuntutan yang tersedia.</p></article></div>
+<section class="band" id="cari-unit"><div class="wrap split"><div><div class="eyebrow">CARI UNIT IMPIAN</div><h2>Tak jumpa kereta yang anda cari?</h2><p>Beritahu model, tahun dan bajet pilihan. Maddayat boleh membantu menyemak pilihan unit.</p><a class="btn" href="https://wa.me/60183496909?text=Salam%20Maddayat%2C%20saya%20nak%20cari%20unit%20recond">Minta carian unit</a></div><form class="card" id="lead"><h3>Bantu saya pilih kereta</h3><label>Nama<input name="nama" required></label><label>Nombor WhatsApp<input name="telefon" type="tel" required></label><label>Model pilihan<input name="model" required></label><label>Bajet (RM)<input name="bajet" type="number" min="0"></label><button class="green">Hantar melalui WhatsApp</button><p class="muted">Maklumat dihantar hanya apabila anda meneruskan mesej WhatsApp.</p></form></div></section>
+<section class="band" id="kalkulator"><div class="wrap"><h2>Kalkulator loan &amp; OTR</h2><p>Masukkan anggaran kos sebenar daripada sebut harga anda.</p><div class="grid"><div class="card"><h3>Harga atas jalan (OTR)</h3><div class="fields"><label>Harga body (RM)<input id="bodyprice" type="number" min="0" value="150000"></label><label>Insurans (RM)<input id="insurance" type="number" min="0" value="0"></label><label>Cukai jalan (RM)<input id="tax" type="number" min="0" value="0"></label><label>Pendaftaran / caj lain (RM)<input id="fee" type="number" min="0" value="0"></label></div><output id="otr"></output><button id="useotr">Guna jumlah OTR untuk loan</button><p class="muted">Kos tambahan bermula pada RM0 untuk diisi sendiri, bukan bermaksud percuma.</p></div><div class="card"><h3>Anggaran ansuran</h3><div class="fields"><label>Harga pembiayaan (RM)<input id="price" type="number" min="0" value="150000"></label><label>Deposit (RM)<input id="deposit" type="number" min="0" value="15000"></label><label>Kadar rata setahun (%)<input id="rate" type="number" min="0" step=".1" value="3"></label><label>Tempoh (tahun)<select id="years"><option>5</option><option>7</option><option selected>9</option></select></label></div><output id="monthly" aria-live="polite"></output><p id="total"></p><p class="muted">Ilustrasi kadar rata sahaja, bukan sebut harga atau kelulusan bank. Kaedah pembiayaan sebenar mungkin berbeza.</p><a class="btn green" id="quote" href="https://wa.me/60183496909">Tanya sebut harga</a></div></div></div></section>
+<section class="band" id="tentang" aria-labelledby="tentang-title">
+  <div class="wrap about-maddayat">
+    <img class="about-portrait" src="assets/kenali-maddayat.webp" width="800" height="1000"
+      loading="lazy" decoding="async" alt="Potret Maddayat di showroom">
+    <div class="about-copy">
+      <h2 id="tentang-title">Kenali Maddayat</h2>
+      <p>Saya Maddayat. Saya bantu anda pilih kereta recond ikut bajet dan kegunaan, dari semak unit hingga atur penyerahan.</p>
+      <ul class="about-checks">
+        <li><strong>Semak unit sebenar.</strong> Minta gambar, spesifikasi, gred dan laporan lelongan bagi unit yang anda minat.</li>
+        <li><strong>Fahami kos sebelum tempah.</strong> Minta pecahan harga atas jalan, anggaran ansuran dan nilai trade-in jika ada.</li>
+        <li><strong>Ketahui sokongan selepas beli.</strong> Semak pelan waranti, komponen dilindungi dan pilihan penghantaran bagi unit pilihan anda.</li>
+      </ul>
+      <div class="actions">
+        <a class="btn" href="https://wa.me/60183496909?text=Salam%20Maddayat%2C%20saya%20nak%20semak%20unit%20dan%20harga%20atas%20jalan.">Tanya Maddayat di WhatsApp</a>
+        <a class="btn outline" href="#testimoni">Lihat video serahan</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band faq"><div class="wrap"><h2>Soalan lazim</h2><details><summary>Adakah semua model dalam katalog ready stock?</summary><p>Tidak. Katalog ini ialah rujukan model. Hubungi kami untuk semakan unit sebenar.</p></details><details><summary>Boleh trade-in kereta lama?</summary><p>Hubungi Maddayat untuk semakan nilai dan baki pinjaman.</p></details><details><summary>Berapa deposit diperlukan?</summary><p>Jumlah bergantung pada harga, pembiayaan dan kelulusan bank.</p></details><details><summary>Bagaimana semak waranti?</summary><p>Minta terma bertulis bagi pakej yang ditawarkan untuk unit pilihan.</p></details></div></section><section class="band dark" id="hubungi">
+  <div class="wrap split">
+    <div>
+      <h2>Jom bincang kereta impian anda.</h2>
+      <p>Hubungi Maddayat untuk semak stok, harga, trade-in atau atur temujanji showroom.</p>
+      <a class="btn green" href="https://wa.me/60183496909">WhatsApp 018-349 6909</a>
+      <a class="btn outline" href="tel:+60183496909">Telefon</a>
+    </div>
+    <div id="lokasi-syarikat">
+      <h3>Lokasi dan Syarikat</h3>
+      <p>Lokasi kami berada di</p>
+      <ul class="showroom-locations">
+        <li>Bangi</li>
+        <li>Jalan Ampang</li>
+        <li>Damansara</li>
+        <li>Shah Alam</li>
+        <li>Butterworth</li>
+        <li>Kuala Terengganu</li>
+        <li>Kajang</li>
+        <li>Gombak</li>
+      </ul>
+      <a class="btn outline" href="https://wa.me/60183496909?text=Salam%20Maddayat%2C%20boleh%20kongsi%20lokasi%20showroom%20dan%20waktu%20temujanji%3F">Tanya lokasi showroom</a>
+    </div>
+  </div>
+  <div class="wrap showroom-partners">
+    <h3>Syarikat &amp; Rakan Kerjasama</h3>
+    <ul class="partner-logos">
+        <li><img src="assets/partners/sinar-group.webp" width="360" height="167" alt="Sinar Group" loading="lazy" decoding="async"></li>
+        <li><img src="assets/partners/sinar-auto.webp" width="360" height="174" alt="Sinar Auto" loading="lazy" decoding="async"></li>
+        <li><img src="assets/partners/wm-motorsports.webp" width="360" height="139" alt="WM Motorsports" loading="lazy" decoding="async"></li>
+        <li><img src="assets/partners/ecw-motorsports.webp" width="480" height="135" alt="ECW Motorsports" loading="lazy" decoding="async"></li>
+        <li><img src="assets/partners/bumi-muhibah-motors.webp" width="360" height="150" alt="Bumi Muhibah Motors" loading="lazy" decoding="async"></li>
+        <li><img src="assets/partners/pmsk.webp" width="360" height="106" alt="PMSK" loading="lazy" decoding="async"></li>
+        <li><img src="assets/partners/dtc-car-hub.webp" width="360" height="239" alt="DTC Car Hub" loading="lazy" decoding="async"></li>
+        <li><img src="assets/partners/dwi-dinars-automobil.webp" width="480" height="346" alt="DwiDinars Automobil" loading="lazy" decoding="async"></li>
+        <li><img src="assets/partners/ezcare-warranty.webp" width="480" height="267" alt="EZCare Warranty" loading="lazy" decoding="async"></li>
+        <li><img src="assets/partners/ezcare-transporter-stacked.webp" width="460" height="360" alt="EZCare Transporter" loading="lazy" decoding="async"></li>
+    </ul>
+  </div>
+</section>
+<section class="band alt" id="testimoni">
+  <div class="wrap">
+    <h2>Testimoni &amp; penghantaran</h2>
+    <ul class="delivery-videos" aria-label="Video serahan kereta">
+      <li>
+        <button class="delivery-play" type="button"
+          data-player="https://www.tiktok.com/player/v1/7717905742434454836?embed_from=oembed&amp;music_info=1&amp;description=1&amp;autoplay=1"
+          aria-label="Mainkan Video serahan Maddayat Recond 1">▶ Mainkan video</button>
+        <a href="https://vt.tiktok.com/ZSG2SxKWq/" aria-label="Buka video serahan 1 di TikTok">Buka di TikTok</a>
+      </li>
+      <li>
+        <button class="delivery-play" type="button"
+          data-player="https://www.tiktok.com/player/v1/7716777430907669780?embed_from=oembed&amp;music_info=1&amp;description=1&amp;autoplay=1"
+          aria-label="Mainkan Video serahan Maddayat Recond 2">▶ Mainkan video</button>
+        <a href="https://vt.tiktok.com/ZSG2SWtjw/" aria-label="Buka video serahan 2 di TikTok">Buka di TikTok</a>
+      </li>
+      <li>
+        <button class="delivery-play" type="button"
+          data-player="https://www.tiktok.com/player/v1/7716498404364389652?embed_from=oembed&amp;music_info=1&amp;description=1&amp;autoplay=1"
+          aria-label="Mainkan Video serahan Maddayat Recond 3">▶ Mainkan video</button>
+        <a href="https://vt.tiktok.com/ZSG2AJLPk/" aria-label="Buka video serahan 3 di TikTok">Buka di TikTok</a>
+      </li>
+      <li>
+        <button class="delivery-play" type="button"
+          data-player="https://www.tiktok.com/player/v1/7715242203530005781?embed_from=oembed&amp;music_info=1&amp;description=1&amp;autoplay=1"
+          aria-label="Mainkan Video serahan Maddayat Recond 4">▶ Mainkan video</button>
+        <a href="https://vt.tiktok.com/ZSG2Sbbt8/" aria-label="Buka video serahan 4 di TikTok">Buka di TikTok</a>
+      </li>
+      <li>
+        <button class="delivery-play" type="button"
+          data-player="https://www.tiktok.com/player/v1/7713505858721746228?embed_from=oembed&amp;music_info=1&amp;description=1&amp;autoplay=1"
+          aria-label="Mainkan Video serahan Maddayat Recond 5">▶ Mainkan video</button>
+        <a href="https://vt.tiktok.com/ZSG2SyBhY/" aria-label="Buka video serahan 5 di TikTok">Buka di TikTok</a>
+      </li>
+      <li>
+        <button class="delivery-play" type="button"
+          data-player="https://www.tiktok.com/player/v1/7713210570413296917?embed_from=oembed&amp;music_info=1&amp;description=1&amp;autoplay=1"
+          aria-label="Mainkan Video serahan Maddayat Recond 6">▶ Mainkan video</button>
+        <a href="https://vt.tiktok.com/ZSG2SgeYL/" aria-label="Buka video serahan 6 di TikTok">Buka di TikTok</a>
+      </li>
+      <li>
+        <button class="delivery-play" type="button"
+          data-player="https://www.tiktok.com/player/v1/7713179346655137044?embed_from=oembed&amp;music_info=1&amp;description=1&amp;autoplay=1"
+          aria-label="Mainkan Video serahan Maddayat Recond 7">▶ Mainkan video</button>
+        <a href="https://vt.tiktok.com/ZSG2Sbmnm/" aria-label="Buka video serahan 7 di TikTok">Buka di TikTok</a>
+      </li>
+      <li>
+        <button class="delivery-play" type="button"
+          data-player="https://www.tiktok.com/player/v1/7713178143732911380?embed_from=oembed&amp;music_info=1&amp;description=1&amp;autoplay=1"
+          aria-label="Mainkan Video serahan Maddayat Recond 8">▶ Mainkan video</button>
+        <a href="https://vt.tiktok.com/ZSG2AdMB9/" aria-label="Buka video serahan 8 di TikTok">Buka di TikTok</a>
+      </li>
+      <li>
+        <button class="delivery-play" type="button"
+          data-player="https://www.tiktok.com/player/v1/7707915296920816917?embed_from=oembed&amp;music_info=1&amp;description=1&amp;autoplay=1"
+          aria-label="Mainkan Video serahan Maddayat Recond 9">▶ Mainkan video</button>
+        <a href="https://vt.tiktok.com/ZSG2AeBsM/" aria-label="Buka video serahan 9 di TikTok">Buka di TikTok</a>
+      </li>
+    </ul>
+  </div>
+</section>
+<section class="band dark" id="waranti"><div class="wrap"><div class="eyebrow">SELEPAS PEMBELIAN</div><h2>Servis &amp; waranti</h2><div class="grid"><article class="card"><h3>Semakan perlindungan</h3><p>Ketahui komponen yang dilindungi, pengecualian dan tempoh waranti sebelum membeli.</p></article><article class="card"><h3>Persediaan unit</h3><p>Semak keadaan dan keperluan servis sebelum penyerahan.</p></article><article class="card"><h3>Sokongan selepas jualan</h3><p>Hubungi Maddayat untuk penerangan pakej dan prosedur tuntutan yang tersedia.</p></article></div>
   <div class="warranty-coverage">
     <h3>EZCare Millennia Premier Warranty Plan</h3>
     <figure class="warranty-poster">
@@ -260,129 +382,7 @@
     <p class="muted">Hubungi EZCare di <a href="tel:+601300888287">1 300 88 8287</a> atau <a href="mailto:info@ezcare-warranty.com">info@ezcare-warranty.com</a>.</p>
   </div>
 <p class="muted">Terma, tempoh dan pakej sebenar tertakluk kepada pengesahan bertulis.</p></div></section>
-
-<section class="band" id="kalkulator"><div class="wrap"><h2>Kalkulator loan &amp; OTR</h2><p>Masukkan anggaran kos sebenar daripada sebut harga anda.</p><div class="grid"><div class="card"><h3>Harga atas jalan (OTR)</h3><div class="fields"><label>Harga body (RM)<input id="bodyprice" type="number" min="0" value="150000"></label><label>Insurans (RM)<input id="insurance" type="number" min="0" value="0"></label><label>Cukai jalan (RM)<input id="tax" type="number" min="0" value="0"></label><label>Pendaftaran / caj lain (RM)<input id="fee" type="number" min="0" value="0"></label></div><output id="otr"></output><button id="useotr">Guna jumlah OTR untuk loan</button><p class="muted">Kos tambahan bermula pada RM0 untuk diisi sendiri, bukan bermaksud percuma.</p></div><div class="card"><h3>Anggaran ansuran</h3><div class="fields"><label>Harga pembiayaan (RM)<input id="price" type="number" min="0" value="150000"></label><label>Deposit (RM)<input id="deposit" type="number" min="0" value="15000"></label><label>Kadar rata setahun (%)<input id="rate" type="number" min="0" step=".1" value="3"></label><label>Tempoh (tahun)<select id="years"><option>5</option><option>7</option><option selected>9</option></select></label></div><output id="monthly" aria-live="polite"></output><p id="total"></p><p class="muted">Ilustrasi kadar rata sahaja, bukan sebut harga atau kelulusan bank. Kaedah pembiayaan sebenar mungkin berbeza.</p><a class="btn green" id="quote" href="https://wa.me/60183496909">Tanya sebut harga</a></div></div></div></section>
-<section class="band alt" id="testimoni">
-  <div class="wrap">
-    <h2>Testimoni &amp; penghantaran</h2>
-    <ul class="delivery-videos" aria-label="Video serahan kereta">
-      <li>
-        <button class="delivery-play" type="button"
-          data-player="https://www.tiktok.com/player/v1/7717905742434454836?embed_from=oembed&amp;music_info=1&amp;description=1&amp;autoplay=1"
-          aria-label="Mainkan Video serahan Maddayat Recond 1">▶ Mainkan video</button>
-        <a href="https://vt.tiktok.com/ZSG2SxKWq/" aria-label="Buka video serahan 1 di TikTok">Buka di TikTok</a>
-      </li>
-      <li>
-        <button class="delivery-play" type="button"
-          data-player="https://www.tiktok.com/player/v1/7716777430907669780?embed_from=oembed&amp;music_info=1&amp;description=1&amp;autoplay=1"
-          aria-label="Mainkan Video serahan Maddayat Recond 2">▶ Mainkan video</button>
-        <a href="https://vt.tiktok.com/ZSG2SWtjw/" aria-label="Buka video serahan 2 di TikTok">Buka di TikTok</a>
-      </li>
-      <li>
-        <button class="delivery-play" type="button"
-          data-player="https://www.tiktok.com/player/v1/7716498404364389652?embed_from=oembed&amp;music_info=1&amp;description=1&amp;autoplay=1"
-          aria-label="Mainkan Video serahan Maddayat Recond 3">▶ Mainkan video</button>
-        <a href="https://vt.tiktok.com/ZSG2AJLPk/" aria-label="Buka video serahan 3 di TikTok">Buka di TikTok</a>
-      </li>
-      <li>
-        <button class="delivery-play" type="button"
-          data-player="https://www.tiktok.com/player/v1/7715242203530005781?embed_from=oembed&amp;music_info=1&amp;description=1&amp;autoplay=1"
-          aria-label="Mainkan Video serahan Maddayat Recond 4">▶ Mainkan video</button>
-        <a href="https://vt.tiktok.com/ZSG2Sbbt8/" aria-label="Buka video serahan 4 di TikTok">Buka di TikTok</a>
-      </li>
-      <li>
-        <button class="delivery-play" type="button"
-          data-player="https://www.tiktok.com/player/v1/7713505858721746228?embed_from=oembed&amp;music_info=1&amp;description=1&amp;autoplay=1"
-          aria-label="Mainkan Video serahan Maddayat Recond 5">▶ Mainkan video</button>
-        <a href="https://vt.tiktok.com/ZSG2SyBhY/" aria-label="Buka video serahan 5 di TikTok">Buka di TikTok</a>
-      </li>
-      <li>
-        <button class="delivery-play" type="button"
-          data-player="https://www.tiktok.com/player/v1/7713210570413296917?embed_from=oembed&amp;music_info=1&amp;description=1&amp;autoplay=1"
-          aria-label="Mainkan Video serahan Maddayat Recond 6">▶ Mainkan video</button>
-        <a href="https://vt.tiktok.com/ZSG2SgeYL/" aria-label="Buka video serahan 6 di TikTok">Buka di TikTok</a>
-      </li>
-      <li>
-        <button class="delivery-play" type="button"
-          data-player="https://www.tiktok.com/player/v1/7713179346655137044?embed_from=oembed&amp;music_info=1&amp;description=1&amp;autoplay=1"
-          aria-label="Mainkan Video serahan Maddayat Recond 7">▶ Mainkan video</button>
-        <a href="https://vt.tiktok.com/ZSG2Sbmnm/" aria-label="Buka video serahan 7 di TikTok">Buka di TikTok</a>
-      </li>
-      <li>
-        <button class="delivery-play" type="button"
-          data-player="https://www.tiktok.com/player/v1/7713178143732911380?embed_from=oembed&amp;music_info=1&amp;description=1&amp;autoplay=1"
-          aria-label="Mainkan Video serahan Maddayat Recond 8">▶ Mainkan video</button>
-        <a href="https://vt.tiktok.com/ZSG2AdMB9/" aria-label="Buka video serahan 8 di TikTok">Buka di TikTok</a>
-      </li>
-      <li>
-        <button class="delivery-play" type="button"
-          data-player="https://www.tiktok.com/player/v1/7707915296920816917?embed_from=oembed&amp;music_info=1&amp;description=1&amp;autoplay=1"
-          aria-label="Mainkan Video serahan Maddayat Recond 9">▶ Mainkan video</button>
-        <a href="https://vt.tiktok.com/ZSG2AeBsM/" aria-label="Buka video serahan 9 di TikTok">Buka di TikTok</a>
-      </li>
-    </ul>
-  </div>
-</section>
-<section class="band" id="tentang" aria-labelledby="tentang-title">
-  <div class="wrap about-maddayat">
-    <img class="about-portrait" src="assets/kenali-maddayat.webp" width="800" height="1000"
-      loading="lazy" decoding="async" alt="Potret Maddayat di showroom">
-    <div class="about-copy">
-      <h2 id="tentang-title">Kenali Maddayat</h2>
-      <p>Saya Maddayat. Saya bantu anda pilih kereta recond ikut bajet dan kegunaan, dari semak unit hingga atur penyerahan.</p>
-      <ul class="about-checks">
-        <li><strong>Semak unit sebenar.</strong> Minta gambar, spesifikasi, gred dan laporan lelongan bagi unit yang anda minat.</li>
-        <li><strong>Fahami kos sebelum tempah.</strong> Minta pecahan harga atas jalan, anggaran ansuran dan nilai trade-in jika ada.</li>
-        <li><strong>Ketahui sokongan selepas beli.</strong> Semak pelan waranti, komponen dilindungi dan pilihan penghantaran bagi unit pilihan anda.</li>
-      </ul>
-      <div class="actions">
-        <a class="btn" href="https://wa.me/60183496909?text=Salam%20Maddayat%2C%20saya%20nak%20semak%20unit%20dan%20harga%20atas%20jalan.">Tanya Maddayat di WhatsApp</a>
-        <a class="btn outline" href="#testimoni">Lihat video serahan</a>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="band dark" id="hubungi">
-  <div class="wrap split">
-    <div>
-      <h2>Jom bincang kereta impian anda.</h2>
-      <p>Hubungi Maddayat untuk semak stok, harga, trade-in atau atur temujanji showroom.</p>
-      <a class="btn green" href="https://wa.me/60183496909">WhatsApp 018-349 6909</a>
-      <a class="btn outline" href="tel:+60183496909">Telefon</a>
-    </div>
-    <div id="lokasi-syarikat">
-      <h3>Lokasi dan Syarikat</h3>
-      <p>Lokasi kami berada di</p>
-      <ul class="showroom-locations">
-        <li>Bangi</li>
-        <li>Jalan Ampang</li>
-        <li>Damansara</li>
-        <li>Shah Alam</li>
-        <li>Butterworth</li>
-        <li>Kuala Terengganu</li>
-        <li>Kajang</li>
-        <li>Gombak</li>
-      </ul>
-      <a class="btn outline" href="https://wa.me/60183496909?text=Salam%20Maddayat%2C%20boleh%20kongsi%20lokasi%20showroom%20dan%20waktu%20temujanji%3F">Tanya lokasi showroom</a>
-    </div>
-  </div>
-  <div class="wrap showroom-partners">
-    <h3>Syarikat &amp; Rakan Kerjasama</h3>
-    <ul class="partner-logos">
-        <li><img src="assets/partners/sinar-group.webp" width="360" height="167" alt="Sinar Group" loading="lazy" decoding="async"></li>
-        <li><img src="assets/partners/sinar-auto.webp" width="360" height="174" alt="Sinar Auto" loading="lazy" decoding="async"></li>
-        <li><img src="assets/partners/wm-motorsports.webp" width="360" height="139" alt="WM Motorsports" loading="lazy" decoding="async"></li>
-        <li><img src="assets/partners/ecw-motorsports.webp" width="480" height="135" alt="ECW Motorsports" loading="lazy" decoding="async"></li>
-        <li><img src="assets/partners/bumi-muhibah-motors.webp" width="360" height="150" alt="Bumi Muhibah Motors" loading="lazy" decoding="async"></li>
-        <li><img src="assets/partners/pmsk.webp" width="360" height="106" alt="PMSK" loading="lazy" decoding="async"></li>
-        <li><img src="assets/partners/dtc-car-hub.webp" width="360" height="239" alt="DTC Car Hub" loading="lazy" decoding="async"></li>
-        <li><img src="assets/partners/dwi-dinars-automobil.webp" width="480" height="346" alt="DwiDinars Automobil" loading="lazy" decoding="async"></li>
-        <li><img src="assets/partners/ezcare-warranty.webp" width="480" height="267" alt="EZCare Warranty" loading="lazy" decoding="async"></li>
-        <li><img src="assets/partners/ezcare-transporter-stacked.webp" width="460" height="360" alt="EZCare Transporter" loading="lazy" decoding="async"></li>
-    </ul>
-  </div>
-</section>
-<section class="band faq"><div class="wrap"><h2>Soalan lazim</h2><details><summary>Adakah semua model dalam katalog ready stock?</summary><p>Tidak. Katalog ini ialah rujukan model. Hubungi kami untuk semakan unit sebenar.</p></details><details><summary>Boleh trade-in kereta lama?</summary><p>Hubungi Maddayat untuk semakan nilai dan baki pinjaman.</p></details><details><summary>Berapa deposit diperlukan?</summary><p>Jumlah bergantung pada harga, pembiayaan dan kelulusan bank.</p></details><details><summary>Bagaimana semak waranti?</summary><p>Minta terma bertulis bagi pakej yang ditawarkan untuk unit pilihan.</p></details></div></section></main><footer><div class="wrap"><strong>MADDAYAT RECOND</strong><p>Kereta recond premium • <a href="https://wa.me/60183496909">018-349 6909</a></p><small>V02 • Katalog pricelist 9 Dis 2026. Stok tertakluk pengesahan.</small></div></footer><a class="btn green wa" href="https://wa.me/60183496909">WhatsApp Maddayat</a><dialog id="detail"><button id="close" type="button">Tutup</button><h2 id="dt"></h2><p id="dd"></p><div id="photobox"></div><div id="carMeta" class="muted"></div><p id="carSpecs"></p><div class="actions"><a id="drivePictures" class="btn outline-dark" target="_blank" rel="noopener">Lihat semua gambar Stock No</a><button id="fromCar" type="button">Kira loan unit ini</button></div><p class="muted">Status, kondisi dan harga akhir mesti disahkan sebelum bayaran.</p><a class="btn green" id="dw">Semak unit &amp; harga</a></dialog>
+</main><footer><div class="wrap"><strong>MADDAYAT RECOND</strong><p>Kereta recond premium • <a href="https://wa.me/60183496909">018-349 6909</a></p><small>V02 • Katalog pricelist 9 Dis 2026. Stok tertakluk pengesahan.</small></div></footer><a class="btn green wa" href="https://wa.me/60183496909">WhatsApp Maddayat</a><dialog id="detail"><button id="close" type="button">Tutup</button><h2 id="dt"></h2><p id="dd"></p><div id="photobox"></div><div id="carMeta" class="muted"></div><p id="carSpecs"></p><div class="actions"><a id="drivePictures" class="btn outline-dark" target="_blank" rel="noopener">Lihat semua gambar Stock No</a><button id="fromCar" type="button">Kira loan unit ini</button></div><p class="muted">Status, kondisi dan harga akhir mesti disahkan sebelum bayaran.</p><a class="btn green" id="dw">Semak unit &amp; harga</a></dialog>
 <script>
 document.querySelectorAll('.delivery-play').forEach(button => {
   button.addEventListener('click', () => {
