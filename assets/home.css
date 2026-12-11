@@ -346,3 +346,51 @@ textarea::placeholder {
   outline: 2px solid var(--gold-text);
   outline-offset: 3px;
 }
+
+.delivery-videos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.delivery-videos li {
+  min-width: 0;
+  text-align: center;
+}
+
+.delivery-videos iframe,
+.delivery-play {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border: 0;
+  background: #210a12;
+}
+
+.delivery-play {
+  color: #ffe36b;
+  border-radius: 0;
+}
+
+.delivery-videos a {
+  display: inline-block;
+  margin-top: 8px;
+  color: #ffe36b;
+}
+
+@media (max-width: 700px) {
+  .delivery-videos {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(78%, 280px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 10px;
+  }
+
+  .delivery-videos li { scroll-snap-align: start; }
+}
