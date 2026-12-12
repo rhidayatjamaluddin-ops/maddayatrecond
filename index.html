@@ -389,7 +389,37 @@
     <p class="muted">Hubungi EZCare di <a href="tel:+601300888287">1 300 88 8287</a> atau <a href="mailto:info@ezcare-warranty.com">info@ezcare-warranty.com</a>.</p>
   </div>
 <p class="muted">Terma, tempoh dan pakej sebenar tertakluk kepada pengesahan bertulis.</p></div></section>
-</main><footer><div class="wrap"><strong>MADDAYAT RECOND</strong><p>Kereta recond premium • <a href="https://wa.me/60183496909">018-349 6909</a></p><small>V02 • Katalog pricelist 9 Dis 2026. Stok tertakluk pengesahan.</small></div></footer><a class="btn green wa" href="https://wa.me/60183496909">WhatsApp Maddayat</a><dialog id="detail"><button id="close" type="button">Tutup</button><h2 id="dt"></h2><p id="dd"></p><div id="photobox"></div><div id="carMeta" class="muted"></div><p id="carSpecs"></p><div class="actions"><a id="drivePictures" class="btn outline-dark" target="_blank" rel="noopener">Lihat semua gambar Stock No</a><button id="fromCar" type="button">Kira loan unit ini</button></div><p class="muted">Status, kondisi dan harga akhir mesti disahkan sebelum bayaran.</p><a class="btn green" id="dw">Semak unit &amp; harga</a></dialog>
+</main><footer><div class="wrap"><strong>MADDAYAT RECOND</strong><p>Kereta recond premium • <a href="https://wa.me/60183496909">018-349 6909</a></p><small>V02 • Katalog pricelist 9 Dis 2026. Stok tertakluk pengesahan.</small></div></footer><a class="btn green wa" href="https://wa.me/60183496909">WhatsApp Maddayat</a><dialog id="detail" aria-labelledby="dt">
+  <div class="unit-poster">
+    <div class="unit-poster-header">
+      <span class="brand unit-brand"><span class="brand-logo"><img src="assets/maddayat-logo.png" alt="Maddayat Recond"></span></span>
+      <span id="dd" class="unit-stock"></span>
+      <button id="close" type="button" aria-label="Tutup butiran unit">×</button>
+    </div>
+    <div class="unit-poster-body">
+      <h2 id="dt"></h2>
+      <p id="unit-variant" class="unit-variant" hidden></p>
+      <div class="unit-photo-frame">
+        <div id="photobox"></div>
+        <div class="unit-price"><span>Harga dalam pricelist</span><strong id="unit-price-value"></strong></div>
+      </div>
+      <div id="unit-thumbs" class="thumbrail" aria-label="Galeri gambar unit" hidden></div>
+      <dl id="carMeta" class="unit-specs"></dl>
+      <p id="carSpecs"></p>
+      <p id="unit-status" class="muted"></p>
+    </div>
+    <div class="unit-poster-footer">
+      <span>WhatsApp 018-349 6909</span>
+      <span>maddayatrecond.com</span>
+    </div>
+  </div>
+  <div class="unit-actions">
+    <a class="btn green" id="dw">WhatsApp</a>
+    <button class="btn outline-dark" id="share-detail" type="button">Kongsi</button>
+    <button class="btn" id="fromCar" type="button">Kira Loan</button>
+  </div>
+  <a id="drivePictures" class="unit-drive" target="_blank" rel="noopener">Lihat semua gambar Stock No</a>
+</dialog>
 <script>
 document.querySelectorAll('.delivery-play').forEach(button => {
   button.addEventListener('click', () => {
@@ -534,7 +564,81 @@ const coverOf=x=>COVERS[x.s]?.cover||'';
 function filters(){const box=$('filters');box.replaceChildren();cats.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.className=c===cat?'active':'';b.onclick=()=>{clearModelLink();cat=c;selectedModel='';shown=30;render();};box.append(b)})}
 function preview(x){const id=coverOf(x);return id?'<img loading="lazy" src="'+esc(imgSrc(id))+'" alt="Gambar unit '+esc(x.s)+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><div class="noimg" style="display:none">'+art+'<small>Gambar tidak dapat dipaparkan</small></div>':'<div class="noimg">'+art+'<small>Gambar kereta sedang dilengkapkan</small></div>'}
 function render(){filters();const q=sharedModel?'':$('q').value.trim().toUpperCase();let a=STOCK.filter(x=>(cat==='Semua'||brandOf(x.m)===cat)&&(!q||[x.s,x.m,x.y,x.c,x.f].some(v=>String(v||'').toUpperCase().includes(q))));if(!selectedModel){showModels(a);return}a=a.filter(x=>(sharedModel ? modelOf(x.m) : catalogModelOf(x))===selectedModel);$('cars').classList.remove('modelgrid');$('sort').parentElement.hidden=false;$('backmodels').hidden=false;$('catalogtitle').textContent=cat+' '+selectedModel;if(sortOrder==='default')a.sort((x,y)=>(!!COVERS[y.s]?.ids?.length)-(!!COVERS[x.s]?.ids?.length)||Number(x.n)-Number(y.n));if(sortOrder==='priceAsc')a.sort((x,y)=>(x.p??Infinity)-(y.p??Infinity));else if(sortOrder==='priceDesc')a.sort((x,y)=>(y.p??-Infinity)-(x.p??-Infinity));else if(sortOrder==='newest')a.sort((x,y)=>parseInt(y.y)-parseInt(x.y));filtered=a;const list=$('cars');list.replaceChildren();for(const x of a.slice(0,shown)){const d=document.createElement('article');d.className='card stockcard';d.innerHTML='<div class="stockphoto">'+preview(x)+'</div><div class="stockbody"><div class="stocktags"><span class="tag">'+esc(brandOf(x.m))+'</span><span class="status">'+esc(statusOf(x))+'</span></div><h3>'+esc(x.m)+'</h3><div class="muted">'+esc(x.s)+' · '+esc(x.y)+' · '+esc(x.c)+'</div><div class="stockprice">'+stockPrice(x)+'</div><p class="muted">'+(x.km?Number(x.km).toLocaleString('ms-MY')+' km · ':'')+(x.g?'Gred '+esc(x.g):'')+'</p><div class="stockbtn"><button class="btn viewcar" type="button">Lihat butiran</button><button class="btn outline-dark share-unit" type="button">Kongsi</button>'+(x.l?'<a class="btn outline-dark" target="_blank" rel="noopener" href="'+esc(x.l)+'">Semua gambar</a>':'')+'</div></div>';d.querySelector('.viewcar').onclick=()=>detail(x);const share=d.querySelector('.share-unit');share.onclick=()=>shareUnit(x,share);list.append(d)}$('results').textContent=a.length+' unit ditemui · '+Math.min(shown,a.length)+' dipaparkan';$('more').hidden=shown>=a.length;$('more').textContent='Tunjuk lagi ('+(a.length-shown)+' unit)';if(a.length===0)list.textContent='Tiada unit sepadan. Cuba carian lain atau WhatsApp Maddayat.'}
-function detail(x){$('dt').textContent=x.m;$('dd').textContent='No. stok: '+x.s+'  |  Harga: '+stockPrice(x)+'  |  '+statusOf(x);const meta=$('carMeta');meta.textContent='Tahun: '+x.y+'  •  Warna: '+(x.c||'—')+'  •  Mileage: '+(x.km?Number(x.km).toLocaleString('ms-MY')+' km':'Semak')+'  •  Gred: '+(x.g||'Semak');$('carSpecs').textContent=x.f||'Hubungi Maddayat untuk spesifikasi.';const imgs=COVERS[x.s]?.ids||[];const gallery=$('photobox');gallery.replaceChildren();if(imgs.length){const big=document.createElement('img');const cover=coverOf(x);big.hidden=!cover;if(cover)big.src=imgSrc(cover);big.alt='Gambar unit '+x.s;big.className='detail-photo';gallery.append(big);const rail=document.createElement('div');rail.className='thumbrail';imgs.forEach((id,index)=>{const b=document.createElement('button');b.type='button';const im=document.createElement('img');im.src=imgSrc(id,240);im.loading='lazy';im.alt='Lihat gambar '+(index+1);b.append(im);b.onclick=()=>{big.src=imgSrc(id);big.hidden=false};rail.append(b)});gallery.append(rail)}else{gallery.innerHTML='<div class="noimg">'+art+'<p>Untuk gambar unit ini, buka pautan Stock No di Google Drive.</p></div>'}const link=$('drivePictures');link.hidden=!x.l;if(x.l)link.href=x.l;const cta=$('dw');cta.href=wa('Salam Maddayat, saya nak semak unit '+x.s+' - '+x.m+' ('+x.y+'), harga '+stockPrice(x)+'. Masih ada?');$('fromCar').hidden=x.p==null;$('fromCar').onclick=()=>{$('bodyprice').value=x.p;$('price').value=x.p;$('deposit').value=Math.round(x.p*.1);calc();$('detail').close();location.hash='kalkulator'};$('detail').showModal()}
+function detail(x) {
+  const heading = brandOf(x.m) + ' ' + modelOf(x.m);
+  const hasVariant = x.m.toUpperCase().startsWith(heading.toUpperCase() + ' ');
+  $('dt').textContent = hasVariant ? heading : x.m;
+  $('unit-variant').hidden = !hasVariant;
+  $('unit-variant').textContent = hasVariant ? x.m.slice(heading.length).trim() : '';
+  $('dd').textContent = 'Stok ' + x.s;
+  $('unit-price-value').textContent = stockPrice(x);
+  $('unit-status').textContent = statusOf(x) + ' · Harga dan status tertakluk kepada pengesahan.';
+  $('carMeta').innerHTML = [
+    ['Tahun', x.y || 'Semak'],
+    ['Perbatuan', x.km ? Number(x.km).toLocaleString('ms-MY') + ' km' : 'Semak'],
+    ['Gred', x.g || 'Semak'],
+  ].map(([label, value]) => '<div><dt>' + label + '</dt><dd>' + esc(value) + '</dd></div>').join('');
+  $('carSpecs').textContent = [x.c, x.f].filter(Boolean).join(' · ');
+
+  const gallery = $('photobox');
+  const rail = $('unit-thumbs');
+  gallery.replaceChildren();
+  rail.replaceChildren();
+  const cover = coverOf(x);
+  const images = [...new Set([cover, ...(COVERS[x.s]?.ids || [])].filter(Boolean))];
+  rail.hidden = !images.length;
+
+  const photo = document.createElement('img');
+  photo.className = 'detail-photo';
+  photo.hidden = true;
+  const placeholder = document.createElement('div');
+  placeholder.className = 'noimg';
+  placeholder.innerHTML = art + '<small>Gambar unit belum tersedia</small>';
+  gallery.append(photo, placeholder);
+
+  function showPhoto(id, index) {
+    photo.alt = 'Gambar ' + (index + 1) + ' unit ' + x.s;
+    photo.onload = () => { photo.hidden = false; placeholder.hidden = true; };
+    photo.onerror = () => { photo.hidden = true; placeholder.hidden = false; };
+    photo.src = imgSrc(id);
+    [...rail.children].forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+  }
+
+  images.forEach((id, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', 'Lihat gambar ' + (index + 1));
+    button.setAttribute('aria-pressed', 'false');
+    const thumb = document.createElement('img');
+    thumb.src = imgSrc(id, 240);
+    thumb.loading = 'lazy';
+    thumb.alt = '';
+    button.append(thumb);
+    button.onclick = () => showPhoto(id, index);
+    rail.append(button);
+  });
+  if (cover) showPhoto(cover, 0);
+
+  const drive = $('drivePictures');
+  drive.hidden = !x.l;
+  if (x.l) drive.href = x.l;
+  $('dw').href = wa('Salam Maddayat, saya nak semak unit ' + x.s + ' - ' + x.m + ' (' + x.y + '), harga ' + stockPrice(x) + '. Masih ada?');
+  const share = $('share-detail');
+  share.textContent = 'Kongsi';
+  share.onclick = () => shareUnit(x, share);
+  $('fromCar').hidden = x.p == null;
+  $('fromCar').onclick = () => {
+    $('bodyprice').value = x.p;
+    $('price').value = x.p;
+    $('deposit').value = Math.round(x.p * .1);
+    calc();
+    $('detail').close();
+    location.hash = 'kalkulator';
+    $('kalkulator').scrollIntoView();
+  };
+  $('detail').showModal();
+  $('detail').scrollTop = 0;
+}
 function choose(c){clearModelLink();cat=c;selectedModel='';shown=30;render();location.hash='katalog'}
 function calc(){const val=id=>Number($(id).value),costs=['bodyprice','insurance','tax','fee'].map(val),ok=costs.every(n=>Number.isFinite(n)&&n>=0),sum=costs.reduce((a,b)=>a+b,0);$('otr').textContent=ok?money(sum):'Semak kos';$('useotr').disabled=!ok;const [p,d,r,y]=['price','deposit','rate','years'].map(val);const valid=[p,d,r,y].every(Number.isFinite)&&p>=d&&d>=0&&r>=0&&y>0;const total=(p-d)*(1+r*y/100);$('monthly').textContent=valid?money(total/(y*12))+' / bulan':'Semak nilai';$('total').textContent=valid?'Jumlah bayaran pinjaman: '+money(total):'';$('quote').href=wa(valid?'Salam Maddayat, saya nak semak pembiayaan. Harga '+money(p)+', deposit '+money(d)+', '+y+' tahun.':'Salam Maddayat, saya nak semak pembiayaan.')}
 $('useotr').onclick=()=>{$('price').value=['bodyprice','insurance','tax','fee'].reduce((a,k)=>a+Number($(k).value||0),0);calc()};
