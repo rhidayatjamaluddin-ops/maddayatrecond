@@ -452,13 +452,16 @@ function catalogModelOf(unit) {
 }
 let selectedModel='';
 let sharedModel = '';
+let alphardScLink = false;
 const modelKey = value => value.toLowerCase().replace(/[ -]/g, '');
 
 function clearModelLink() {
   if (!sharedModel) return;
   sharedModel = '';
+  alphardScLink = false;
   const url = new URL(location.href);
   url.searchParams.delete('model');
+  url.searchParams.delete('variant');
   url.searchParams.delete('unit');
   history.replaceState(null, '', url);
 }
@@ -473,6 +476,7 @@ function openCatalogueLink() {
   cat = brandOf(unit.m);
   sharedModel = modelOf(unit.m);
   selectedModel = sharedModel;
+  alphardScLink = !linkedUnit && cat === 'Toyota' && modelKey(sharedModel) === 'alphard' && params.get('variant')?.toLowerCase() === 'sc';
   if (!location.hash) location.hash = 'katalog';
   return linkedUnit || null;
 }
@@ -563,7 +567,7 @@ const imgSrc=(id,width=1100)=>'https://drive.google.com/thumbnail?id='+encodeURI
 const coverOf=x=>COVERS[x.s]?.cover||'';
 function filters(){const box=$('filters');box.replaceChildren();cats.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.className=c===cat?'active':'';b.onclick=()=>{clearModelLink();cat=c;selectedModel='';shown=30;render();};box.append(b)})}
 function preview(x){const id=coverOf(x);return id?'<img loading="lazy" src="'+esc(imgSrc(id))+'" alt="Gambar unit '+esc(x.s)+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><div class="noimg" style="display:none">'+art+'<small>Gambar tidak dapat dipaparkan</small></div>':'<div class="noimg">'+art+'<small>Gambar kereta sedang dilengkapkan</small></div>'}
-function render(){filters();const q=sharedModel?'':$('q').value.trim().toUpperCase();let a=STOCK.filter(x=>(cat==='Semua'||brandOf(x.m)===cat)&&(!q||[x.s,x.m,x.y,x.c,x.f].some(v=>String(v||'').toUpperCase().includes(q))));if(!selectedModel){showModels(a);return}a=a.filter(x=>(sharedModel ? modelOf(x.m) : catalogModelOf(x))===selectedModel);$('cars').classList.remove('modelgrid');$('sort').parentElement.hidden=false;$('backmodels').hidden=false;$('catalogtitle').textContent=cat+' '+selectedModel;if(sortOrder==='default')a.sort((x,y)=>(!!COVERS[y.s]?.ids?.length)-(!!COVERS[x.s]?.ids?.length)||Number(x.n)-Number(y.n));if(sortOrder==='priceAsc')a.sort((x,y)=>(x.p??Infinity)-(y.p??Infinity));else if(sortOrder==='priceDesc')a.sort((x,y)=>(y.p??-Infinity)-(x.p??-Infinity));else if(sortOrder==='newest')a.sort((x,y)=>parseInt(y.y)-parseInt(x.y));filtered=a;const list=$('cars');list.replaceChildren();for(const x of a.slice(0,shown)){const d=document.createElement('article');d.className='card stockcard';d.innerHTML='<div class="stockphoto">'+preview(x)+'</div><div class="stockbody"><div class="stocktags"><span class="tag">'+esc(brandOf(x.m))+'</span><span class="status">'+esc(statusOf(x))+'</span></div><h3>'+esc(x.m)+'</h3><div class="muted">'+esc(x.s)+' · '+esc(x.y)+' · '+esc(x.c)+'</div><div class="stockprice">'+stockPrice(x)+'</div><p class="muted">'+(x.km?Number(x.km).toLocaleString('ms-MY')+' km · ':'')+(x.g?'Gred '+esc(x.g):'')+'</p><div class="stockbtn"><button class="btn viewcar" type="button">Lihat butiran</button><button class="btn outline-dark share-unit" type="button">Kongsi</button>'+(x.l?'<a class="btn outline-dark" target="_blank" rel="noopener" href="'+esc(x.l)+'">Semua gambar</a>':'')+'</div></div>';d.onclick = event => {
+function render(){filters();const q=sharedModel?'':$('q').value.trim().toUpperCase();let a=STOCK.filter(x=>(cat==='Semua'||brandOf(x.m)===cat)&&(!q||[x.s,x.m,x.y,x.c,x.f].some(v=>String(v||'').toUpperCase().includes(q))));if(!selectedModel){showModels(a);return}a=a.filter(x=>(sharedModel ? modelOf(x.m) : catalogModelOf(x))===selectedModel);if(alphardScLink)a=a.filter(x=>/\bALPHARD\b.*\bS\s*C\b/i.test(x.m));$('cars').classList.remove('modelgrid');$('sort').parentElement.hidden=false;$('backmodels').hidden=false;$('catalogtitle').textContent=cat+' '+selectedModel+(alphardScLink?' SC':'');if(sortOrder==='default')a.sort((x,y)=>(!!COVERS[y.s]?.ids?.length)-(!!COVERS[x.s]?.ids?.length)||Number(x.n)-Number(y.n));if(sortOrder==='priceAsc')a.sort((x,y)=>(x.p??Infinity)-(y.p??Infinity));else if(sortOrder==='priceDesc')a.sort((x,y)=>(y.p??-Infinity)-(x.p??-Infinity));else if(sortOrder==='newest')a.sort((x,y)=>parseInt(y.y)-parseInt(x.y));filtered=a;const list=$('cars');list.replaceChildren();for(const x of a.slice(0,shown)){const d=document.createElement('article');d.className='card stockcard';d.innerHTML='<div class="stockphoto">'+preview(x)+'</div><div class="stockbody"><div class="stocktags"><span class="tag">'+esc(brandOf(x.m))+'</span><span class="status">'+esc(statusOf(x))+'</span></div><h3>'+esc(x.m)+'</h3><div class="muted">'+esc(x.s)+' · '+esc(x.y)+' · '+esc(x.c)+'</div><div class="stockprice">'+stockPrice(x)+'</div><p class="muted">'+(x.km?Number(x.km).toLocaleString('ms-MY')+' km · ':'')+(x.g?'Gred '+esc(x.g):'')+'</p><div class="stockbtn"><button class="btn viewcar" type="button">Lihat butiran</button><button class="btn outline-dark share-unit" type="button">Kongsi</button>'+(x.l?'<a class="btn outline-dark" target="_blank" rel="noopener" href="'+esc(x.l)+'">Semua gambar</a>':'')+'</div></div>';d.onclick = event => {
   const action = event.target.closest('a, button');
   if (!action || action.classList.contains('viewcar')) detail(x);
 };const share=d.querySelector('.share-unit');share.onclick=()=>shareUnit(x,share);list.append(d)}$('results').textContent=a.length+' unit ditemui · '+Math.min(shown,a.length)+' dipaparkan';$('more').hidden=shown>=a.length;$('more').textContent='Tunjuk lagi ('+(a.length-shown)+' unit)';if(a.length===0)list.textContent='Tiada unit sepadan. Cuba carian lain atau WhatsApp Maddayat.'}
