@@ -853,3 +853,21 @@ header .quick-nav {
 #katalog .stockcard .stockbtn { padding-top: 8px; }
 #katalog .stockcard .stockbtn .btn { min-height: 38px; border-radius: 8px; }
 #katalog .stockcard .viewcar { background: #12366c; color: #fff; }
+
+
+.incoming-label {
+  background: #ffda24;
+  color: #09244c;
+  font-weight: 800;
+  font-size: .8rem;
+  letter-spacing: .06em;
+}
+.stockcard > .incoming-label {
+  padding: .3rem .75rem;
+}
+.unit-poster-body > .incoming-label:not([hidden]) {
+  display: inline-block;
+  padding: .3rem .6rem;
+  border-radius: .35rem;
+  margin-bottom: .5rem;
+}
