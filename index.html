@@ -87,7 +87,7 @@
     </div>
   </div>
 </section>
-<section class="band alt" id="katalog"><div class="wrap"><div class="eyebrow">KATALOG MODEL</div><h2 id="catalogtitle">Pilih kereta anda</h2><p>Pilih jenama dan model. Lihat unit sebenar, harga dan spesifikasi selepas memilih model.</p><button id="backmodels" type="button" hidden>← Kembali ke pilihan model</button><p>Unit dan harga berdasarkan pricelist bertarikh 9 Disember 2026. Status dan harga akhir tertakluk kepada pengesahan sebelum tempahan.</p><form class="search catalog-search" id="catalog-search" role="search" aria-label="Cari kereta dalam katalog">
+<section class="band alt" id="katalog"><div class="wrap"><div class="eyebrow">KATALOG MODEL</div><h2 id="catalogtitle">Pilih kereta anda</h2><p>Pilih jenama dan model. Lihat unit sebenar, harga dan spesifikasi selepas memilih model.</p><button id="backmodels" type="button" hidden>← Kembali ke pilihan model</button><p>Stok biasa, stok incoming dan harga berdasarkan pricelist bertarikh 10 Disember 2026. Status dan harga akhir tertakluk kepada pengesahan sebelum tempahan.</p><form class="search catalog-search" id="catalog-search" role="search" aria-label="Cari kereta dalam katalog">
   <input id="q" type="search" placeholder="Cari nama model" aria-label="Cari model" enterkeyhint="search">
   <button class="btn" type="submit">Cari</button>
 </form><div class="filters" id="filters"></div><div class="catalogtoolbar"><span id="results" class="muted">Memuatkan stok…</span><label>Susun ikut <select id="sort"><option value="default">Senarai pricelist</option><option value="newest">Tahun terbaru</option><option value="priceAsc" selected>Harga rendah ke tinggi</option><option value="priceDesc">Harga tinggi ke rendah</option></select></label></div><div class="grid" id="cars"></div><p class="loadwrap"><button type="button" id="more" hidden>Tunjuk lagi</button></p></div></section>
@@ -389,7 +389,7 @@
     <p class="muted">Hubungi EZCare di <a href="tel:+601300888287">1 300 88 8287</a> atau <a href="mailto:info@ezcare-warranty.com">info@ezcare-warranty.com</a>.</p>
   </div>
 <p class="muted">Terma, tempoh dan pakej sebenar tertakluk kepada pengesahan bertulis.</p></div></section>
-</main><footer><div class="wrap"><strong>MADDAYAT RECOND</strong><p>Kereta recond premium • <a href="https://wa.me/60183496909">018-349 6909</a></p><small>V02 • Katalog pricelist 9 Dis 2026. Stok tertakluk pengesahan.</small></div></footer><a class="btn green wa" href="https://wa.me/60183496909">WhatsApp Maddayat</a><dialog id="detail" aria-labelledby="dt">
+</main><footer><div class="wrap"><strong>MADDAYAT RECOND</strong><p>Kereta recond premium • <a href="https://wa.me/60183496909">018-349 6909</a></p><small>V02 • Katalog pricelist 10 Dis 2026. Stok tertakluk pengesahan.</small></div></footer><a class="btn green wa" href="https://wa.me/60183496909">WhatsApp Maddayat</a><dialog id="detail" aria-labelledby="dt">
   <div class="unit-poster">
     <div class="unit-poster-header">
       <span class="brand unit-brand"><span class="brand-logo"><img src="assets/maddayat-logo.png" alt="Maddayat Recond"></span></span>
@@ -575,7 +575,7 @@ function detail(x) {
   $('unit-variant').textContent = hasVariant ? x.m.slice(heading.length).trim() : '';
   $('dd').textContent = 'Stok ' + x.s;
   $('unit-price-value').textContent = stockPrice(x);
-  $('unit-status').textContent = statusOf(x) + ' · Harga dan status tertakluk kepada pengesahan.';
+  $('unit-status').textContent = [statusOf(x), x.priceNote, 'Harga dan status tertakluk kepada pengesahan.'].filter(Boolean).join(' · ');
   $('carMeta').innerHTML = [
     ['Tahun', x.y || 'Semak'],
     ['Perbatuan', x.km ? Number(x.km).toLocaleString('ms-MY') + ' km' : 'Semak'],
