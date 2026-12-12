@@ -453,31 +453,41 @@ function catalogModelOf(unit) {
 }
 let selectedModel='';
 let sharedModel = '';
-let alphardScLink = false;
+let sharedVariant;
 const modelKey = value => value.toLowerCase().replace(/[ -]/g, '');
+const catalogueVariants = [
+  { brand: 'Toyota', model: 'Alphard', key: 'sc', label: 'Alphard SC', pattern: /\bALPHARD\b.*\bS\s*C\b/i },
+  { brand: 'Lexus', model: 'RX', key: '350', label: 'RX350', pattern: /^LEXUS RX\s*350\b/i },
+];
 
 function clearModelLink() {
-  if (!sharedModel) return;
   sharedModel = '';
-  alphardScLink = false;
+  sharedVariant = undefined;
   const url = new URL(location.href);
-  url.searchParams.delete('model');
-  url.searchParams.delete('variant');
-  url.searchParams.delete('unit');
-  history.replaceState(null, '', url);
+  for (const key of ['model', 'variant', 'unit', 'q']) url.searchParams.delete(key);
+  if (url.href !== location.href) history.replaceState(null, '', url);
 }
 
 function openCatalogueLink() {
   const params = new URLSearchParams(location.search);
   const stockNumber = params.get('unit')?.trim().toUpperCase();
   const requested = params.get('model')?.trim();
+  const variantKey = params.get('variant')?.toLowerCase();
   const linkedUnit = stockNumber && STOCK.find(unit => unit.s.trim().toUpperCase() === stockNumber);
-  const unit = linkedUnit || (requested && STOCK.find(unit => modelKey(modelOf(unit.m)) === modelKey(requested)));
-  if (!unit) return null;
-  cat = brandOf(unit.m);
-  sharedModel = modelOf(unit.m);
-  selectedModel = sharedModel;
-  alphardScLink = !linkedUnit && cat === 'Toyota' && modelKey(sharedModel) === 'alphard' && params.get('variant')?.toLowerCase() === 'sc';
+  const variant = !linkedUnit && requested && catalogueVariants.find(item =>
+    modelKey(item.model) === modelKey(requested) && item.key === variantKey);
+  const unit = linkedUnit || (requested && STOCK.find(unit =>
+    modelKey(modelOf(unit.m)) === modelKey(requested) && (!variant || brandOf(unit.m) === variant.brand)));
+  if (unit) {
+    cat = brandOf(unit.m);
+    sharedModel = modelOf(unit.m);
+    selectedModel = sharedModel;
+    sharedVariant = variant || undefined;
+  } else if (params.get('q')) {
+    $('q').value = params.get('q').trim();
+  } else {
+    return null;
+  }
   if (!location.hash) location.hash = 'katalog';
   return linkedUnit || null;
 }
@@ -568,7 +578,7 @@ const imgSrc=(id,width=1100)=>'https://drive.google.com/thumbnail?id='+encodeURI
 const coverOf=x=>COVERS[x.s]?.cover||'';
 function filters(){const box=$('filters');box.replaceChildren();cats.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.className=c===cat?'active':'';b.onclick=()=>{clearModelLink();cat=c;selectedModel='';shown=30;render();};box.append(b)})}
 function preview(x){const id=coverOf(x);return id?'<img loading="lazy" src="'+esc(imgSrc(id))+'" alt="Gambar unit '+esc(x.s)+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><div class="noimg" style="display:none">'+art+'<small>Gambar tidak dapat dipaparkan</small></div>':'<div class="noimg">'+art+'<small>Gambar kereta sedang dilengkapkan</small></div>'}
-function render(){filters();const q=sharedModel?'':$('q').value.trim().toUpperCase();let a=STOCK.filter(x=>(cat==='Semua'||brandOf(x.m)===cat)&&(!q||[x.s,x.m,x.y,x.c,x.f].some(v=>String(v||'').toUpperCase().includes(q))));if(!selectedModel){showModels(a);return}a=a.filter(x=>(sharedModel ? modelOf(x.m) : catalogModelOf(x))===selectedModel);if(alphardScLink)a=a.filter(x=>/\bALPHARD\b.*\bS\s*C\b/i.test(x.m));$('cars').classList.remove('modelgrid');$('sort').parentElement.hidden=false;$('backmodels').hidden=false;$('catalogtitle').textContent=cat+' '+selectedModel+(alphardScLink?' SC':'');if(sortOrder==='default')a.sort((x,y)=>(!!COVERS[y.s]?.ids?.length)-(!!COVERS[x.s]?.ids?.length)||Number(x.n)-Number(y.n));if(sortOrder==='priceAsc')a.sort((x,y)=>(x.p??Infinity)-(y.p??Infinity));else if(sortOrder==='priceDesc')a.sort((x,y)=>(y.p??-Infinity)-(x.p??-Infinity));else if(sortOrder==='newest')a.sort((x,y)=>parseInt(y.y)-parseInt(x.y));filtered=a;const list=$('cars');list.replaceChildren();for(const x of a.slice(0,shown)){const d=document.createElement('article');d.className='card stockcard';d.innerHTML=(statusOf(x)==='Incoming'?'<div class="incoming-label">INCOMING</div>':'')+'<div class="stockphoto">'+preview(x)+'</div><div class="stockbody"><div class="stocktags"><span class="tag">'+esc(brandOf(x.m))+'</span><span class="status">'+esc(statusOf(x))+'</span></div><h3>'+esc(x.m)+'</h3><div class="muted">'+esc(x.s)+' · '+esc(x.y)+' · '+esc(x.c)+'</div><div class="stockprice">'+stockPrice(x)+'</div><p class="muted">'+(x.km?Number(x.km).toLocaleString('ms-MY')+' km · ':'')+(x.g?'Gred '+esc(x.g):'')+'</p><div class="stockbtn"><button class="btn viewcar" type="button">Lihat butiran</button><button class="btn outline-dark share-unit" type="button">Kongsi</button>'+(x.l?'<a class="btn outline-dark" target="_blank" rel="noopener" href="'+esc(x.l)+'">Semua gambar</a>':'')+'</div></div>';d.onclick = event => {
+function render(){filters();const q=sharedModel?'':$('q').value.trim().toUpperCase();let a=STOCK.filter(x=>(cat==='Semua'||brandOf(x.m)===cat)&&(!q||[x.s,x.m,x.y,x.c,x.f].some(v=>String(v||'').toUpperCase().includes(q))));if(!selectedModel){showModels(a);return}a=a.filter(x=>(sharedModel ? modelOf(x.m) : catalogModelOf(x))===selectedModel);if(sharedVariant)a=a.filter(x=>sharedVariant.pattern.test(x.m));$('cars').classList.remove('modelgrid');$('sort').parentElement.hidden=false;$('backmodels').hidden=false;$('catalogtitle').textContent=cat+' '+(sharedVariant?.label || selectedModel);if(sortOrder==='default')a.sort((x,y)=>(!!COVERS[y.s]?.ids?.length)-(!!COVERS[x.s]?.ids?.length)||Number(x.n)-Number(y.n));if(sortOrder==='priceAsc')a.sort((x,y)=>(x.p??Infinity)-(y.p??Infinity));else if(sortOrder==='priceDesc')a.sort((x,y)=>(y.p??-Infinity)-(x.p??-Infinity));else if(sortOrder==='newest')a.sort((x,y)=>parseInt(y.y)-parseInt(x.y));filtered=a;const list=$('cars');list.replaceChildren();for(const x of a.slice(0,shown)){const d=document.createElement('article');d.className='card stockcard';d.innerHTML=(statusOf(x)==='Incoming'?'<div class="incoming-label">INCOMING</div>':'')+'<div class="stockphoto">'+preview(x)+'</div><div class="stockbody"><div class="stocktags"><span class="tag">'+esc(brandOf(x.m))+'</span><span class="status">'+esc(statusOf(x))+'</span></div><h3>'+esc(x.m)+'</h3><div class="muted">'+esc(x.s)+' · '+esc(x.y)+' · '+esc(x.c)+'</div><div class="stockprice">'+stockPrice(x)+'</div><p class="muted">'+(x.km?Number(x.km).toLocaleString('ms-MY')+' km · ':'')+(x.g?'Gred '+esc(x.g):'')+'</p><div class="stockbtn"><button class="btn viewcar" type="button">Lihat butiran</button><button class="btn outline-dark share-unit" type="button">Kongsi</button>'+(x.l?'<a class="btn outline-dark" target="_blank" rel="noopener" href="'+esc(x.l)+'">Semua gambar</a>':'')+'</div></div>';d.onclick = event => {
   const action = event.target.closest('a, button');
   if (!action || action.classList.contains('viewcar')) detail(x);
 };const share=d.querySelector('.share-unit');share.onclick=()=>shareUnit(x,share);list.append(d)}$('results').textContent=a.length+' unit ditemui · '+Math.min(shown,a.length)+' dipaparkan';$('more').hidden=shown>=a.length;$('more').textContent='Tunjuk lagi ('+(a.length-shown)+' unit)';if(a.length===0)list.textContent='Tiada unit sepadan. Cuba carian lain atau WhatsApp Maddayat.'}
@@ -667,15 +677,23 @@ $('catalog-search').addEventListener('submit', event => {
   if (query) {
     cat = 'Semua';
     const key = modelKey(query);
+    const variant = catalogueVariants.find(item =>
+      key === modelKey(item.label) || key === modelKey(item.brand + ' ' + item.label));
     const match = STOCK.find(unit => {
       const model = modelOf(unit.m);
+      if (variant) return variant.pattern.test(unit.m) && brandOf(unit.m) === variant.brand;
       return key === modelKey(model) || key === modelKey(brandOf(unit.m) + ' ' + model);
     });
+    const url = new URL(location.href);
     if (match) {
-      cat = brandOf(match.m);
-      sharedModel = modelOf(match.m);
-      selectedModel = sharedModel;
+      url.searchParams.set('model', modelKey(modelOf(match.m)));
+      if (variant) url.searchParams.set('variant', variant.key);
+    } else {
+      url.searchParams.set('q', query);
     }
+    url.hash = 'katalog';
+    history.replaceState(null, '', url);
+    openCatalogueLink();
   }
   $('q').blur();
   render();
