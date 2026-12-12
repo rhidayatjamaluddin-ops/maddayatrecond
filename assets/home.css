@@ -801,3 +801,55 @@ header .quick-nav {
 .unit-actions .btn { flex: 1; display: grid; place-items: center; min-width: 0; min-height: 44px; padding: 7px 4px; text-align: center; }
 .unit-actions #fromCar { background: #ffda24; color: #102957; }
 .unit-drive { display: block; margin: 8px 0 2px; text-align: center; font-size: 13px; }
+
+#katalog .stockcard {
+  border: 2px solid #12366c;
+  border-top: 4px solid #ffda24;
+  border-radius: 16px;
+  box-shadow: 0 5px 16px #18376b16;
+  cursor: pointer;
+}
+
+#katalog .stockcard:hover,
+#katalog .stockcard:focus-within {
+  border-color: #2459b5;
+  border-top-color: #ffda24;
+  box-shadow: 0 7px 20px #18376b26;
+}
+
+#katalog .stockcard .stockphoto {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-bottom: 1px solid #d0def3;
+  background: #eef4ff;
+}
+
+#katalog .stockcard .stockbody { padding: clamp(12px, 3vw, 18px); }
+
+#katalog .stockcard .stocktags {
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+#katalog .stockcard .stocktags .tag { color: #164b9f; }
+#katalog .stockcard .stocktags .status { border-radius: 999px; padding: 3px 8px; }
+
+#katalog .stockcard h3 {
+  min-height: 0;
+  margin: 8px 0 6px;
+  color: #102957;
+  line-height: 1.25;
+}
+
+#katalog .stockcard .stockprice {
+  align-self: flex-start;
+  margin: 8px 0 3px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #ffda24;
+  line-height: 1.25;
+}
+
+#katalog .stockcard .stockbtn { padding-top: 8px; }
+#katalog .stockcard .stockbtn .btn { min-height: 38px; border-radius: 8px; }
+#katalog .stockcard .viewcar { background: #12366c; color: #fff; }
