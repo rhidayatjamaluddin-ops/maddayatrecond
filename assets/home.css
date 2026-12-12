@@ -433,13 +433,11 @@ textarea::placeholder {
 }
 
 .delivery-link {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  display: block;
+  overflow: hidden;
   height: 100%;
-  padding: 14px;
   border: 1px solid #c6d7f3;
-  border-radius: 12px;
+  border-radius: 14px;
   background: #fff;
   color: var(--navy);
   text-decoration: none;
@@ -448,16 +446,46 @@ textarea::placeholder {
 .delivery-link:hover,
 .delivery-link:focus-visible { border-color: #164d9a; }
 
-.delivery-link small { display: block; }
+.delivery-cover {
+  display: grid;
+  place-items: center;
+  align-content: space-between;
+  gap: 12px;
+  aspect-ratio: 4 / 3;
+  padding: 12px 6px;
+  background:
+    linear-gradient(145deg, transparent 74%, #ffd625 74% 76%, transparent 76%),
+    radial-gradient(ellipse at 25% 0%, #305eb3, #0c2656 68%);
+  color: #fff;
+  text-align: center;
+}
+
+.delivery-cover img {
+  width: min(86%, 145px);
+  height: 30px;
+  object-fit: contain;
+}
+
+.delivery-cover strong { font-size: clamp(.85rem, 2.8vw, 1.1rem); }
+
+.delivery-link small {
+  display: block;
+  padding: 9px 6px;
+  text-align: center;
+}
 
 .delivery-play-icon {
   display: grid;
-  flex: 0 0 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
   place-items: center;
   border-radius: 50%;
   background: #ffda24;
   color: #09244c;
+}
+
+@media (max-width: 600px) {
+  .delivery-videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .warranty-poster {
