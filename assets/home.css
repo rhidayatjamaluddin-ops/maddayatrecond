@@ -425,50 +425,39 @@ textarea::placeholder {
 
 .delivery-videos {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  max-width: 1020px;
-  margin: 0 auto;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 12px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.delivery-videos li {
-  min-width: 0;
-  text-align: center;
-}
-
-.delivery-videos iframe,
-.delivery-play {
-  display: block;
-  width: 100%;
-  aspect-ratio: 9 / 16;
-  border: 0;
-  background: #210a12;
-}
-
-.delivery-play {
+.delivery-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  padding: 14px;
+  border: 1px solid #c6d7f3;
+  border-radius: 12px;
+  background: #fff;
   color: var(--navy);
-  border-radius: 0;
+  text-decoration: none;
 }
 
-.delivery-videos a {
-  display: inline-block;
-  margin-top: 8px;
-  color: var(--navy);
-}
+.delivery-link:hover,
+.delivery-link:focus-visible { border-color: #164d9a; }
 
-@media (max-width: 700px) {
-  .delivery-videos {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: min(78%, 280px);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding-bottom: 10px;
-  }
+.delivery-link small { display: block; }
 
-  .delivery-videos li { scroll-snap-align: start; }
+.delivery-play-icon {
+  display: grid;
+  flex: 0 0 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffda24;
+  color: #09244c;
 }
 
 .warranty-poster {
