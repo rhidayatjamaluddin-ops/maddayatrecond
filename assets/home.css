@@ -664,3 +664,11 @@ header .quick-nav {
   height: 56px;
   object-fit: contain;
 }
+
+.catalog-search .btn {
+  align-self: stretch;
+  flex: none;
+  min-width: 64px;
+  background: #ffda24;
+  color: var(--navy);
+}
