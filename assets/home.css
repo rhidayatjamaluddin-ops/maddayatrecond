@@ -888,3 +888,11 @@ header .quick-nav {
   border-radius: .35rem;
   margin-bottom: .5rem;
 }
+
+.catalog-monthly {
+  color: #153d87;
+  font-size: .83rem;
+  font-weight: 800;
+  margin: 8px 0;
+}
+#kalkulator .btn { margin-top: 12px; }
