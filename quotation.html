@@ -215,7 +215,8 @@ function resetGifts() {
   giftOptions = showOptions(byId('gifts'), gifts, true);
 }
 function useUnit(stockNumber, writeUrl = true) {
-  const unit = stock.find(item => item.s === stockNumber);
+  const requested = stockNumber?.trim().toUpperCase();
+  const unit = requested && (stock.find(item => item.s === requested) || stock.find(item => item.previousStock === requested));
   quote = unit ? {stock: unit.s, name: unit.m, body: unit.p * 100, mpv: unit.mpv} :
     {stock: '', name: 'Kalkulator quotation', body: centsFrom('custom-price'), mpv: byId('custom-mpv').value === 'yes'};
   byId('unit-selector').value = quote.stock;
