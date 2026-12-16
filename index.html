@@ -608,9 +608,8 @@ function openCatalogueLink() {
 }
 
 async function shareUnit(unit, button) {
-  const url = new URL(location.pathname, location.origin);
-  url.searchParams.set('unit', unit.s);
-  url.hash = 'katalog';
+  const stockSlug = unit.s.toLowerCase().replace(/\s+/g, '-');
+  const url = new URL('unit/' + stockSlug + '.html', location.href);
   if (navigator.share) {
     try {
       await navigator.share({ title: unit.m, url: url.href });
