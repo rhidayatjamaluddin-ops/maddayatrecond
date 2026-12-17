@@ -38,10 +38,6 @@ function makeStory(unit, logo, photo) {
   box(34, 92, 1012, 1736, '#f7faff', 28, '#bcd1ef');
   box(46, 104, 988, 128, navy, 20);
   pen.drawImage(logo, 76, 140, 252, 53);
-  box(660, 132, 238, 70, yellow, 15);
-  label('Stok ' + unit.s, 779, 178, 33, navy, 800, 210, 'center');
-  box(920, 132, 72, 72, navy, 36, '#7fa6de');
-  label('×', 956, 182, 47, '#fff', 650, 56, 'center');
   box(48, 230, 984, 6, yellow);
   let modelY = 365;
   if (/INCOMING/i.test(unit.st)) {
