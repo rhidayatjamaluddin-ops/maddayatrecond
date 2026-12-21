@@ -274,7 +274,7 @@ fetch('stock.json').then(response => {
   if (!response.ok) throw new Error('Stock unavailable');
   return response.json();
 }).then(async units => {
-  stock = units.filter(unit => unit.p != null);
+  stock = units.filter(unit => unit.p != null && !/\b(?:BOOKING|BOOKED|LOU)\b/i.test(unit.st || ''));
   for (const unit of stock) byId('unit-selector').add(new Option(unit.s + ' · ' + unit.m, unit.s));
   try {
     const response = await fetch('covers.json');
@@ -283,7 +283,7 @@ fetch('stock.json').then(response => {
   const requested = new URLSearchParams(location.search).get('stok');
   useUnit(requested, false);
   if (requested && !quote.stock) {
-    byId('load-stock-status').textContent = 'Unit ini tiada harga katalog. Pilih unit lain atau isi harga sendiri.';
+    byId('load-stock-status').textContent = 'Unit ini tidak tersedia untuk sebut harga. Pilih unit lain atau isi harga sendiri.';
     byId('load-stock-status').hidden = false;
   }
 }).catch(() => {

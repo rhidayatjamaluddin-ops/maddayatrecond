@@ -2,7 +2,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.join(__dirname, '..');
-const stocks = require('../stock.json');
+const records = require('../stock.json');
+const isBooked = unit => /\b(?:BOOKING|BOOKED|LOU)\b/i.test(unit.st || '');
+const stocks = records.filter(unit => !isBooked(unit));
 const covers = require('../covers.json');
 const origin = 'https://maddayatrecond.com';
 const destination = path.join(root, 'unit');
@@ -69,5 +71,13 @@ for (const [stock, unit] of pages) {
   if (!/^[A-Z]+ \d+$/.test(stock)) throw new Error('Unexpected stock number ' + stock);
   fs.writeFileSync(path.join(destination, fileName(stock)), renderUnit(unit, stock));
 }
-// Keep old pages working when units leave the catalogue. The catalogue handles unavailable stock.
+// Explicit bookings must not keep a public share page or stale car metadata.
+for (const unit of records.filter(isBooked)) {
+  for (const stock of [unit.s, unit.previousStock]) {
+    if (stock && !pages.has(stock) && /^[A-Z]+ \d+$/.test(stock)) {
+      fs.rmSync(path.join(destination, fileName(stock)), { force: true });
+    }
+  }
+}
+// Keep other old pages working; the catalogue handles ordinary unavailable stock.
 console.log('Updated ' + pages.size + ' share pages.');
