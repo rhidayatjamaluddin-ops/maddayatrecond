@@ -92,7 +92,7 @@ function makeStory(unit, logo, photo) {
   return async (unit, photoId) => {
     const [logo, photo] = await Promise.all([
       loadImage('/assets/quotation-logo.webp'),
-      loadImage('https://lh3.googleusercontent.com/d/' + encodeURIComponent(photoId) + '=w1080-rj'),
+      loadImage(photoId.startsWith('/assets/unit-photos/') ? photoId : 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(photoId) + '=w1080-rj'),
     ]);
     const blob = await makeStory(unit, logo, photo);
     if (!blob) throw new Error('PNG unavailable');

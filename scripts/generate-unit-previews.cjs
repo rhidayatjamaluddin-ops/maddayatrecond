@@ -28,7 +28,7 @@ function renderUnit(unit, stock) {
   const page = origin + '/unit/' + fileName(stock);
   const unitLink = escapeHtml('/?' + new URLSearchParams({unit: unit.s}) + '#katalog');
   const cover = covers[unit.s]?.cover;
-  const image = cover ? 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(cover) + '=w640-rj' : '';
+  const image = cover ? (cover.startsWith('/assets/unit-photos/') ? origin + cover : 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(cover) + '=w640-rj') : '';
   const imageTags = image ? `
   <meta property="og:image" content="${escapeHtml(image)}">
   <meta property="og:image:alt" content="${title}">
