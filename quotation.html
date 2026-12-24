@@ -270,7 +270,7 @@ byId('copy-quote').addEventListener('click', async () => {
 document.querySelector('main').addEventListener('input', event => {
   if (event.target.id !== 'unit-selector') update();
 });
-fetch('stock.json').then(response => {
+fetch('stock.json', {cache: 'no-cache'}).then(response => {
   if (!response.ok) throw new Error('Stock unavailable');
   return response.json();
 }).then(async units => {
