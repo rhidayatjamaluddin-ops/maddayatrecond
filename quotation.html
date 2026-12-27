@@ -16,7 +16,7 @@
 <body>
 <header><div class="shell"><img src="assets/quotation-logo.webp" alt="Maddayat Recond"><a href="/#katalog" style="color:white">Kembali ke katalog</a></div></header>
 <main class="shell" id="quotation">
-  <h1>Quotation kereta anda</h1>
+  <h1 id="quote-heading">Quotation kereta anda</h1>
   <p class="muted">Pilih pakej dan aksesori. Jumlah dikemas kini terus.</p>
   <div class="panel field-grid">
     <label>Pilih unit katalog<select id="unit-selector"><option value="">Harga sendiri</option></select></label>
@@ -31,12 +31,12 @@
   </section>
   <div class="layout">
     <div class="choices">
-      <section class="panel">
+      <section class="panel" data-car-only>
         <h2>Free gift</h2>
         <p class="muted">Untick item yang tak diperlukan untuk tolak daripada harga body.</p>
         <div class="rows" id="gifts"></div>
       </section>
-      <section class="panel">
+      <section class="panel" data-car-only>
         <h2>Aksesori tambahan</h2>
         <p class="muted">Tick untuk tambah pada quotation.</p>
         <div class="rows" id="extras"></div>
@@ -46,7 +46,7 @@
         <p class="muted">Jumlah ini ditambah pada Total On The Road.</p>
         <div class="money-field"><span>RM</span><input id="loan" type="number" min="0" step=".01" inputmode="decimal" placeholder="0.00"></div>
       </section>
-      <section class="panel">
+      <section class="panel" data-car-only>
         <h2>Insurans &amp; road tax</h2>
         <p class="muted">Masukkan premium asas daripada quotation insurer sebelum NCD, cukai dan duti setem. Premium awal adalah anggaran berdasarkan harga body. Ganti dengan premium sebenar daripada insurer.</p>
         <div class="field-grid">
@@ -57,6 +57,15 @@
           <label>Kategori JPJ<select id="vehicle-type"><option value="nonSaloon">Bukan saloon (MPV/SUV)</option><option value="saloon">Saloon persendirian (individu)</option></select></label>
         </div>
         <p class="muted">Road tax tahunan untuk kenderaan persendirian petrol atau diesel. Untuk sebut harga sebenar, semak kategori dan cc pada rekod JPJ.</p>
+      </section>
+      <section class="panel" id="motor-costs" hidden>
+        <h2>Kos motosikal</h2>
+        <p class="muted">Masukkan kos berdasarkan sebut harga SA.</p>
+        <div class="field-grid">
+          <label>Insurans selepas NCD (RM)<input id="motor-insurance" type="number" min="0" step=".01" value="0"></label>
+          <label>Road tax (RM)<input id="motor-roadtax" type="number" min="0" step=".01" value="0"></label>
+          <label>Caj lain (RM)<input id="motor-fee" type="number" min="0" step=".01" value="0"></label>
+        </div>
       </section>
       <section class="panel">
         <h2>Pembiayaan</h2>
@@ -71,13 +80,13 @@
       <h2 id="summary-title">Ringkasan quotation</h2>
       <dl>
         <div><dt>Harga body asal</dt><dd id="body-original"></dd></div>
-        <div><dt>Potongan free gift</dt><dd id="discount"></dd></div>
-        <div><dt>Harga body selepas potongan</dt><dd id="body-net"></dd></div>
-        <div><dt>Aksesori tambahan</dt><dd id="extra-total"></dd></div>
-        <div><dt>Potongan NCD</dt><dd id="ncd-discount"></dd></div>
+        <div data-car-only><dt>Potongan free gift</dt><dd id="discount"></dd></div>
+        <div data-car-only><dt>Harga body selepas potongan</dt><dd id="body-net"></dd></div>
+        <div data-car-only><dt>Aksesori tambahan</dt><dd id="extra-total"></dd></div>
+        <div data-car-only><dt>Potongan NCD</dt><dd id="ncd-discount"></dd></div>
         <div><dt>Jumlah insurans dalam quotation</dt><dd id="insurance-total"></dd></div>
         <div><dt>Road tax tahunan</dt><dd id="roadtax-total"></dd></div>
-        <div><dt>Caj tetap</dt><dd>RM3,000</dd></div>
+        <div><dt id="fee-label">Caj tetap</dt><dd id="fee-total">RM3,000</dd></div>
         <div><dt>Markup loan</dt><dd id="loan-total"></dd></div>
       </dl>
       <div class="total">TOTAL ON THE ROAD <output id="total" aria-live="polite"></output></div>
@@ -111,6 +120,13 @@
 <script src="assets/quotation-finance.js"></script>
 <script>
 const finance = window.QuotationFinance;
+const motorQuote = new URLSearchParams(location.search).get('jenis') === 'motor';
+if (motorQuote) {
+  document.getElementById('quote-heading').textContent = 'Quotation motosikal anda';
+  document.querySelectorAll('[data-car-only]').forEach(element => { element.hidden = true; });
+  document.getElementById('motor-costs').hidden = false;
+  document.getElementById('fee-label').textContent = 'Caj lain';
+}
 let quote = {stock: '', name: 'Kalkulator quotation', body: 0, mpv: false};
 let stock = [];
 let covers = {};
@@ -136,7 +152,7 @@ function showOptions(container, options, included) {
   });
 }
 let giftOptions = [];
-const extraOptions = showOptions(byId('extras'), extras, false);
+const extraOptions = showOptions(byId('extras'), motorQuote ? [] : extras, false);
 const sum = options => options.reduce((total, item) => total + item.cents, 0);
 const describe = options => options.map(item => item.name + ' (' + format(item.cents) + ')').join(', ') || 'Tiada';
 function centsFrom(id) {
@@ -153,10 +169,10 @@ function update() {
   const premium = centsFrom('premium');
   const ncd = Number(byId('ncd').value);
   const ncdDiscount = Math.round(premium * ncd / 100);
-  const insurance = finance.insuranceCost(premium, ncd);
+  const insurance = motorQuote ? centsFrom('motor-insurance') : finance.insuranceCost(premium, ncd);
   const cc = byId('cc').valueAsNumber;
-  const roadtax = finance.annualRoadTax(cc, byId('region').value, byId('vehicle-type').value);
-  const fee = finance.fee;
+  const roadtax = motorQuote ? centsFrom('motor-roadtax') : finance.annualRoadTax(cc, byId('region').value, byId('vehicle-type').value);
+  const fee = motorQuote ? centsFrom('motor-fee') : finance.fee;
   const markup = centsFrom('loan');
   const total = body + addOns + insurance + roadtax + fee + markup;
   const automaticDeposit = byId('deposit-mode').value === 'auto';
@@ -166,11 +182,12 @@ function update() {
   const principal = Math.max(0, total - deposit);
   const years = Number(byId('years').value);
   const monthly = finance.monthly(principal, years);
-  const valid = ['premium', 'cc', 'deposit', 'loan'].every(id => byId(id).validity.valid) && Number.isSafeInteger(total) && quote.body > 0 && body >= 0;
+  const costFields = motorQuote ? ['motor-insurance', 'motor-roadtax', 'motor-fee'] : ['premium', 'cc'];
+  const valid = [...costFields, 'deposit', 'loan'].every(id => byId(id).validity.valid) && Number.isSafeInteger(total) && quote.body > 0 && body >= 0;
   const financingValid = valid && deposit <= total;
   const figures = {
     'body-original': quote.body, 'body-net': body, 'extra-total': addOns,
-    'loan-total': markup, 'insurance-total': insurance, 'roadtax-total': roadtax,
+    'loan-total': markup, 'insurance-total': insurance, 'roadtax-total': roadtax, 'fee-total': fee,
     'deposit-total': deposit, 'loan-principal': principal, total, monthly,
   };
   for (const [id, amount] of Object.entries(figures)) {
@@ -181,7 +198,7 @@ function update() {
   byId('ncd-discount').textContent = valid ? ncd + '% · −' + format(ncdDiscount) : '—';
   const error = byId('quote-error');
   error.hidden = financingValid;
-  error.textContent = valid ? 'Deposit mesti sama atau kurang daripada jumlah OTR.' : 'Semak premium, cc dan amaun yang dimasukkan.';
+  error.textContent = valid ? 'Deposit mesti sama atau kurang daripada jumlah OTR.' : motorQuote ? 'Semak harga dan kos motosikal yang dimasukkan.' : 'Semak premium, cc dan amaun yang dimasukkan.';
   byId('summary-title').closest('section').setAttribute('aria-invalid', String(!financingValid));
   byId('open-image').disabled = !financingValid;
   imageQuote = financingValid ? {
@@ -196,12 +213,14 @@ function update() {
     'Salam Maddayat, saya nak semak quotation ini.',
     quote.stock ? quote.name + ' · Stok ' + quote.stock : quote.name,
     'Harga body asal: ' + format(quote.body),
-    'Free gift dikeluarkan: ' + describe(removed),
-    'Harga body selepas potongan: ' + format(body),
-    'Aksesori tambahan: ' + describe(added),
-    'Insurans dalam quotation (NCD ' + ncd + '%): ' + format(insurance),
-    'Road tax (' + cc + ' cc): ' + format(roadtax),
-    'Caj tetap: ' + format(fee),
+    ...(!motorQuote ? [
+      'Free gift dikeluarkan: ' + describe(removed),
+      'Harga body selepas potongan: ' + format(body),
+      'Aksesori tambahan: ' + format(addOns),
+    ] : []),
+    'Insurans: ' + format(insurance),
+    'Road tax: ' + format(roadtax),
+    (motorQuote ? 'Caj lain: ' : 'Caj tetap: ') + format(fee),
     'Markup loan: ' + format(markup),
     'Total On The Road: ' + format(total),
     'Deposit: ' + format(deposit),
@@ -212,7 +231,7 @@ function update() {
 }
 function resetGifts() {
   byId('gifts').replaceChildren();
-  giftOptions = showOptions(byId('gifts'), gifts, true);
+  giftOptions = showOptions(byId('gifts'), motorQuote ? [] : gifts, true);
 }
 function useUnit(stockNumber, writeUrl = true) {
   const requested = stockNumber?.trim().toUpperCase();
@@ -222,11 +241,12 @@ function useUnit(stockNumber, writeUrl = true) {
   byId('unit-selector').value = quote.stock;
   byId('unit-stock').textContent = unit ? 'STOK ' + unit.s : 'KIRAAN SENDIRI';
   byId('unit-name').textContent = quote.name;
-  byId('unit-meta').textContent = unit ? [unit.y, unit.c, unit.cc + ' cc'].filter(Boolean).join(' · ') : '';
-  byId('custom-price-label').hidden = byId('custom-mpv-label').hidden = Boolean(unit);
+  byId('unit-meta').textContent = unit ? [unit.y, unit.c, unit.cc && unit.cc + ' cc'].filter(Boolean).join(' · ') : '';
+  byId('custom-price-label').hidden = Boolean(unit);
+  byId('custom-mpv-label').hidden = motorQuote || Boolean(unit);
   byId('copy-quote').hidden = !unit;
   const photo = byId('unit-photo');
-  const cover = unit && covers[unit.s]?.cover;
+  const cover = unit && (motorQuote ? unit.pics?.[0] : covers[unit.s]?.cover);
   photo.hidden = !cover;
   photo.removeAttribute('src');
   photo.onerror = () => { photo.hidden = true; };
@@ -270,15 +290,17 @@ byId('copy-quote').addEventListener('click', async () => {
 document.querySelector('main').addEventListener('input', event => {
   if (event.target.id !== 'unit-selector') update();
 });
-fetch('stock.json', {cache: 'no-cache'}).then(response => {
+fetch(motorQuote ? '/motor-recon/' : 'stock.json', {cache: 'no-cache'}).then(async response => {
   if (!response.ok) throw new Error('Stock unavailable');
-  return response.json();
+  if (!motorQuote) return response.json();
+  const source = new DOMParser().parseFromString(await response.text(), 'text/html');
+  return JSON.parse(source.getElementById('motor-stock').textContent);
 }).then(async units => {
   stock = units.filter(unit => unit.p != null && !/\b(?:BOOKING|BOOKED|LOU)\b/i.test(unit.st || ''));
   for (const unit of stock) byId('unit-selector').add(new Option(unit.s + ' · ' + unit.m, unit.s));
   try {
-    const response = await fetch('covers.json');
-    if (response.ok) covers = await response.json();
+    const response = motorQuote ? null : await fetch('covers.json');
+    if (response?.ok) covers = await response.json();
   } catch { /* Quotes remain available without photos. */ }
   const requested = new URLSearchParams(location.search).get('stok');
   useUnit(requested, false);
@@ -293,6 +315,6 @@ fetch('stock.json', {cache: 'no-cache'}).then(response => {
 });
 useUnit('', false);
 </script>
-<script src="assets/quotation-image.js"></script>
+<script src="assets/quotation-image.js?v=motor1"></script>
 </body>
 </html>
