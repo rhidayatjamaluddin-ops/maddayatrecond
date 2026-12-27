@@ -38,3 +38,8 @@ h1 span{color:var(--gold)}
 footer{background:var(--deep);color:#eef4ff}
 .motor-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem 1rem;padding-block:1rem}
 .motor-foot a{display:flex;align-items:center;min-height:44px;text-underline-offset:.25em}
+
+/* The shared catalogue CSS hides generic navigation on narrow screens. */
+@media(max-width:900px){
+  header .motor-wrap.masthead > nav{display:flex;width:auto;padding-bottom:0}
+}
