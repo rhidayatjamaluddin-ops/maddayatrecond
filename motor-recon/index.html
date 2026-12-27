@@ -319,6 +319,9 @@ function render() {
   const terms = query.split(/\s+/).map(clean).filter(Boolean);
   const sort = el('order').value;
   const stockQuery = clean(el('stock').value);
+  const modelStockQuery = clean(query);
+  const exactStockMatch = bike => stockKey(bike) === modelStockQuery || clean(bike.s) === modelStockQuery;
+  const modelIsStockCode = Boolean(modelStockQuery && bikes.some(exactStockMatch));
   const active = Object.entries(filters).filter(([id]) => el(id).value);
   el('amount').textContent = budget.value === budget.max ? 'Semua' : money(+budget.value);
   matches = bikes.filter(bike => {
@@ -326,7 +329,7 @@ function render() {
     return active.every(([id, {value}]) => value(bike) === el(id).value) &&
       (!stockQuery || clean(bike.s).includes(stockQuery)) &&
       (budget.value === budget.max || (bike.p != null && bike.p <= +budget.value)) &&
-      (stockKey(bike) === clean(query) || terms.every(term => searchable.includes(term)));
+      (modelIsStockCode ? exactStockMatch(bike) : terms.every(term => searchable.includes(term)));
   });
   if (sort === 'year') matches.sort((a,b) => b.y.localeCompare(a.y, 'en', {numeric:true}));
   else if (sort !== 'ready') matches.sort((a,b) => Number(a.p == null) - Number(b.p == null) || (sort === 'asc' ? a.p - b.p : b.p - a.p));
