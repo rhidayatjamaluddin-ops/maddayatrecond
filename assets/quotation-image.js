@@ -20,7 +20,13 @@
       ...data.removed.map(item => [item.name, '−' + format(item.cents)]),
       ...data.added.map(item => [item.name, '+' + format(item.cents)]),
     ];
-    const breakdown = [
+    const breakdown = typeof motorQuote !== 'undefined' && motorQuote ? [
+      ['Harga motosikal', format(quote.body)],
+      ['Insurans', format(data.insurance)],
+      ['Road tax', format(data.roadtax)],
+      ['Caj lain', format(data.fee)],
+      ['Markup loan', format(data.markup)],
+    ] : [
       ['Harga body asal', format(quote.body)],
       ['Potongan free gift', data.discount ? '−' + format(data.discount) : format(0)],
       ['Harga body selepas potongan', format(data.body)],
@@ -78,7 +84,7 @@
     box(13, 13, 854, height - 26, 23, '#f1f5ff');
     box(25, 25, 830, 132, 18, blue);
     photo(logo, 57, 45, 260, 66, 'contain');
-    label('QUOTATION KERETA', 820, 72, 25, '#fff', 800, 'right');
+    label(typeof motorQuote !== 'undefined' && motorQuote ? 'QUOTATION MOTOSIKAL' : 'QUOTATION KERETA', 820, 72, 25, '#fff', 800, 'right');
     label(quote.stock ? 'STOK ' + quote.stock : 'KIRAAN SENDIRI', 820, 109, 20, yellow, 700, 'right');
 
     box(42, 175, 796, 185, 16, '#fff', '#cbd9ed');
