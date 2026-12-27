@@ -9,34 +9,40 @@
   <link rel="stylesheet" href="/assets/motor-recon.css">
   <meta name="ga4-measurement-id" content="G-MBMNR46T16">
   <script src="/assets/analytics.js" defer></script>
+  <script src="/assets/quotation-finance.js"></script>
+  <script src="/assets/unit-story.js?v=motor1" defer></script>
 <style>
-.motor-hero{padding-block:clamp(2rem,5vw,4rem)}
-.motor-catalog{padding-block:2rem}
-.filters,#bikes{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
-.filters{grid-template-columns:2fr repeat(3,1fr);gap:.6rem}
-.filters>*{min-width:0;font:inherit;padding:.7rem;border:1px solid #abbde2;border-radius:.6rem;background:white;color:var(--navy)}
-button{font:inherit;cursor:pointer;border:0}
-[hidden]{display:none!important}
-#bikes article{max-width:430px;display:flex;flex-direction:column;overflow:hidden;background:white;border-radius:1rem;border:1px solid var(--border)}
-.photo{background:#eef2fa;color:var(--navy);display:grid;place-items:center;width:100%;aspect-ratio:4/3;padding:0}
-.photo img{width:100%;height:100%;aspect-ratio:4/3;object-fit:contain}
-.info{display:flex;flex-direction:column;flex:1;padding:1rem;gap:.45rem}
-.info h3,.info p{margin:0}
-.info h3{font-size:1.08rem;line-height:1.35}
-.info p,#count{color:var(--muted);font-size:.93rem}
-.info strong{margin-top:auto;color:var(--blue);font-size:1.35rem}
-.info .motor-btn{justify-content:center}
-.info small{font-weight:700}
-.tag{background:#daf8e5;color:#116044;border-radius:.35rem;padding:.25rem .45rem;margin-right:.4rem}
-.soon{background:#fff0bb;color:#694800}
-#more{margin:1.5rem auto;display:flex}
-dialog{width:min(660px,94vw);border:0;border-radius:1rem;color:var(--navy);padding:1.4rem}
-dialog::backdrop{background:#071d58b8}
-dialog form{text-align:right;position:sticky;top:0}
-.close{border-radius:.5rem;padding:.5rem;background:var(--deep);color:white}
-#detail h2{font-size:1.4rem}
-#gallery img{display:block;width:100%;max-height:64vh;object-fit:contain;margin-bottom:.7rem}
-@media(max-width:850px){.filters{grid-template-columns:repeat(2,1fr)}.filters input,.filters #order{grid-column:1/-1}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:#faf7f2;color:#261a20;font:16px/1.6 system-ui,sans-serif}a{color:inherit}header{position:sticky;top:0;z-index:10;background:#260a15;color:white;border-bottom:1px solid #a77d50}.wrap{max-width:1240px;margin:auto;padding:0 24px}.top{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}.brand{font: bold 23px Georgia;color:#e2c18a;text-decoration:none;white-space:nowrap}nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px}nav a{text-decoration:none}nav a:hover{color:#e2c18a}nav details{position:relative}summary{cursor:pointer}nav details div{position:absolute;background:#450d1d;padding:15px;min-width:200px;display:grid;gap:8px}.menu{display:none}.hero{background:radial-gradient(ellipse at 85% 30%,#781c35,#210a12 70%);color:white;padding:70px 0}.split{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center}h1,h2,h3{line-height:1.15}h1{font: bold clamp(42px,6vw,76px) Georgia;margin:16px 0}h1 span{color:#e2c18a}h2{font: bold clamp(28px,4vw,44px) Georgia;margin:0 0 18px}h3{font-size:20px}.eyebrow{letter-spacing:.16em;font-size:12px;font-weight:700;color:#b78d56}.hero p{color:#e6d9dc}.btn,button{display:inline-block;border:0;background:#d4af77;color:#210a12;padding:12px 18px;border-radius:7px;font:700 14px system-ui;text-decoration:none;cursor:pointer}.outline{background:transparent;border:1px solid #d4af77;color:inherit}.green{background:#176b43;color:white}.actions,.chips{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.chips button{background:#ffffff12;color:white;border:1px solid #ffffff40;padding:7px 12px}.search{display:flex;gap:8px}.search input{flex:1;min-width:0}.hero-art{border:1px solid #d4af7760;border-radius:18px;padding:30px;text-align:center;background:#ffffff08}.hero-art svg{width:100%;height:auto}.band{padding:56px 0}.alt{background:#eee7de}.dark{background:#310b18;color:white}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}.card{background:white;color:#261a20;border:1px solid #e5d9ce;border-radius:12px;padding:22px}.card h3{margin:8px 0}.card p{color:#62555b}.muted{color:#76666c;font-size:14px}.dark .muted{color:#e5d9ce}.tag{font-size:12px;letter-spacing:.08em;color:#9b6c36;font-weight:bold}.num{font: bold 38px Georgia;color:#a77d50}input,select,textarea{width:100%;padding:12px;border:1px solid #cbbfc1;border-radius:7px;background:white;color:#261a20;font:inherit}label{display:block;font-size:14px;font-weight:600;margin:10px 0}label input,label select,label textarea{margin-top:5px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.model-art{background:linear-gradient(140deg,#eee7de,#f8f5ef);padding:16px;border-radius:8px}.model-art svg{width:100%;height:85px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.filters button{background:white;border:1px solid #cbbfc1}.filters button.active{background:#450d1d;color:white}.faq details{background:white;border:1px solid #e5d9ce;padding:16px;margin:8px 0;border-radius:8px}.faq summary{font-weight:700}.wa{position:fixed;bottom:18px;right:18px;z-index:20;box-shadow:0 4px 18px #0003;border-radius:40px}output{display:block;font: bold 30px Georgia;color:#781c35;margin:12px 0}footer{background:#210a12;color:#e4c58b;padding:35px 0}dialog{max-width:550px;width:90%;border:1px solid #d4af77;border-radius:12px;padding:25px}dialog::backdrop{background:#0009}@media(max-width:900px){.menu{display:block}nav{display:none;width:100%;padding-bottom:16px}nav.open{display:grid}.top{flex-wrap:wrap}.split{grid-template-columns:1fr}.hero{padding:40px 0}nav details div{position:static}.fields{grid-template-columns:1fr}.hero-art{padding:16px}.wrap{padding:0 18px}}
+
+.stockcard{padding:0;overflow:hidden;display:flex;flex-direction:column}.stockphoto{height:190px;background:linear-gradient(140deg,#eee7de,#f8f5ef);overflow:hidden}.stockphoto>img{width:100%;height:100%;object-fit:cover;display:block}.stockphoto .noimg{padding:22px;text-align:center}.noimg svg{width:100%;max-height:125px}.noimg small{display:block;color:#8d7974;font-size:12px}.stockbody{padding:17px;flex:1;display:flex;flex-direction:column}.stockbody h3{font-size:17px;min-height:42px;margin:8px 0 5px}.stockbody p{margin:7px 0}.stocktags{display:flex;justify-content:space-between;gap:8px;align-items:center}.status{font-size:11px;background:#f1e8de;padding:3px 6px;border-radius:4px}.stockprice{color:#781c35;font:bold 25px Georgia;margin:9px 0}.stockbtn{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}.stockbtn a,.stockbtn button{font-size:12px;padding:9px 12px}.outline-dark{background:#fff;color:#450d1d;border:1px solid #9e7f6a}.catalogtoolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0 20px}.catalogtoolbar label{display:flex;align-items:center;gap:8px;margin:0}.catalogtoolbar select{width:auto;padding:9px}.loadwrap{text-align:center;margin-top:25px}#detail{width:min(760px,94%);max-width:760px;max-height:90vh;overflow:auto}#detail h2{font-size:28px;margin-top:16px}.detail-photo{width:100%;height:290px;object-fit:contain;background:#160d12;border-radius:10px}.thumbrail{display:flex;overflow-x:auto;gap:7px;margin:9px 0}.thumbrail button{padding:2px;background:#fff;border:1px solid #ddd;flex:none}.thumbrail img{width:90px;height:60px;object-fit:cover}.noimg{text-align:center;padding:18px;background:#f7f2eb;border-radius:10px}#carSpecs{font-size:14px;line-height:1.6;white-space:normal}#carMeta{margin:10px 0}#detail .actions{margin:15px 0}#detail .actions a,#detail .actions button{margin:0}@media(max-width:700px){.stockphoto{height:170px}.stockbody{padding:13px}.stockbody h3{font-size:15px}.stockprice{font-size:21px}.detail-photo{height:230px}}
+.filters{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}.filters button{padding:12px 5px;font-size:13px}.modelgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.modelcard{padding:0;overflow:hidden;text-align:left;font:inherit;width:100%;display:block;transition:transform .15s,box-shadow .15s}.modelcard:hover{transform:translateY(-3px);box-shadow:0 6px 20px #450d1d20}.modelcard .stockphoto{height:auto;aspect-ratio:4/3}.modelbody{padding:15px}.modelbody h3{margin:0 0 5px}.modelbody strong{display:block;color:#781c35;margin-top:8px;font-size:15px}[hidden]{display:none!important}@media(max-width:900px){.filters{grid-template-columns:repeat(4,minmax(0,1fr))}.modelgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.filters{grid-template-columns:repeat(3,minmax(0,1fr))}.modelgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.modelbody{padding:12px}.modelbody h3{font-size:17px}.modelbody strong{font-size:13px}}#detail #download-story {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  padding: 0;
+  border: 1px solid #92abda;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  font: 700 20px/1 system-ui, sans-serif;
+}
+#detail #download-story:disabled { opacity: .55; }
+#detail #story-status { margin: 0 0 8px; font-size: .85rem; }
+</style>
+<link rel="stylesheet" href="/assets/home.css">
+<style>
+  .motor-catalog { padding-block: 2rem; }
+  .motor-catalog .catalogtoolbar { flex-wrap: wrap; }
+  .motor-catalog .stockphoto { display: block; width: 100%; border: 0; padding: 0; border-radius: 0; }
+  .motor-catalog .stockphoto img { object-fit: contain; }
+  .motor-catalog .catalog-search { margin-block: 1rem .75rem; }
+  #brand-filters { margin-bottom: .75rem; }
+  #bikeStatus { min-width: 0; }
+  #bikes { margin-top: 1rem; }
+  #more { margin-top: 1rem; }
+  #unit-incoming.ready-label { background: #daf8e5; color: #116044; }
 </style>
 </head>
 <body>
@@ -65,22 +71,54 @@ dialog form{text-align:right;position:sticky;top:0}
     <section class="motor-wrap motor-catalog" id="stok" aria-labelledby="stock-title">
       <h2 id="stock-title">Katalog motosikal</h2>
       <p>Senarai 24 Dis 2026 · Sahkan ketersediaan dan harga dengan Maddayat sebelum menempah.</p>
-      <div class="filters">
-        <input type="search" id="q" placeholder="Cari model, warna atau no. stok" aria-label="Cari motosikal">
-        <select id="brand" aria-label="Jenama"><option value="">Semua jenama</option></select>
-        <select id="status" aria-label="Status stok"><option value="">Semua status</option><option>Ready Stock</option><option>Incoming</option></select>
-        <select id="order" aria-label="Susunan"><option value="">Ready Stock dahulu</option><option value="asc">Harga terendah</option><option value="desc">Harga tertinggi</option><option value="year">Tahun terbaru</option></select>
+      <form class="search catalog-search" id="catalog-search" role="search">
+        <input type="search" id="q" placeholder="Cari model, warna atau no. stok" aria-label="Cari motosikal" enterkeyhint="search">
+        <button class="btn" type="submit">Cari</button>
+      </form>
+      <div class="filters" id="brand-filters" aria-label="Jenama motosikal"></div>
+      <div class="catalogtoolbar">
+        <p id="count" role="status" class="muted"></p>
+        <button class="btn outline-dark" id="copy-search" type="button" hidden>Salin link carian</button>
+        <label>Status <select id="bikeStatus"><option value="">Semua status</option><option>Ready Stock</option><option>Incoming</option></select></label>
+        <label>Susun ikut <select id="order"><option value="">Ready Stock dahulu</option><option value="asc">Harga rendah ke tinggi</option><option value="desc">Harga tinggi ke rendah</option><option value="year">Tahun terbaru</option></select></label>
       </div>
-      <p id="count" role="status"></p>
-      <div id="bikes"></div>
-      <button class="motor-btn motor-btn-dark" id="more">Lihat lagi</button>
-      <dialog id="detail" aria-labelledby="unit">
-        <form method="dialog"><button class="close">Tutup ×</button></form>
-        <h2 id="unit"></h2>
-        <div id="gallery"></div>
-        <p id="spec"></p>
-        <a class="motor-btn" id="enquire">Tanya unit ini di WhatsApp</a>
-      </dialog>
+      <div id="bikes" class="grid"></div>
+      <p class="loadwrap"><button id="more" type="button" class="btn">Tunjuk lagi</button></p>
+      <dialog id="detail" aria-labelledby="dt">
+  <div class="unit-poster">
+    <div class="unit-poster-header">
+      <span class="brand unit-brand"><span class="brand-logo"><img src="/assets/maddayat-logo.png" alt="Maddayat Recond"></span></span>
+      <span id="dd" class="unit-stock"></span>
+      <button id="download-story" type="button" title="Muat turun gambar Story" aria-label="Muat turun gambar Story" hidden>↓</button>
+      <button id="close" type="button" aria-label="Tutup butiran motor">×</button>
+    </div>
+    <div class="unit-poster-body">
+      <p id="story-status" class="muted" role="status" hidden></p>
+      <span id="unit-incoming" class="incoming-label" hidden>INCOMING</span>
+      <h2 id="dt"></h2>
+      <p id="unit-variant" class="unit-variant" hidden></p>
+      <div class="unit-photo-frame">
+        <div id="photobox"></div>
+        <div class="unit-price"><span>Harga jualan</span><strong id="unit-price-value"></strong></div>
+      </div>
+      <p id="unit-monthly" class="catalog-monthly"></p>
+      <div id="unit-thumbs" class="thumbrail" aria-label="Galeri gambar unit" hidden></div>
+      <dl id="carMeta" class="unit-specs"></dl>
+      <p id="carSpecs"></p>
+      <p id="unit-status" class="muted"></p>
+    </div>
+    <div class="unit-poster-footer">
+      <span>WhatsApp 018-349 6909</span>
+      <span>maddayatrecond.com</span>
+    </div>
+  </div>
+  <div class="unit-actions">
+    <a class="btn green" id="dw">WhatsApp</a>
+    <button class="btn outline-dark" id="share-detail" type="button">Kongsi</button>
+    <a class="btn" id="fromCar">Kira Loan</a>
+  </div>
+  <a id="drivePictures" class="unit-drive" target="_blank" rel="noopener">Lihat semua gambar Stock No</a>
+</dialog>
       <noscript>Aktifkan JavaScript untuk lihat senarai motosikal atau hubungi kami melalui WhatsApp.</noscript>
     </section>
   </main>
@@ -94,63 +132,221 @@ dialog form{text-align:right;position:sticky;top:0}
 [{"s":"SM 99","y":"2025/7","m":"BMW S1000 RR","c":"BLACK","f":"(9243 KM) GRADE: 5","status":"Ready Stock","note":"","p":130000,"priceNote":"","pics":["11tE6Nduh9vMASxuO3kCQLaZo4os8dbom"]},{"s":"DM 10","y":"2025/5","m":"BMW S1000 RR","c":"BLACK","f":"(2,756 KM) GRADE: 6","status":"Ready Stock","note":"","p":133000,"priceNote":"","pics":["1o22rPIZMP3ZHmpON2iO3xQyrV0FvRuZ1"]},{"s":"DM 05","y":"2026","m":"DUCATI PANIGALE V4S 7G","c":"RED","f":"DUCATI TRACTION CONTROL (DTC) DVO, DUCATI WHEELIE CONTROL (DWC) DVO, DUCATI SLIDE CONTROL (DSC), ENGINE BRAKE CONTROL (EBC), DUCATI VEHICLE OBSERVER (DVO), DUCATI BRAKE LIGHT (DBL), RIDE-BY- WIRE, DUCATI QUICK SHIFT 2.0, NEW BIKE","status":"Ready Stock","note":"","p":243000,"priceNote":"","pics":["1cu7-_zURYa0NXE3nWgfIOqFwqCRSZs8W","1bCvec_TzRyxxvhcoYDH5rZHBKtKB6Zjy"]},{"s":"WM 145","y":"2025/2","m":"DUCATI PANIGALE V4S","c":"RED","f":"(1,406 KM) GRADE: 7","status":"Ready Stock","note":"","p":213000,"priceNote":"","pics":["1Ldk1VZHsEwjZRwRbRNPKi-0FivFD_72N","1vVzDb-TFc8j-1oIlq5DLUWX9_lyRaMuF"]},{"s":"SM 101","y":"2024/3","m":"DUCATI MULTISTRADA V4S","c":"RED","f":"(3170 KM) GRADE: 6","status":"Ready Stock","note":"","p":124000,"priceNote":"","pics":["1p68BoYz6TDeeynJ4l-7kkaFAo5nv-S7J","17keUYVQxjxLVM0P0Z6OmN07QnMaTKCCi"]},{"s":"WM 38","y":"2023/8","m":"HARLEY DAVIDSON ELECTRA GLIDE HIGHWAY KING","c":"ORANGE","f":"(6634 KM)","status":"Ready Stock","note":"","p":160000,"priceNote":"","pics":["1YomaevmXWad0t7-5uk_Ku94ox-GWHrGv","1fDIToya3X5byB9OMD5-cGFRRGySd9Lsh"]},{"s":"SM 83","y":"2023/11","m":"HARLEY DAVIDSON CVO STREET GLIDE 121","c":"SILVER","f":"(5,916 KM) GRADE: 5A","status":"Ready Stock","note":"","p":203000,"priceNote":"","pics":["1RCO2uqUa-F8ILOxHm35rg-UpK8daPrNo","13fe3boHnU6E3xUNXyRgcXntnV1hSUbI_"]},{"s":"WM 116","y":"2025/4","m":"HARLEY DAVIDSON FLHXSE 1980 CVO STREET GLIDE","c":"BLACK/ORANGE","f":"LOW MILEAGE (232 KM) GRADE: 6","status":"Ready Stock","note":"","p":240000,"priceNote":"","pics":["1AQ-uwrDvWyH-zRRw33hqgtjxrAu4Idgl"]},{"s":"WM 83","y":"2024/2","m":"HARLEY DAVIDSON FLTRXSE CVO ROADGLIDE (NEW BIKE)","c":"SILVER","f":"MAMBA REVERSE GEAR (10 KM) GRADE: 5","status":"Ready Stock","note":"","p":235000,"priceNote":"","pics":["13Gy2peHUfI8DeI8zYgoCn1_De7n1Acfr","1dMO-S6mHT9eH8_CaefhLa826siMwTZM4"]},{"s":"WM 155","y":"2022/11","m":"HARLEY DAVIDSON FXRST LOW RIDER SOFTAIL EL DIABLO","c":"RED","f":"OPTIONAL SEAT, AFTERMARKET STEERING POST, AFTERMARKET PARTS. GRADE: 4","status":"Ready Stock","note":"","p":152000,"priceNote":"","pics":["1ye-Pf1_nMtHxJk9TasK2_pTEL1V8vCso","1wGkjwrJ-T-XnxvIEgngJqS9m7SQAyNBv"]},{"s":"DM 11","y":"2024","m":"HARLEY DAVIDSON LOW RIDER ST","c":"GREY","f":"(5,240 KM)","status":"Ready Stock","note":"","p":125000,"priceNote":"","pics":["1u25KDfUvRvYpCjy8v9YDF-AQfJqK5Gle","1thdt9KJ1DlwNt4gpfwudtnBDtKXZ0jHA"]},{"s":"WM 78","y":"2024/12","m":"HARLEY DAVIDSON LOW RIDER ST 117","c":"RED","f":"GRADE: 7","status":"Ready Stock","note":"","p":128000,"priceNote":"","pics":["1SGuslxn1aW8A-UHZUgMWC89d0uz8jXLy","1T6O9yEGU4JoBWhDxxWHoao0iFfja3Cnw"]},{"s":"SM 58","y":"2024/3","m":"HARLEY DAVIDSON LOW RIDER ST 117","c":"BLACK","f":"SOFTAIL LOW RIDER ST, (6,814 KM) GRADE: 4","status":"Ready Stock","note":"","p":125000,"priceNote":"","pics":["1COq6ya_0kWVDJ90HIZXrHIff3yJuILqI"]},{"s":"DM 12","y":"2022","m":"HARLEY DAVIDSON ROAD GLIDE LIMITED 114 / FLTRK","c":"BLACK","f":"(514 KM)","status":"Ready Stock","note":"","p":143000,"priceNote":"","pics":["1V_lkSgKPLIjeA8B1iyt1kHcCGDa90APg"]},{"s":"SM 156","y":"2023","m":"HARLEY DAVIDSON FXLRST1920 LOW RIDER ST","c":"BLACK","f":"(9,900 KM) GRADE: 5","status":"Ready Stock","note":"","p":123000,"priceNote":"","pics":["1iXz9BE3s2r6cKSIridS7P1DsnQ4ooJaP","1T1DxGbs713SonFu_m4YlGEQNBE9k0Bws"]},{"s":"WM 94","y":"2022/5","m":"HARLEY DAVIDSON SPORTSTER 48","c":"BLACK","f":"(3000 KM)","status":"Ready Stock","note":"","p":90000,"priceNote":"","pics":["1H0wVx5soGBgnMe0D9pkGSs-m-SNY7BaE","1x1z3E4PGE6hARur1qzAglo4YBBWn-kXf"]},{"s":"WM 35","y":"2022/8","m":"HARLEY DAVIDSON SPORTSTER 48","c":"BLACK","f":"DOUBLE SEAT, BACK REST, (2,800KM)","status":"Ready Stock","note":"","p":90000,"priceNote":"","pics":["1-98wQiSlK3N-khKWaBIt9T_RfRuxyIfm","160iC6g6lXRc-AmsAT6hj_XT2YjFnvkGX"]},{"s":"SM 67","y":"2022/2","m":"HARLEY DAVIDSON SPORTSTER 48","c":"BLUE","f":"GRADE: 5","status":"Ready Stock","note":"","p":86000,"priceNote":"","pics":["11GoCBKFx7KLb4_oDaZ7IzNqXOJTj02yJ"]},{"s":"WM 84","y":"2022/1","m":"HARLEY DAVIDSON SPORTSTER 48","c":"BLACK","f":"(1,347 KM) GRADE: 5","status":"Ready Stock","note":"","p":90000,"priceNote":"","pics":["1zJm7LmkeqXG43kQBIrcOQtggMDRHIjpP"]},{"s":"SM 104","y":"2025/4","m":"HARLEY DAVIDSON STREET GLIDE 117","c":"BLACK","f":"(4791 KM) GRADE: 5","status":"Ready Stock","note":"","p":175000,"priceNote":"","pics":["19i2-RYomMn29dfuzUbtvQn_XA5FF_zeI","1YUEEw1vyK2WKKidqeNFU6G2xOHekgSDC"]},{"s":"WM 127","y":"2025/3","m":"HARLEY DAVIDSON STREET GLIDE 117","c":"WHITE","f":"(1,915 KM)","status":"Ready Stock","note":"","p":165000,"priceNote":"","pics":["1RmfJF3SO3mgdaFytk_y_HwtpB5fg48h7"]},{"s":"WM 156","y":"2024","m":"HARLEY DAVIDSON STREET GLIDE 117","c":"BLUE","f":"(1,695 KM)","status":"Ready Stock","note":"","p":160000,"priceNote":"","pics":["1QJf-uS9GQQkQvEwy6UaKffS9BvVwtayz"]},{"s":"WM 93","y":"2025/9","m":"HARLEY DAVIDSON STREET GLIDE 117 EDITION ONE","c":"BLACK","f":"40 UNIT LIMITED IN JAPAN (1600 KM) GRADE: 5","status":"Ready Stock","note":"","p":175000,"priceNote":"","pics":["1pJlfYERRuMnrxEiRPnfajq5ENFugqqLA","1ZjtBr6BnVzHuL_hR0ssi3eHcVfx3mjwZ"]},{"s":"SM 105","y":"2023/10","m":"HARLEY DAVIDSON STREET GLIDE CVO","c":"GREY","f":"(5181 KM) GRADE: 5","status":"Ready Stock","note":"","p":198000,"priceNote":"","pics":["1ByHeTENRUnXaafbGZ8ap7DMVVioYCMt7"]},{"s":"SM 106","y":"2024/4","m":"HONDA CBR 1000 RR-R FB SP","c":"RED","f":"(10645 KM) GRADE: 4","status":"Ready Stock","note":"","p":115000,"priceNote":"","pics":["1GIT3J0ouTxqEhprOxCSBXQoeRzd7TFJA","11dtgIcHkyDo7XWxv5ZGg3qIaszw9x2HQ"]},{"s":"SM 159","y":"2025/8","m":"HONDA GOLDWING GL1800 DCT","c":"SILVER","f":"(4,157 KM) GRADE: 6","status":"Ready Stock","note":"","p":175000,"priceNote":"","pics":["1i2lf7GwTVGtKi-YhHvfBbEhTlCQ4j_Dg","1e8te8gL4wJpN5pDJQBWbY9JmCxx0uhy1"]},{"s":"SM 155","y":"2025/4","m":"HONDA GL1800 TOUR DTC","c":"RED","f":"(6,091 KM) GRADE: 5","status":"Ready Stock","note":"","p":175000,"priceNote":"","pics":["19sVjbnSz8NlfLnB5U67GkdyB25_dt3gr"]},{"s":"DM 14","y":"2025/9","m":"HONDA NT1100","c":"GREY","f":"(5,501 KM) GRADE: 5","status":"Ready Stock","note":"","p":98000,"priceNote":"","pics":["1H8O3TqksW06eeyfhlN5V-6kO23qECvRz"]},{"s":"WM 85","y":"2023/10","m":"HONDA FORZA","c":"GREY","f":"AKROPOVIC EXHAUST W/ CARBON, CENTRE STORAGE BAG, UPGRADED GIVI FRONT SCREEN, APPLE CAR PLAY, SAT NAVIGATION, WIND DEFLECTORS, RERA STORAGE BOX (6500 KM)","status":"Ready Stock","note":"","p":86000,"priceNote":"","pics":["1qA925TBQZ0AS_CcuaAIBtqgHAKOjTInH"]},{"s":"WM 87","y":"2023/10","m":"HONDA FORZA","c":"BLUE","f":"BACK BOX, TINTED SCREEN, CRASH BARS AND CENTRE STAND (4000 KM)","status":"Ready Stock","note":"","p":86000,"priceNote":"","pics":["1rAwsSBzzaRu5DpMl5MjWENujC9Euw8uU"]},{"s":"WM 117","y":"2023/4","m":"HONDA FORZA","c":"BLUE","f":"3 RIDING MODES, 3 LEVEL HONDA SELECTABLE TORQUE CONTROL (HSTC), 5- INCH COLOUR TFT DISPLAY, HONDA SMARTPHONE VOICE CONTROL SYSTEM, BLUETOOTH SMARTPHONE CONNECTIVITY, LED HEADLIGHTS, LED TAIL LIGHT, LED INDICATORS, SMART KEY/KEYLESS IGNITION, USB-C CHARGING SOCKET, 22-LITRE UNDER-SEAT STORAG, FRONT GLOVEBOX, SELF-CANCELLING INDICATORS, ABS, PARKING BRAKE (6,500 KM)","status":"Ready Stock","note":"","p":86000,"priceNote":"","pics":["1Zic4O_7_ejPVgZN5CH3xYFT2-y3_S8Ec"]},{"s":"WM 118","y":"2024/7","m":"HONDA FORZA","c":"RED","f":"TOP BOX, METAL FOOTPLATES, LCD SCREEN (3,500 KM)","status":"Ready Stock","note":"","p":85000,"priceNote":"","pics":["1p_yP-_-Pq3JvhyKRi0XUj7L-qfvlPdS1","1Y3NZxWYzvJimP0oExeDz1Zkq6TT9fjib"]},{"s":"WM 139","y":"2024/3","m":"HONDA FORZA NSS 750 R","c":"BLACK","f":"","status":"Ready Stock","note":"","p":90000,"priceNote":"","pics":["1Cnp5ZIAb-BMO5hZ2GBOX8bnw8-wmqw8b","1M6SwUGZ23aLqXQ_8tnzluJG_VWrDz6xo"]},{"s":"WM 80","y":"2025/4","m":"HONDA X-ADV EURO","c":"WHITE","f":"","status":"Ready Stock","note":"","p":95000,"priceNote":"","pics":["1VZ6J97euCClR37f0RqOP0kK09D1fPtmi","1R4XbcXzZsM4xGp3Vh1Eqo2axxhPufiVw"]},{"s":"WM 112","y":"2025/10","m":"HONDA X-ADV 750-T","c":"WHITE","f":"UPDATED 6-SPEED DCT, THROTTLE BY WIRE, RIDING MODES: STANDARD, RAIN, SPORT, GRAVEL+USER, 3 LEVEL HSTC TRACTION CONTROL, 5-INCH COLOUR TFT DISPLAY, HONDA SMARTPHONE VOICE CONTROL, SMART KEY, FULL LED LIGHTING WITH DRL, HONDA SMARTPHONE VOICE CONTROL, SMART KEY, FULL LED LIGHTING WITH DRL, 41 MM CARTRIDGE-STYLE USD FORKS, RADIAL-MOUNT 4-PISTON FRONT BRAKES, ADJUSTABLE WINDSCREEN, UNDER-SEAT STORAGE, USB TYPE-C CHARGING, ADVENTURE- STYLE 17\"/15\" WHEELS (1,800 KM)","status":"Ready Stock","note":"","p":100000,"priceNote":"","pics":["1qX1t1NnNRAtvkaac-PJsHt3pY2Oq6Ubr","1rduxTxNtzSlLQMJ1V5OQzZ5dZVUhMA5W"]},{"s":"SM 129","y":"2023/7","m":"HONDA X-ADV V2","c":"GREY","f":"(5,000 KM) GRADE: 5","status":"Ready Stock","note":"","p":87000,"priceNote":"","pics":["1os7CVNWxF-mDzdDMfX2QgJ2OrvyUeqGi"]},{"s":"SM 167","y":"2025/1","m":"HONDA X-ADV V3","c":"YELLOW","f":"1 SMARTKEY TOP BOX (5,603 KM) GRADE: 5","status":"Ready Stock","note":"","p":105000,"priceNote":"","pics":["1u00bPv93M4h9ns5PVftfNP9Hc5pafvh9"]},{"s":"WM 151","y":"2025/4","m":"HONDA X-ADV V3","c":"YELLOW","f":"3 BOXES (3,719 KM)","status":"Ready Stock","note":"","p":108000,"priceNote":"","pics":["1QdglkydaSursq6NselKU1byIlacMHVOg"]},{"s":"SM 121","y":"2025/10","m":"HONDA X-ADV V3","c":"WHITE","f":"(12,000 KM) GRADE 5","status":"Ready Stock","note":"","p":95000,"priceNote":"","pics":["1PAoYzfvRKjPCzQOA3Rbxt_X6j57rd0li"]},{"s":"SM 157","y":"2025/9","m":"HONDA X-ADV V3","c":"GREY","f":"LOW MILEAGE (247 KM) GRADE: 7","status":"Ready Stock","note":"","p":95000,"priceNote":"","pics":["1RidX1MCTRy1hLNEMrJUDJNnXTCCzOzo9"]},{"s":"SM 158","y":"2025/6","m":"HONDA X-ADV V3","c":"WHITE","f":"(1,659 KM) GRADE: 7","status":"Ready Stock","note":"","p":100000,"priceNote":"","pics":["1W0-CJi9XLL3qeHytyrdwkEPCGYy6YU0_"]},{"s":"WM 160","y":"2025/9","m":"HONDA X-ADV V3","c":"GREY","f":"(330 KM) GRADE: 5","status":"Ready Stock","note":"","p":100000,"priceNote":"","pics":["1ddR-e9kPno3i2zEEe7Qo1lRwvjmshBpj"]},{"s":"SM 126","y":"2025/8","m":"HONDA X-ADV V3","c":"YELLOW","f":"(760 KM) GRADE: 6","status":"Ready Stock","note":"","p":113000,"priceNote":"","pics":["18BZUxRAmcQCZPIcG23gugq01Vsc1mAdL","1qecUcHPdvdNin-KCbkrlmuCEmJ5rv9Xt"]},{"s":"SM 127","y":"2025/9","m":"HONDA X-ADV V3","c":"GREY","f":"LOW MILEAGE (1 KM) GRADE: 6","status":"Ready Stock","note":"","p":99000,"priceNote":"","pics":["1vtuDMRzBz7LFHcC5TPwK5BH_3AFSww8a","12SShZ9h0Pv2i5LmKKNp2xFpRWVPV8_Of"]},{"s":"SM 130","y":"2025/4","m":"HONDA X-ADV V3","c":"YELLOW","f":"(3,100 KM) GRADE: 5","status":"Ready Stock","note":"","p":110000,"priceNote":"","pics":["1c09RTmi8g6c4UZDxO7u3wK9It0-Qn_Hs"]},{"s":"WM 154","y":"2025/6","m":"HONDA X-ADV V3","c":"WHITE","f":"1 BOX (8,987 KM) GRADE: 5","status":"Ready Stock","note":"","p":90000,"priceNote":"","pics":["1lmGFIqwkPOvb1wWv1ZIeyhrtOnnnvoi0"]},{"s":"SM 131","y":"2025/2","m":"HONDA X-ADV V3","c":"YELLOW","f":"(3,000 KM) GRADE: 6","status":"Ready Stock","note":"","p":110000,"priceNote":"","pics":["1JORGKexA_TKq1OiYIkNfUtyEFAnpvRtP"]},{"s":"SM 120","y":"2025/6","m":"HONDA X-ADV V3","c":"YELLOW","f":"(7,099 KM) GRADE: 5","status":"Ready Stock","note":"","p":105000,"priceNote":"","pics":["1_IfqAjnX-b9rMvCBKu23LekVVf8wVRWq"]},{"s":"SM 134","y":"2025/8","m":"HONDA X-ADV V3","c":"YELLOW","f":"(4,900 KM) GRADE: 5","status":"Ready Stock","note":"","p":109000,"priceNote":"","pics":["1ivWYqpz579fVVlaHFrDY7UkpL_VYfqSs"]},{"s":"WM 90","y":"2025/8","m":"HONDA X-ADV V3","c":"WHITE","f":"LOW MILEAGE (768 KM) GRADE: 5","status":"Ready Stock","note":"","p":95000,"priceNote":"","pics":["1MqzXbDzZ6ZI_NZLAjpArFsqxOtZJ5MDt","1TIRk5Ac-tk2ffZyb0R5aDkWXdlsxuSBK"]},{"s":"WM 101","y":"2024/12","m":"HONDA X-ADV V3","c":"WHITE","f":"LOW MILEAGE (111 KM) GRADE: 5","status":"Ready Stock","note":"REG DEC","p":95000,"priceNote":"","pics":["15V2LJErmFu3nwUpRh-ZgnRSAznYwT6v7"]},{"s":"WM 110","y":"2025/9","m":"HONDA X-ADV V3","c":"WHITE","f":"(2,816 KM) GRADE: 6","status":"Ready Stock","note":"","p":95000,"priceNote":"","pics":["1eIKALGmUSRp_-y7zrhxJCJpFfNyYAXMC"]},{"s":"SM 133","y":"2025/8","m":"HONDA X-ADV V3","c":"YELLOW","f":"(700 KM) GRADE: 7","status":"Ready Stock","note":"","p":113000,"priceNote":"","pics":["1oCkAo_TOVHNDkTXd3R4u943aYvh2yXJM","1z5_ARnorLcB6XDGq1x8FxPViSzpSFF8F"]},{"s":"WM 77","y":"2025/9","m":"HONDA X-ADV V3","c":"YELLOW","f":"(4300 KM) GRADE: 6","status":"Ready Stock","note":"","p":104000,"priceNote":"","pics":["1mQEcju4dz2PwU-Z0NiDVAZZTQjCtE08K"]},{"s":"WM 100","y":"2025/7","m":"HONDA X-ADV V3","c":"YELLOW","f":"REAR BOX (2100 KM) GRADE: 7","status":"Ready Stock","note":"","p":105000,"priceNote":"","pics":["12sse9dUWMuycRBIcCAzQu-SVcBihRl_3"]},{"s":"WM 102","y":"2024/12","m":"HONDA X-ADV V3","c":"YELLOW","f":"(3200 KM) GRADE: 7","status":"Ready Stock","note":"REG DEC","p":98000,"priceNote":"","pics":["1YfyLm-rHjQWzmPHER3lIKEmfYavXOEuT"]},{"s":"WM 76","y":"2025/7","m":"HONDA X-ADV V3","c":"YELLOW","f":"(1301 KM) GRADE: 6","status":"Ready Stock","note":"","p":105000,"priceNote":"","pics":["1EHJ_ACKteeQid93FJhBTDm-a82Z2_u_h"]},{"s":"SM 110","y":"2025/5","m":"HONDA X-ADV V3","c":"YELLOW","f":"(13000 KM) GRADE: 4","status":"Ready Stock","note":"","p":105000,"priceNote":"","pics":["1r3p1y19O3warqYb9cyp3BFBFzpmdCi7s"]},{"s":"WM 95","y":"2025/6","m":"HONDA X-ADV V3","c":"WHITE","f":"(7390 KM) GRADE: 6","status":"Ready Stock","note":"","p":95000,"priceNote":"","pics":["1fPxAagIXfm5epQWIeJZ9JhzNfqw9Jqcg"]},{"s":"DM 09","y":"2023","m":"YAMAHA YZF-R1 60TH ANNIVERSARY","c":"WHITE","f":"(6238 KM)","status":"Ready Stock","note":"","p":123000,"priceNote":"","pics":["1EWUDWIkiFe5_p2QvP0EQd29z4fooEV_T"]},{"s":"SM 90","y":"1984","m":"YAMAHA RZV500R","c":"YELLOW","f":"","status":"Ready Stock","note":"AP CLASSIC","p":160000,"priceNote":"","pics":["1V0Be-sGhe3Be4iHdT2oXM3sVGW7Gyg21","1sicCt7DXwo2LaIVU9T8R623otOMbbHRD"]},{"s":"SM 97","y":"1984","m":"YAMAHA RZV500R","c":"","f":"","status":"Ready Stock","note":"AP CLASSIC","p":155000,"priceNote":"","pics":["1EGKiKKKxxwuqPeiQnabIMmcSEJew6x3M","1gwx-D3qxuOtmpgQ_BaAOwh4B4P5tLb9L"]},{"s":"WM 54","y":"2024/9","m":"BMW R1250GS ADV","c":"BLUE","f":"(13,261 KM) GRADE: 4","status":"Incoming","note":"","p":125000,"priceNote":"","pics":["1pUh9YAb45dBdxSN4NeefFbcZAkAaRaz2"]},{"s":"SM 141 (AP2027)","y":"2023/1","m":"BMW R1250GS ADV","c":"BLUE","f":"(17,000 KM) GRADE: 4","status":"Incoming","note":"REG JAN","p":115000,"priceNote":"","pics":["1HMDO1TBzHyVqbkNARJerd6dKpKLfJX2z"]},{"s":"WM 120 (AP2027)","y":"2023/2","m":"BMW R1250 GS ADV","c":"WHITE","f":"3 BOXES (12,170 KM) GRADE: 5","status":"Incoming","note":"REG FEB","p":119000,"priceNote":"","pics":["1WqUXI5VUdgNUM80ySCkUtHQKua0KT4BE"]},{"s":"SM 164 (AP2027)","y":"2023/12","m":"BMW R1250 GS ADV","c":"WHITE/BLUE","f":"3 BOXES (16,819 KM) GRADE: 4.5","status":"Incoming","note":"","p":120000,"priceNote":"","pics":["1fgapE0XvVDe96Y05SDtQ4FyyNOdy1n5B"]},{"s":"WM 123","y":"2023","m":"BMW R1250 GS ADV","c":"BLACK/BLUE","f":"3 BMW BOX (14,607 KM)","status":"Incoming","note":"","p":120000,"priceNote":"","pics":["1KMwzOdyjh0oPLTte2T7XkOTDMyf-fo_v"]},{"s":"WM 124 (AP2027)","y":"2024/1","m":"BMW R1250 GS ADV","c":"BLACK","f":"3 BOXES (2,598 KM) GRADE: 5","status":"Incoming","note":"","p":125000,"priceNote":"","pics":["1JQaoTUx1ys2ZKb-W9wTuD0tOyMQWglto"]},{"s":"SM 168 (AP2027)","y":"2025/9","m":"BMW R1300 GS TOURING ASA","c":"WHITE","f":"3 BOXES (6,403 KM)","status":"Incoming","note":"","p":null,"priceNote":"","pics":["1UKzcyGZlrmNM7kWZHDEXEwTGc1kDvtpY","1ZJ5UFiawg007I0wDa_m6YuhPToSo3ifY"]},{"s":"WM 161 (AP2027)","y":"2025/12","m":"BMW R1300 RT TOURING ASA","c":"BLACK","f":"NEW BIKE, 3 BOXES (589 KM)","status":"Incoming","note":"","p":165000,"priceNote":"","pics":["1AC6StYNtqOO3pmjC-gg0fI6lhdt4I53H"]},{"s":"WM 121 (AP2027)","y":"2025/1","m":"BMW R1300 GS ADV ASA","c":"WHITE/RED/BLUE","f":"3 BOXES (6,099 KM) GRADE: 7","status":"Incoming","note":"","p":147000,"priceNote":"","pics":["1NbUslvbsmeTPWW4T_tn7PRigflE2AJLg","1FixIcQ03AyJN2RUmWi0Lenft3QDBTjbd"]},{"s":"SM 166 (AP2027)","y":"2025/5","m":"BMW R1300 GS ADV ASA","c":"WHITE/BLUE/RED","f":"3 BOXES (10,774 KM) GRADE: 5","status":"Incoming","note":"","p":145000,"priceNote":"","pics":["1i89TZsSE03AWcLsLmw_iWNoMxC16Z_ia","1s1wT0u-yeL34iBbL9DztgAeW-QYDa8Jk"]},{"s":"WM 125","y":"2025/3","m":"BMW R1300 GS ADV ASA","c":"WHITE/RED/BLUE","f":"TROPHY EDITION, BMW 3 BOXES (1,254 KM) GRADE: 7","status":"Incoming","note":"REG MARCH","p":150000,"priceNote":"","pics":["1_ZlBlC9ZsDOdumkW8RFxDkQT6m03FauY","16NGu7J3ZCufJOFESFCJgzlTnCA6rUjzW"]},{"s":"WM 126","y":"2024/12","m":"BMW R1300 GS ADV ASA","c":"WHITE/BLUE","f":"3 BOX (6,398 KM) GRADE: 5","status":"Incoming","note":"","p":145000,"priceNote":"","pics":["1hxX_U2ztGPzzZtDhgZ2zAfg83mlFEQEP"]},{"s":"SM 144 (AP2027)","y":"2026/3","m":"DUCATI MULTISTRADA V4RS","c":"WHITE/RED","f":"(2,260 KM)","status":"Incoming","note":"","p":235000,"priceNote":"","pics":["1BbpbMwuRUmzczeN4PXA1g6oCKupGGFta","1qoQW_-jDHRZ_TMXv5MP4ev_JDOP2pvWO"]},{"s":"WM 72 (AP2027)","y":"2026/3","m":"DUCATI MULTISTRADA V4RS","c":"WHITE/ORANGE","f":"AFTERMARKET CLUTCH, AFTERMARKET CLUTCH COVER (7,352 KM) GRADE: 6","status":"Incoming","note":"","p":235000,"priceNote":"","pics":["1X3uFSRLUWod5GbpnGknyHkaBKBbuCKGl"]},{"s":"WM 143 (AP2027)","y":"2026/1","m":"DUCATI MULTISTRADA V4S","c":"RED","f":"(2,732 KM) GRADE: 5","status":"Incoming","note":"","p":160000,"priceNote":"RM145,000 jika daftar Januari","pics":["1W-2pxDf9aOMSieLbDVkEIBZTv3YHWYBo"]},{"s":"SM 116","y":"2025/9","m":"DUCATI PANIGALE V4S","c":"RED","f":"(2,357 KM) GRADE: 5","status":"Incoming","note":"","p":185000,"priceNote":"","pics":["1XakaAtCL5ZpmH0Fr4E4f25wIpDDPZLVh","1eD5JJck4yvjEsaCc_pTcK2gxw1Pam2Ir"]},{"s":"WM 144 (AP2027)","y":"2026/1","m":"DUCATI PANIGALE V4S","c":"RED","f":"NEW BIKE (298 KM)","status":"Incoming","note":"","p":205000,"priceNote":"","pics":["1VcQ93OgZaHTorNgz75HEuAQ1JEMUutD-"]},{"s":"WM 146 (AP2027)","y":"2026/9","m":"DUCATI PANIGALE V4S","c":"RED","f":"NEW BIKE (1 KM) GRADE: 9","status":"Incoming","note":"","p":205000,"priceNote":"","pics":["1U2QqYWR4r91iJUfD5FlveVd2BlXlvjCT","10z7wYams0ExjNHRcXLl_j5uVPaxjdhEj"]},{"s":"SM 136","y":"2025/1","m":"DUCATI PANIGALE V4S","c":"RED","f":"(2 KM) GRADE: 9","status":"Incoming","note":"","p":225000,"priceNote":"","pics":["1sdH476DxmRmLPMNB-Sl_1sipc9Iqhq4-"]},{"s":"SM 145 (AP2027)","y":"2026/9","m":"DUCATI PANIGALE V4S","c":"RED","f":"(2 KM)","status":"Incoming","note":"","p":235000,"priceNote":"","pics":["16d4TaLdgPrTvSUTWh24xulWhD6Koj-AM","1Vd5G6D4s5U-ootRYmd0fpv-X8hITh_oI"]},{"s":"WM 137","y":"2025/9","m":"HARLEY DAVIDSON CVO STREET GLIDE","c":"RED","f":"(1 KM)","status":"Incoming","note":"","p":230000,"priceNote":"","pics":["1D4Va8nGkguo454QS5KyvEiwxTvf_Dhdm"]},{"s":"SM 169 (AP2027)","y":"2023","m":"HARLEY DAVIDSON FLHRXS ROOADKING SPECIAL","c":"BLACK","f":"(1,951 KM)","status":"Incoming","note":"","p":140000,"priceNote":"","pics":["1EuSqTWebWhd2lnVv-DmM3LmIGHvEkCaa"]},{"s":"WM 148","y":"2025/4","m":"HARLEY DAVIDSON FLHXSE 1980 CVO STREET GLIDE","c":"BLACK/ORANGE","f":"WITH REVERSE GEAR (5,817 KM) GRADE: 5","status":"Incoming","note":"","p":230000,"priceNote":"","pics":["1fzSbDwtihZl3Cgf_bOq1ER2QFR6CnF0w"]},{"s":"SM 161 (AP2027)","y":"2025/8","m":"HARLEY DAVIDSON FLTRX 1920 ROADGLIDE","c":"BLACK","f":"(665 KM) GRADE: 6","status":"Incoming","note":"","p":170000,"priceNote":"","pics":["1bXS4_J2pveg61HyPyo9AjgJF2QzvhXkY"]},{"s":"WM 128 (AP2027)","y":"2026/3","m":"HARLEY DAVIDSON FLTRX ROADGLIDE","c":"BLACK","f":"BLACK GRAPHIC, LOW MILEAGE, SPECIAL COLOUR (296 KM)","status":"Incoming","note":"","p":183000,"priceNote":"","pics":["1DG4UtxiJ_C_mUZzzdrvgo1MV6YsCrDb1"]},{"s":"SM 147","y":"2024","m":"HARLEY DAVIDSON FLTRX1920 ROAD GLIDE","c":"GREY","f":"(10,229 KM) GRADE: 5","status":"Incoming","note":"","p":165000,"priceNote":"","pics":["1SoG6I2e6t2HCXjVadzfQnyRKpWspIzgk"]},{"s":"WM 82","y":"2025","m":"HARLEY DAVIDSON FLTRX1920 ROADGLIDE","c":"BLACK","f":"(629 KM) GRADE: 6","status":"Incoming","note":"","p":180000,"priceNote":"","pics":["1Xp4oEE9xeEDHVdbt45v3bqSiuIPY-rdJ","1dMvYdQHheLhe7ile-58cVnSTavD-LQLR"]},{"s":"WM 133 (AP2027)","y":"2024/10","m":"HARLEY DAVIDSON FLTRXSTSE 1970 CVO ROADGLIDE CVO ST","c":"BLACK","f":"AFTERMARKET REAR SUSPENSION, VP CLUTCH, BACK REST, AFTERMARKET MIRROR SCREEN, AFTERMARKET SHIFT PEDAL (5,961 KM)","status":"Incoming","note":"","p":265000,"priceNote":"","pics":["1FAcF6QfO43udWTgSsLYMYn7DWL1aDR3z"]},{"s":"SM 170 (AP2027)","y":"2025/4","m":"HARLEY DAVIDSON FXLRST SOFTAIL LOWRIDER ST","c":"BLACK","f":"(3,175 KM)","status":"Incoming","note":"","p":135000,"priceNote":"","pics":["1s0qVSUig6h1Iv-gI3qpJofPGp9kO1T6d","1HgmshIZpXgB3HDVBObqVgzf98iiVOQGC"]},{"s":"WM 163 (AP2027)","y":"2026/2","m":"HARLEY DAVIDSON FXLRST SOFTAIL LOWRIDER ST","c":"GREY","f":"NEW BIKE (315 KM)","status":"Incoming","note":"","p":144000,"priceNote":"","pics":["1ydI1LhAvIoZEfnXWP0wMTsdlSG5bc4ZS"]},{"s":"SM 149 (AP2027)","y":"2025/6","m":"HARLEY DAVIDSON FXLRST1920","c":"GREY","f":"(7,993 KM) GRADE: 4","status":"Incoming","note":"","p":133000,"priceNote":"","pics":["1xr4B-P98lkHIFghT6-IvaoBQ_JXSAd-7","1Hxy6MHysuPtjXapIWFjUwrLEjkf4B5RP"]},{"s":"SM 138","y":"2023/3","m":"HARLEY DAVIDSON LOW RIDER ST","c":"WHITE","f":"(2,701 KM) GRADE: 5","status":"Incoming","note":"","p":120000,"priceNote":"","pics":["1zD2gXXPrgUFrJqnDrpPAzbeGITGKQT4w"]},{"s":"WM 61","y":"2024/2","m":"HARLEY DAVIDSON ROAD GLIDE CVO","c":"GREY","f":"TOUR PACK, PIZZA BOX, SADDLE BAG GUARD (6926 KM)","status":"Incoming","note":"","p":230000,"priceNote":"","pics":["18FqUYuLgnCCLNRsiR9clBN8TokH4oXUZ"]},{"s":"WM 62 (AP2027)","y":"2026/3","m":"HARLEY DAVIDSON ROAD GLIDE CVO","c":"BLUE","f":"MAMBA REVERSE (12 KM)","status":"Incoming","note":"","p":null,"priceNote":"Anggaran RM275,000 – RM285,000 (TBA)","pics":["150hWXRKCltbnEoAtD_QqRdb6j9BUbTuW"]},{"s":"SM 61 (AP2027)","y":"2025/12","m":"HARLEY DAVIDSON ROAD GLIDE CVO","c":"MAROON","f":"NEW BIKE (2 KM) GRADE: 5A","status":"Incoming","note":"","p":243000,"priceNote":"","pics":["1-6SDIBLYCFzL7KAHqwRcySDPwWFbZRwF","12Vr5bnXjRA7g5f6x8QpwxSERIEn3Jqh4"]},{"s":"SM 148 (AP2027)","y":"2025/7","m":"HARLEY DAVIDSON ROAD GLIDE CVO 121","c":"BLUE","f":"(2,824 KM) GRADE: 5","status":"Incoming","note":"","p":233000,"priceNote":"","pics":["1HSfhpf9llg_kZElfh2JpJGd68IqImyLk","1AejLiTBhJmAtjFzREZc74islOwgKwbqi"]},{"s":"SM 137 (AP2027)","y":"2024/10","m":"HARLEY DAVIDSON ROAD GLIDE CVO ST 121","c":"BLACK","f":"LOW MILEAGE, NEW BIKE (225 KM) GRADE: 8","status":"Incoming","note":"","p":270000,"priceNote":"","pics":["1qAg_yAghTq5t6fydcZVwdAKlaTEleono"]},{"s":"WM 105","y":"2024/4","m":"HARLEY DAVIDSON ROAD GLIDE CVO ST 121","c":"WHITE","f":"(2,670 KM) GRADE: 7","status":"Incoming","note":"","p":265000,"priceNote":"","pics":["1rAMWAkBkk1T5e-27bSZwKwJCTFPgRRtF"]},{"s":"WM 164 (AP2027)","y":"2024/2","m":"HARLEY DAVIDSON ROADGLIDE FLTRX","c":"BLUE","f":"(5,607 KM)","status":"Incoming","note":"REG FEB","p":165000,"priceNote":"","pics":["1E6oJdmZojoEpDDfK_aa7IccYXikfL82U","1ZGQEC4TJ_MR-6s4SUSO1x0wmqEihh_7l"]},{"s":"SM 117","y":"2025/8","m":"HARLEY DAVIDSON STREET GLIDE 117","c":"BLACK","f":"(5,500 KM) GRADE: 5","status":"Incoming","note":"","p":165000,"priceNote":"","pics":["14gEZyA9E9_Nb4hChv1Ca6CF3gbFf36d9"]},{"s":"SM 146 (AP2027)","y":"2024/8","m":"HARLEY DAVIDSON STREET GLIDE CVO 121","c":"RED","f":"LOW MILEAGE (440 KM) GRADE: 6","status":"Incoming","note":"","p":220000,"priceNote":"","pics":["11Ig9deXUyAHptSpCVYnn_QtynKFtx7r3","1Tu0cklGy0G5cqdLtUNi0hFO2K5nf4GXL"]},{"s":"SM 171 (AP2027)","y":"2025/3","m":"HONDA CRF1100L ADV ES DCT AFRICA TWIN","c":"TRICOLOR","f":"(13,789 KM)","status":"Incoming","note":"","p":103000,"priceNote":"","pics":["17PxnfAeamhBqSWPtyehK9z_FWa78brxJ"]},{"s":"WM 162 (AP2027)","y":"2024/11","m":"HONDA CRF1100 L ADV AFRICA TWIN DCT","c":"WHITE/BLUE/RED","f":"(573 KM) GRADE: 6","status":"Incoming","note":"","p":103000,"priceNote":"","pics":["1GenCmN0Ndww5F9M8sCaS1iViDHemuNDl"]},{"s":"SM 160","y":"2023","m":"HONDA GL1800 TOUR DCT","c":"BLACK","f":"(3,976 KM) GRADE: 6","status":"Incoming","note":"","p":165000,"priceNote":"","pics":["1VY5fdihkdrqGjD054l-bMfBXLSTsjX8W","1Jy1ZpADwKiQ_l0WsOmsv0M3DiT5yT_6u"]},{"s":"WM 122 (AP2027)","y":"2024/2","m":"HONDA GOLDWING GL1800 TOUR","c":"BLACK","f":"DCT GRADE: 6","status":"Incoming","note":"REG FEB","p":165000,"priceNote":"","pics":["1Tvsk14Zb-Hu-b49__7Jx_QcpCRRY7Kbz","1VV4_8qNjYVcMav7Isxywn3nLabFSSKyk"]},{"s":"WM 115","y":"2025/10","m":"HONDA GOLDWING GL1800 TOUR DCT","c":"MAROON","f":"NEW BIKE (381 KM) GRADE: 5","status":"Incoming","note":"","p":180000,"priceNote":"","pics":["1dpxoeX_15XnCbyELZsHIi7F7wTlDW3ql"]},{"s":"WM 98","y":"2025/5","m":"HONDA GOLDWING GL1800 TOUR 50TH ANNIVERSARY","c":"MAROON","f":"(4,192 KM) GRADE: 5","status":"Incoming","note":"","p":170000,"priceNote":"","pics":["1SVmV7B8r4cq9oCpQBAvLgsMdKkqd9eYt"]},{"s":"SM 139 (AP2027)","y":"2025/11","m":"HONDA X-ADV","c":"YELLOW","f":"(1,891 KM)","status":"Incoming","note":"","p":110000,"priceNote":"","pics":["13Sp6K3W2ujw6yQ42JKlsBvDLZuk2mDmF"]},{"s":"SM 172 (AP2027)","y":"2024/4","m":"HONDA X-ADV","c":"BLACK","f":"(16,507 KM) GRADE:4","status":"Incoming","note":"","p":83000,"priceNote":"","pics":["1Yl_QXfIPGwpBAB-eTV3LFS0SUagk0z_l"]},{"s":"WM 165 (AP2027)","y":"2024/3","m":"HONDA X-ADV V2","c":"MATTE BLACK","f":"(4,819 KM) GRADE: 6","status":"Incoming","note":"","p":83000,"priceNote":"","pics":["1Hv09CWw3u7WDu4vMrREQA5-3RrNSNr6b","1SRx-htlpe0aPhEPA4gBOBzkF-3kfkNKl"]},{"s":"SM 150","y":"2024/7","m":"HONDA X-ADV V2","c":"GREY","f":"1 SMARTKEY BOX (3,410 KM) GRADE: 7","status":"Incoming","note":"","p":89000,"priceNote":"","pics":["1EnOJ1SJGDMBXNIt4wmyvhp1AEHVg5qp5"]},{"s":"SM 151","y":"2023","m":"HONDA X-ADV V2","c":"GREY","f":"2 SIDE BOX (1,430 KM) GRADE: 7","status":"Incoming","note":"","p":85000,"priceNote":"","pics":["1uDpqkdrWt_H6GseKyRyXn2VuBBrT84wd"]},{"s":"SM 152 (AP2027)","y":"2024/3","m":"HONDA X-ADV V2","c":"BLACK","f":"(14,000 KM) GRADE: 4.5","status":"Incoming","note":"","p":89000,"priceNote":"","pics":["1bdja9iL7aD4LdcM0f0ODKj9rA7ZaHw4w","1u4-llD296emLVk-kD6Zg_uEEYSAGECXS"]},{"s":"WM 159","y":"2024","m":"HONDA X-ADV V2","c":"BLACK","f":"3 BOXES (SMART KEY TYPE) (8,036 KM) GRADE: 6","status":"Incoming","note":"","p":90000,"priceNote":"","pics":["19W2UTPNcUBv9--19zmTHwMQYZ-fFGzzp"]},{"s":"WM 136","y":"2024/4","m":"HONDA X-ADV V2","c":"GREY","f":"(8,366 KM) GRADE: 4","status":"Incoming","note":"","p":90000,"priceNote":"","pics":["1m2Tt-7gChzHfsnvV-9ZFIaiLOSkj-AIo","1tPAbHN4HRQvqdrwwY-zdY4hHGSebVc5M"]},{"s":"WM 132 (AP2027)","y":"2025/11","m":"HONDA X-ADV V3","c":"WHITE","f":"1 AFTERMARKET BOX (1,995 KM) GRADE: 7","status":"Incoming","note":"","p":102000,"priceNote":"","pics":["17XsE0iH5XBcLusLkHQN8ykif2smUZ72j"]},{"s":"SM 135","y":"2025/7","m":"HONDA X-ADV V3","c":"WHITE","f":"(6496 KM) GRADE: 4","status":"Incoming","note":"","p":97000,"priceNote":"","pics":["15clyRybSTdECBHOeFVsnwEXDYMuaslH0"]},{"s":"SM 119","y":"2025/10","m":"HONDA X-ADV V3","c":"YELLOW","f":"(9 KM) GRADE: 6","status":"Incoming","note":"","p":113000,"priceNote":"","pics":["1Ux29nJm5uxVJQaQ9QnfHvugoVwXshGcl","1K4ruaDS7UqrzsMwOvjy7wkTCAodEOS0j"]},{"s":"WM 153","y":"2025/6","m":"HONDA X-ADV V3","c":"YELLOW","f":"GIVI 2 BOX, TOP BOX (7,311 KM) GRADE: 6","status":"Incoming","note":"","p":108000,"priceNote":"","pics":["1uFJ5-posqSnMQyJwnz7qyCo4hcDmD_Ea"]},{"s":"SM 140 (AP2027)","y":"2025/12","m":"HONDA X-ADV V3","c":"YELLOW","f":"(5,052 KM) GRADE: 7","status":"Incoming","note":"","p":109000,"priceNote":"","pics":["1DQsceRoSv9vp0EBARtM7dAJLwtgP8Pls"]},{"s":"SM 154","y":"2025/9","m":"HONDA X-ADV V3","c":"YELLOW","f":"(8,907 KM) GRADE: 6","status":"Incoming","note":"","p":107000,"priceNote":"","pics":["1iCO8GCryqN5PqDZiTj3i2bqWondqGHJe","1N0hciUvdOPQdHbCF_TDRGiXXeEWI4Vab"]}]
 </script>
 <script>
-const bikes=JSON.parse(document.getElementById('motor-stock').textContent);
-const el=id=>document.getElementById(id);
-const brandOf=b=>b.m.startsWith('HARLEY')?'HARLEY DAVIDSON':b.m.split(' ')[0];
-for(const name of new Set(bikes.map(brandOf))) el('brand').add(new Option(name,name));
-const price=b=>b.p?'RM'+b.p.toLocaleString('en-US'):'Tanya harga';
-const meta=b=>[b.y,b.c,b.note].filter(Boolean).join(' · ');
-function imageFor(b,id,w){
- const img=new Image();
- img.alt=b.m+' • '+b.s;
- img.loading='lazy';
- img.referrerPolicy='no-referrer';
- img.onerror=()=>img.replaceWith('Minta gambar melalui WhatsApp');
- img.src='https://lh3.googleusercontent.com/d/'+id+'=w'+w;
- return img;
+
+const el = id => document.getElementById(id);
+const bikes = JSON.parse(el('motor-stock').textContent);
+const clean = value => String(value ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+const brandOf = bike => bike.m.startsWith('HARLEY') ? 'HARLEY DAVIDSON' : bike.m.split(' ')[0];
+const stockKey = bike => clean(bike.s.replace(/\s*\(.*\)$/, ''));
+const money = value => 'RM' + value.toLocaleString('en-MY');
+const price = bike => bike.p == null ? 'Harga atas pertanyaan' : money(bike.p);
+const mileage = bike => bike.f.match(/([\d,]+)\s*KM\b/i)?.[1];
+const grade = bike => bike.f.match(/\bGRADE\s*:?\s*([\d.]+[A-Z]?)/i)?.[1];
+function estimate(bike) {
+  if (bike.p == null) return 'ANGGARAN BULANAN · Semak dengan SA';
+  const amount = QuotationFinance.monthly(Math.round(bike.p * 90), 9);
+  return 'ANGGARAN BULANAN · ' + money(Math.round(amount / 100)) + ' / bulan';
 }
-function openBike(b){
- el('unit').textContent=b.m+' · '+b.s;
- el('gallery').replaceChildren(...b.pics.map(id=>imageFor(b,id,1200)));
- el('spec').textContent=[b.status,meta(b),price(b),b.priceNote,b.f].filter(Boolean).join(' · ');
- el('enquire').href='https://wa.me/60183496909?text='+encodeURIComponent('Salam Maddayat, boleh semak stok dan harga '+b.m+' '+b.y+' (stok '+b.s+')?');
- el('detail').showModal();
- el('detail').scrollTop=0;
+function quoteLink(bike) {
+  return '/quotation.html?' + new URLSearchParams({jenis: 'motor', stok: bike.s});
 }
-function card(b){
- const item=document.createElement('article');
- item.innerHTML='<button class="photo"></button><div class="info"><small><span class="tag"></span></small><h3></h3><p></p><strong></strong><button class="motor-btn motor-btn-dark">Lihat butiran</button></div>';
- const get=s=>item.querySelector(s);
- get('.photo').append(imageFor(b,b.pics[0],720));
- get('span').textContent=b.status;
- if(b.status==='Incoming')get('span').classList.add('soon');
- get('small').append(' '+b.s);
- get('h3').textContent=b.m;
- get('p').textContent=meta(b);
- get('strong').textContent=price(b);
- if(b.priceNote){const note=document.createElement('small');note.textContent=b.priceNote;get('strong').after(note)}
- for(const button of item.querySelectorAll('button'))button.onclick=()=>openBike(b);
- return item;
+const params = new URLSearchParams(location.search);
+const brands = [...new Set(bikes.map(brandOf))].sort();
+let brand = brands.includes(params.get('brand')) ? params.get('brand') : '';
+let matches = [], shown = 0;
+el('q').value = params.get('q') || '';
+el('bikeStatus').value = params.get('status') || '';
+el('order').value = params.get('sort') || '';
+
+function catalogueUrl() {
+  const url = new URL('/motor-recon/', location.origin);
+  for (const [key, value] of Object.entries({q: el('q').value.trim(), brand, status: el('bikeStatus').value, sort: el('order').value})) {
+    if (value) url.searchParams.set(key, value);
+  }
+  url.hash = 'stok';
+  return url;
 }
-const clean=s=>s.toUpperCase().replace(/[^A-Z0-9]/g,'');
-let matches=[],shown=0;
-function next(){
- el('bikes').append(...matches.slice(shown,shown+12).map(card));
- shown=Math.min(matches.length,shown+12);
- el('count').textContent=matches.length?shown+' daripada '+matches.length+' unit':'Tiada unit sepadan. Cuba ubah carian atau penapis.';
- el('more').hidden=shown>=matches.length;
+async function copyLink(url, button) {
+  try {
+    await navigator.clipboard.writeText(url.href);
+    const label = button.textContent;
+    button.disabled = true;
+    button.textContent = 'Pautan disalin';
+    setTimeout(() => { button.textContent = label; button.disabled = false; }, 1500);
+  } catch { window.prompt('Salin pautan', url.href); }
 }
-function render(){
- const terms=el('q').value.split(/\s+/).map(clean),sort=el('order').value;
- matches=bikes.filter(b=>(!el('brand').value||brandOf(b)===el('brand').value)&&(!el('status').value||b.status===el('status').value)&&terms.every(t=>clean([b.m,b.s,b.c,b.y].join(' ')).includes(t)));
- if(sort==='year')matches.sort((a,b)=>b.y.localeCompare(a.y,'en',{numeric:true}));
- else if(sort)matches.sort((a,b)=>(!a.p)-(!b.p)||(sort==='asc'?a.p-b.p:b.p-a.p));
- shown=0;el('bikes').replaceChildren();next();
+async function shareBike(bike, button) {
+  const url = new URL('/motor-recon/', location.origin);
+  url.searchParams.set('unit', bike.s);
+  url.hash = 'stok';
+  if (navigator.share) {
+    try {
+      await navigator.share({title: bike.m, url: url.href});
+      return;
+    } catch (error) { if (error.name === 'AbortError') return; }
+  }
+  await copyLink(url, button);
 }
-el('more').onclick=next;
-document.querySelector('.filters').oninput=render;
+function imageFor(bike, id, width) {
+  const image = new Image();
+  image.alt = bike.m + ' · ' + bike.s;
+  image.loading = 'lazy';
+  image.referrerPolicy = 'no-referrer';
+  image.src = 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(id) + '=w' + width;
+  return image;
+}
+function openBike(bike) {
+  el('dt').textContent = bike.m;
+  el('dd').textContent = 'Stok ' + bike.s;
+  el('unit-incoming').hidden = false;
+  el('unit-incoming').textContent = bike.status;
+  el('unit-incoming').classList.toggle('ready-label', bike.status === 'Ready Stock');
+  el('unit-price-value').textContent = price(bike);
+  el('unit-monthly').textContent = estimate(bike);
+  el('carSpecs').textContent = [bike.c, bike.f].filter(Boolean).join(' · ');
+  el('unit-status').textContent = [bike.note, bike.priceNote, 'Status dan harga tertakluk kepada pengesahan.'].filter(Boolean).join(' · ');
+  const details = [['Tahun', bike.y], ['Perbatuan', mileage(bike) && Number(mileage(bike).replaceAll(',', '')).toLocaleString('en-MY') + ' km'], ['Gred', grade(bike)]];
+  el('carMeta').replaceChildren(...details.map(([label, value]) => {
+    const group = document.createElement('div');
+    const title = document.createElement('dt'), field = document.createElement('dd');
+    title.textContent = label;
+    field.textContent = value || 'Semak';
+    group.append(title, field);
+    return group;
+  }));
+  const gallery = el('photobox'), rail = el('unit-thumbs');
+  const story = el('download-story'), feedback = el('story-status');
+  let current = bike.pics[0];
+  story.hidden = !current;
+  story.disabled = false;
+  feedback.hidden = true;
+  function show(id, selected) {
+    current = id;
+    const photo = imageFor(bike, id, 1100);
+    photo.className = 'detail-photo';
+    photo.onerror = () => gallery.textContent = 'Gambar belum tersedia.';
+    gallery.replaceChildren(photo);
+    [...rail.children].forEach((item, index) => item.setAttribute('aria-pressed', String(index === selected)));
+  }
+  rail.replaceChildren(...bike.pics.map((id, index) => {
+    const thumb = document.createElement('button');
+    thumb.type = 'button';
+    thumb.setAttribute('aria-label', 'Lihat gambar ' + (index + 1));
+    thumb.append(imageFor(bike, id, 240));
+    thumb.onclick = () => show(id, index);
+    return thumb;
+  }));
+  rail.hidden = bike.pics.length < 2;
+  if (current) show(current, 0);
+  else gallery.textContent = 'Gambar belum tersedia.';
+  story.onclick = async () => {
+    if (!current || !window.downloadUnitStory) return;
+    story.disabled = true;
+    feedback.hidden = false;
+    feedback.textContent = 'Menjana gambar Story…';
+    try {
+      await window.downloadUnitStory({...bike, st: bike.status, km: Number(mileage(bike)?.replaceAll(',', '')) || null, g: grade(bike), monthlyLabel: estimate(bike)}, current);
+      feedback.textContent = 'Gambar Story dah dijana.';
+    } catch { feedback.textContent = 'Gambar belum dapat dijana. Cuba gambar lain.'; }
+    finally { story.disabled = false; }
+  };
+  el('share-detail').onclick = () => shareBike(bike, el('share-detail'));
+  el('fromCar').href = quoteLink(bike);
+  el('fromCar').hidden = bike.p == null;
+  el('drivePictures').hidden = true;
+  el('dw').href = 'https://wa.me/60183496909?text=' + encodeURIComponent('Salam Maddayat, saya nak semak ' + bike.m + ' (stok ' + bike.s + ').');
+  if (!el('detail').open) el('detail').showModal();
+  el('detail').scrollTop = 0;
+}
+function card(bike) {
+  const item = document.createElement('article');
+  item.className = 'card stockcard';
+  item.innerHTML = '<div class="incoming-label"></div><button class="stockphoto" type="button" aria-label="Lihat butiran motor"></button><div class="stockbody"><div class="stocktags"><span class="tag"></span><span class="status"></span></div><h3></h3><div class="muted"></div><div class="stockprice"></div><p class="catalog-monthly"></p><div class="stockbtn"><button class="btn viewcar" type="button">Lihat butiran</button><button class="btn outline-dark" type="button">Kongsi</button><a class="btn">Kira Loan</a></div></div>';
+  const get = selector => item.querySelector(selector);
+  const photo = get('.stockphoto');
+  if (bike.pics[0]) {
+    const image = imageFor(bike, bike.pics[0], 720);
+    image.onerror = () => photo.textContent = 'Gambar belum tersedia';
+    photo.append(image);
+  } else photo.textContent = 'Gambar belum tersedia';
+  get('.incoming-label').hidden = bike.status !== 'Incoming';
+  get('.incoming-label').textContent = 'INCOMING';
+  get('.tag').textContent = brandOf(bike);
+  get('.status').textContent = bike.status;
+  get('h3').textContent = bike.m;
+  get('.muted').textContent = [bike.s, bike.y, bike.c].filter(Boolean).join(' · ');
+  get('.stockprice').textContent = price(bike);
+  get('.catalog-monthly').textContent = estimate(bike);
+  const loan = get('a');
+  loan.href = quoteLink(bike);
+  loan.hidden = bike.p == null;
+  item.onclick = event => {
+    const action = event.target.closest('a, button');
+    if (!action || action === photo || action.classList.contains('viewcar')) openBike(bike);
+  };
+  const share = get('.outline-dark');
+  share.onclick = () => shareBike(bike, share);
+  return item;
+}
+function next() {
+  el('bikes').append(...matches.slice(shown, shown + 12).map(card));
+  shown = Math.min(matches.length, shown + 12);
+  el('count').textContent = matches.length ? matches.length + ' unit ditemui · ' + shown + ' dipaparkan' : 'Tiada unit sepadan.';
+  el('more').hidden = shown >= matches.length;
+  el('copy-search').hidden = !matches.length || !catalogueUrl().search;
+}
+function render() {
+  const query = el('q').value.trim();
+  const terms = query.split(/\s+/).map(clean).filter(Boolean);
+  const sort = el('order').value;
+  matches = bikes.filter(bike => {
+    const searchable = clean([bike.m, bike.s, bike.c, bike.y, bike.f].join(' '));
+    return (!brand || brandOf(bike) === brand) &&
+      (!el('bikeStatus').value || bike.status === el('bikeStatus').value) &&
+      (stockKey(bike) === clean(query) || terms.every(term => searchable.includes(term)));
+  });
+  if (sort === 'year') matches.sort((a,b) => b.y.localeCompare(a.y, 'en', {numeric:true}));
+  else if (sort) matches.sort((a,b) => Number(a.p == null) - Number(b.p == null) || (sort === 'asc' ? a.p - b.p : b.p - a.p));
+  else matches.sort((a,b) => Number(a.status === 'Incoming') - Number(b.status === 'Incoming'));
+  shown = 0;
+  el('bikes').replaceChildren();
+  next();
+}
+function applyFilters() {
+  history.replaceState(null, '', catalogueUrl());
+  render();
+}
+for (const name of ['', ...brands]) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = name || 'Semua';
+  button.setAttribute('aria-pressed', String(brand === name));
+  button.classList.toggle('active', brand === name);
+  button.onclick = () => {
+    brand = name;
+    for (const option of el('brand-filters').children) {
+      option.classList.toggle('active', option === button);
+      option.setAttribute('aria-pressed', String(option === button));
+    }
+    applyFilters();
+  };
+  el('brand-filters').append(button);
+}
+el('copy-search').onclick = () => copyLink(catalogueUrl(), el('copy-search'));
+el('more').onclick = next;
+el('close').onclick = () => el('detail').close();
+el('q').oninput = render;
+el('bikeStatus').onchange = el('order').onchange = applyFilters;
+el('catalog-search').onsubmit = event => {
+  event.preventDefault();
+  el('q').blur();
+  applyFilters();
+  el('count').scrollIntoView({block:'start'});
+};
 render();
+const requested = params.get('unit');
+const linked = requested && bikes.find(bike => clean(bike.s) === clean(requested) || stockKey(bike) === clean(requested));
+if (linked) openBike(linked);
 </script>
 </body>
 </html>
-
