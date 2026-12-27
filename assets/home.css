@@ -207,8 +207,9 @@ header {
 }
 
 .hero-links .btn:hover { background: #f3bc16; }
-.hero-links #view-stock { background: transparent; color: #fff; border-color: #fff; }
-.hero-links #view-stock:hover { background: #ffffff20; }
+.hero-links :is(#view-stock, #view-motor) { background: transparent; color: #fff; border-color: #fff; }
+.hero-links :is(#view-stock, #view-motor):hover { background: #ffffff20; }
+.hero-links #view-motor { grid-column: -2 / -1; }
 
 .featured {
   padding: clamp(16px, 3vw, 34px) 0 clamp(20px, 3.4vw, 36px);
@@ -562,6 +563,8 @@ header .quick-nav {
 
   .hero-links { width: min(100%, 142px); grid-template-columns: 1fr; gap: 6px; }
   .hero-links .btn { font-size: clamp(12px, 3.5vw, 16px); }
+  .hero-links #view-motor { background: #09277a; }
+  .hero-links #view-motor:hover { background: #0b38a3; }
 }
 
 #catalogtitle {
