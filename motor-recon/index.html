@@ -11,39 +11,9 @@
   <script src="/assets/analytics.js" defer></script>
   <script src="/assets/quotation-finance.js?v=motor2"></script>
   <script src="/assets/unit-story.js?v=motor1" defer></script>
-<style>
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:#faf7f2;color:#261a20;font:16px/1.6 system-ui,sans-serif}a{color:inherit}header{position:sticky;top:0;z-index:10;background:#260a15;color:white;border-bottom:1px solid #a77d50}.wrap{max-width:1240px;margin:auto;padding:0 24px}.top{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}.brand{font: bold 23px Georgia;color:#e2c18a;text-decoration:none;white-space:nowrap}nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px}nav a{text-decoration:none}nav a:hover{color:#e2c18a}nav details{position:relative}summary{cursor:pointer}nav details div{position:absolute;background:#450d1d;padding:15px;min-width:200px;display:grid;gap:8px}.menu{display:none}.hero{background:radial-gradient(ellipse at 85% 30%,#781c35,#210a12 70%);color:white;padding:70px 0}.split{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center}h1,h2,h3{line-height:1.15}h1{font: bold clamp(42px,6vw,76px) Georgia;margin:16px 0}h1 span{color:#e2c18a}h2{font: bold clamp(28px,4vw,44px) Georgia;margin:0 0 18px}h3{font-size:20px}.eyebrow{letter-spacing:.16em;font-size:12px;font-weight:700;color:#b78d56}.hero p{color:#e6d9dc}.btn,button{display:inline-block;border:0;background:#d4af77;color:#210a12;padding:12px 18px;border-radius:7px;font:700 14px system-ui;text-decoration:none;cursor:pointer}.outline{background:transparent;border:1px solid #d4af77;color:inherit}.green{background:#176b43;color:white}.actions,.chips{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.chips button{background:#ffffff12;color:white;border:1px solid #ffffff40;padding:7px 12px}.search{display:flex;gap:8px}.search input{flex:1;min-width:0}.hero-art{border:1px solid #d4af7760;border-radius:18px;padding:30px;text-align:center;background:#ffffff08}.hero-art svg{width:100%;height:auto}.band{padding:56px 0}.alt{background:#eee7de}.dark{background:#310b18;color:white}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}.card{background:white;color:#261a20;border:1px solid #e5d9ce;border-radius:12px;padding:22px}.card h3{margin:8px 0}.card p{color:#62555b}.muted{color:#76666c;font-size:14px}.dark .muted{color:#e5d9ce}.tag{font-size:12px;letter-spacing:.08em;color:#9b6c36;font-weight:bold}.num{font: bold 38px Georgia;color:#a77d50}input,select,textarea{width:100%;padding:12px;border:1px solid #cbbfc1;border-radius:7px;background:white;color:#261a20;font:inherit}label{display:block;font-size:14px;font-weight:600;margin:10px 0}label input,label select,label textarea{margin-top:5px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.model-art{background:linear-gradient(140deg,#eee7de,#f8f5ef);padding:16px;border-radius:8px}.model-art svg{width:100%;height:85px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.filters button{background:white;border:1px solid #cbbfc1}.filters button.active{background:#450d1d;color:white}.faq details{background:white;border:1px solid #e5d9ce;padding:16px;margin:8px 0;border-radius:8px}.faq summary{font-weight:700}.wa{position:fixed;bottom:18px;right:18px;z-index:20;box-shadow:0 4px 18px #0003;border-radius:40px}output{display:block;font: bold 30px Georgia;color:#781c35;margin:12px 0}footer{background:#210a12;color:#e4c58b;padding:35px 0}dialog{max-width:550px;width:90%;border:1px solid #d4af77;border-radius:12px;padding:25px}dialog::backdrop{background:#0009}@media(max-width:900px){.menu{display:block}nav{display:none;width:100%;padding-bottom:16px}nav.open{display:grid}.top{flex-wrap:wrap}.split{grid-template-columns:1fr}.hero{padding:40px 0}nav details div{position:static}.fields{grid-template-columns:1fr}.hero-art{padding:16px}.wrap{padding:0 18px}}
-
-.stockcard{padding:0;overflow:hidden;display:flex;flex-direction:column}.stockphoto{height:190px;background:linear-gradient(140deg,#eee7de,#f8f5ef);overflow:hidden}.stockphoto>img{width:100%;height:100%;object-fit:cover;display:block}.stockphoto .noimg{padding:22px;text-align:center}.noimg svg{width:100%;max-height:125px}.noimg small{display:block;color:#8d7974;font-size:12px}.stockbody{padding:17px;flex:1;display:flex;flex-direction:column}.stockbody h3{font-size:17px;min-height:42px;margin:8px 0 5px}.stockbody p{margin:7px 0}.stocktags{display:flex;justify-content:space-between;gap:8px;align-items:center}.status{font-size:11px;background:#f1e8de;padding:3px 6px;border-radius:4px}.stockprice{color:#781c35;font:bold 25px Georgia;margin:9px 0}.stockbtn{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}.stockbtn a,.stockbtn button{font-size:12px;padding:9px 12px}.outline-dark{background:#fff;color:#450d1d;border:1px solid #9e7f6a}.catalogtoolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0 20px}.catalogtoolbar label{display:flex;align-items:center;gap:8px;margin:0}.catalogtoolbar select{width:auto;padding:9px}.loadwrap{text-align:center;margin-top:25px}#detail{width:min(760px,94%);max-width:760px;max-height:90vh;overflow:auto}#detail h2{font-size:28px;margin-top:16px}.detail-photo{width:100%;height:290px;object-fit:contain;background:#160d12;border-radius:10px}.thumbrail{display:flex;overflow-x:auto;gap:7px;margin:9px 0}.thumbrail button{padding:2px;background:#fff;border:1px solid #ddd;flex:none}.thumbrail img{width:90px;height:60px;object-fit:cover}.noimg{text-align:center;padding:18px;background:#f7f2eb;border-radius:10px}#carSpecs{font-size:14px;line-height:1.6;white-space:normal}#carMeta{margin:10px 0}#detail .actions{margin:15px 0}#detail .actions a,#detail .actions button{margin:0}@media(max-width:700px){.stockphoto{height:170px}.stockbody{padding:13px}.stockbody h3{font-size:15px}.stockprice{font-size:21px}.detail-photo{height:230px}}
-.filters{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}.filters button{padding:12px 5px;font-size:13px}.modelgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.modelcard{padding:0;overflow:hidden;text-align:left;font:inherit;width:100%;display:block;transition:transform .15s,box-shadow .15s}.modelcard:hover{transform:translateY(-3px);box-shadow:0 6px 20px #450d1d20}.modelcard .stockphoto{height:auto;aspect-ratio:4/3}.modelbody{padding:15px}.modelbody h3{margin:0 0 5px}.modelbody strong{display:block;color:#781c35;margin-top:8px;font-size:15px}[hidden]{display:none!important}@media(max-width:900px){.filters{grid-template-columns:repeat(4,minmax(0,1fr))}.modelgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.filters{grid-template-columns:repeat(3,minmax(0,1fr))}.modelgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.modelbody{padding:12px}.modelbody h3{font-size:17px}.modelbody strong{font-size:13px}}#detail #download-story {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  flex: none;
-  padding: 0;
-  border: 1px solid #92abda;
-  border-radius: 50%;
-  background: transparent;
-  color: #fff;
-  font: 700 20px/1 system-ui, sans-serif;
-}
-#detail #download-story:disabled { opacity: .55; }
-#detail #story-status { margin: 0 0 8px; font-size: .85rem; }
-</style>
+<link rel="stylesheet" href="/assets/catalog-base.css">
 <link rel="stylesheet" href="/assets/home.css">
-<style>
-  .motor-catalog { padding-block: 2rem; }
-  .motor-catalog .catalogtoolbar { flex-wrap: wrap; }
-  .motor-catalog .stockphoto { display: block; width: 100%; border: 0; padding: 0; border-radius: 0; }
-  .motor-catalog .stockphoto img { object-fit: contain; }
-  .motor-catalog .catalog-search { margin-block: 1rem .75rem; }
-  #brand-filters { margin-bottom: .75rem; }
-  #bikeStatus { min-width: 0; }
-  #bikes { margin-top: 1rem; }
-  #more { margin-top: 1rem; }
-  #unit-incoming.ready-label { background: #daf8e5; color: #116044; }
-</style>
+<link rel="stylesheet" href="/assets/catalog-search.css">
 </head>
 <body>
   <a href="#utama" class="skip">Langkau ke kandungan</a>
@@ -68,22 +38,33 @@
         </div>
       </div>
     </section>
-    <section class="motor-wrap motor-catalog" id="stok" aria-labelledby="stock-title">
-      <h2 id="stock-title">Katalog motosikal</h2>
-      <p>Senarai 24 Dis 2026 · Sahkan ketersediaan dan harga dengan Maddayat sebelum menempah.</p>
-      <form class="search catalog-search" id="catalog-search" role="search">
-        <input type="search" id="q" placeholder="Cari model, warna atau no. stok" aria-label="Cari motosikal" enterkeyhint="search">
-        <button class="btn" type="submit">Cari</button>
-      </form>
-      <div class="filters" id="brand-filters" aria-label="Jenama motosikal"></div>
-      <div class="catalogtoolbar">
-        <p id="count" role="status" class="muted"></p>
-        <button class="btn outline-dark" id="copy-search" type="button" hidden>Salin link carian</button>
-        <label>Status <select id="bikeStatus"><option value="">Semua status</option><option>Ready Stock</option><option>Incoming</option></select></label>
-        <label>Susun ikut <select id="order"><option value="">Ready Stock dahulu</option><option value="asc">Harga rendah ke tinggi</option><option value="desc">Harga tinggi ke rendah</option><option value="year">Tahun terbaru</option></select></label>
+    <section class="band alt" id="katalog" aria-labelledby="catalogtitle">
+      <div class="wrap" id="stok">
+        <div class="eyebrow">KATALOG MODEL</div>
+        <h2 id="catalogtitle">Pilih motosikal anda</h2>
+        <p>Cari mengikut model, bajet atau spesifikasi motosikal.</p>
+        <form class="search catalog-search" id="catalog-search" role="search" aria-label="Cari motosikal dalam katalog">
+  <label>Model<input id="q" type="search" list="models" enterkeyhint="search" autocomplete="off"></label>
+  <datalist id="models"></datalist>
+  <label>Buatan<select id="make"><option value="">Semua</option></select></label>
+  <label>Tahun<select id="year"><option value="">Semua</option></select></label>
+  <label>Status<select id="availability"><option value="">Semua</option><option>Ready Stock</option><option>Incoming</option></select></label>
+  <label class="price-filter" for="budget">Harga maks. <span id="amount">Semua</span>
+    <input id="budget" type="range" step="1000" disabled></label>
+  <label>Gred<select id="grade"><option value="">Semua</option></select></label>
+  <label>Warna<select id="colour"><option value="">Semua</option></select></label>
+  <label>No. stok<input id="stock" type="search" enterkeyhint="search" autocomplete="off"></label>
+  <div class="actions"><button type="button" id="reset-search">Set semula</button><button class="btn" type="submit">Cari</button></div>
+</form>
+        <p>Senarai 24 Dis 2026 · Sahkan ketersediaan dan harga dengan Maddayat sebelum menempah.</p>
+        <div class="catalogtoolbar">
+          <span id="results" class="muted" aria-live="polite">Memuatkan stok…</span>
+          <button class="btn outline-dark" id="copy-search" type="button" hidden>Salin link carian</button>
+          <label>Susun ikut <select id="order"><option value="">Ready Stock dahulu</option><option value="asc">Harga rendah ke tinggi</option><option value="desc">Harga tinggi ke rendah</option><option value="year">Tahun terbaru</option></select></label>
+        </div>
+        <div class="grid" id="cars"></div>
+        <p class="loadwrap"><button id="more" type="button" hidden>Tunjuk lagi</button></p>
       </div>
-      <div id="bikes" class="grid"></div>
-      <p class="loadwrap"><button id="more" type="button" class="btn">Tunjuk lagi</button></p>
       <dialog id="detail" aria-labelledby="dt">
   <div class="unit-poster">
     <div class="unit-poster-header">
@@ -138,7 +119,7 @@ const bikes = JSON.parse(el('motor-stock').textContent);
 const clean = value => String(value ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 const brandOf = bike => bike.m.startsWith('HARLEY') ? 'HARLEY DAVIDSON' : bike.m.split(' ')[0];
 const stockKey = bike => clean(bike.s.replace(/\s*\(.*\)$/, ''));
-const money = value => 'RM' + value.toLocaleString('en-MY');
+const money = value => 'RM ' + value.toLocaleString('en-MY');
 const price = bike => bike.p == null ? 'Harga atas pertanyaan' : money(bike.p);
 const mileage = bike => bike.f.match(/([\d,]+)\s*KM\b/i)?.[1];
 const grade = bike => bike.f.match(/\bGRADE\s*:?\s*([\d.]+[A-Z]?)/i)?.[1];
@@ -151,16 +132,47 @@ function quoteLink(bike) {
   return '/quotation.html?' + new URLSearchParams({jenis: 'motor', stok: bike.s});
 }
 const params = new URLSearchParams(location.search);
-const brands = [...new Set(bikes.map(brandOf))].sort();
-let brand = brands.includes(params.get('brand')) ? params.get('brand') : '';
 let matches = [], shown = 0;
+const filters = {
+  make: {key: 'brand', value: brandOf},
+  year: {key: 'year', value: bike => bike.y.split('/')[0]},
+  availability: {key: 'status', value: bike => bike.status},
+  grade: {key: 'grade', value: grade},
+  colour: {key: 'colour', value: bike => bike.c}
+};
+for (const [id, {key, value}] of Object.entries(filters)) {
+  const select = el(id);
+  if (id !== 'availability') {
+    const options = [...new Set(bikes.map(value).filter(Boolean))];
+    options.sort((a, b) => a.localeCompare(b, 'ms', {numeric: true}));
+    for (const option of options) select.add(new Option(option, option));
+  }
+  select.value = params.get(key) || '';
+  if (select.selectedIndex < 0) select.value = '';
+}
+for (const model of [...new Set(bikes.map(bike => bike.m))].sort()) {
+  el('models').append(new Option(model, model));
+}
 el('q').value = params.get('q') || '';
-el('bikeStatus').value = params.get('status') || '';
+el('stock').value = params.get('stock') || '';
 el('order').value = params.get('sort') || '';
+if (el('order').selectedIndex < 0) el('order').value = '';
+const budget = el('budget');
+const prices = bikes.map(bike => bike.p).filter(Number.isFinite);
+budget.min = Math.floor(Math.min(...prices) / 1000) * 1000;
+budget.max = Math.ceil(Math.max(...prices) / 1000) * 1000;
+budget.value = params.get('max') || budget.max;
+budget.disabled = false;
 
 function catalogueUrl() {
   const url = new URL('/motor-recon/', location.origin);
-  for (const [key, value] of Object.entries({q: el('q').value.trim(), brand, status: el('bikeStatus').value, sort: el('order').value})) {
+  for (const [key, value] of Object.entries({
+    q: el('q').value.trim(),
+    stock: el('stock').value.trim(),
+    sort: el('order').value,
+    max: budget.value === budget.max ? '' : budget.value,
+    ...Object.fromEntries(Object.entries(filters).map(([id, {key}]) => [key, el(id).value]))
+  })) {
     if (value) url.searchParams.set(key, value);
   }
   url.hash = 'stok';
@@ -198,13 +210,11 @@ function imageFor(bike, id, width) {
 function openBike(bike) {
   el('dt').textContent = bike.m;
   el('dd').textContent = 'Stok ' + bike.s;
-  el('unit-incoming').hidden = false;
-  el('unit-incoming').textContent = bike.status;
-  el('unit-incoming').classList.toggle('ready-label', bike.status === 'Ready Stock');
+  el('unit-incoming').hidden = bike.status !== 'Incoming';
   el('unit-price-value').textContent = price(bike);
   el('unit-monthly').textContent = estimate(bike);
   el('carSpecs').textContent = [bike.c, bike.f].filter(Boolean).join(' · ');
-  el('unit-status').textContent = [bike.note, bike.priceNote, 'Status dan harga tertakluk kepada pengesahan.'].filter(Boolean).join(' · ');
+  el('unit-status').textContent = [bike.status, bike.note, bike.priceNote, 'Status dan harga tertakluk kepada pengesahan.'].filter(Boolean).join(' · ');
   const details = [['Tahun', bike.y], ['Perbatuan', mileage(bike) && Number(mileage(bike).replaceAll(',', '')).toLocaleString('en-MY') + ' km'], ['Gred', grade(bike)]];
   el('carMeta').replaceChildren(...details.map(([label, value]) => {
     const group = document.createElement('div');
@@ -261,7 +271,7 @@ function openBike(bike) {
 function card(bike) {
   const item = document.createElement('article');
   item.className = 'card stockcard';
-  item.innerHTML = '<div class="incoming-label"></div><button class="stockphoto" type="button" aria-label="Lihat butiran motor"></button><div class="stockbody"><div class="stocktags"><span class="tag"></span><span class="status"></span></div><h3></h3><div class="muted"></div><div class="stockprice"></div><p class="catalog-monthly"></p><div class="stockbtn"><button class="btn viewcar" type="button">Lihat butiran</button><button class="btn outline-dark" type="button">Kongsi</button><a class="btn">Kira Loan</a></div></div>';
+  item.innerHTML = '<div class="incoming-label"></div><div class="stockphoto"></div><div class="stockbody"><div class="stocktags"><span class="tag"></span><span class="status"></span></div><h3></h3><div class="muted"></div><div class="stockprice"></div><p class="catalog-monthly"></p><p class="muted stockspecs"></p><div class="stockbtn"><button class="btn viewcar" type="button">Lihat butiran</button><button class="btn outline-dark" type="button">Kongsi</button><a class="btn outline-dark">Kira Loan</a></div></div>';
   const get = selector => item.querySelector(selector);
   const photo = get('.stockphoto');
   if (bike.pics[0]) {
@@ -277,71 +287,73 @@ function card(bike) {
   get('.muted').textContent = [bike.s, bike.y, bike.c].filter(Boolean).join(' · ');
   get('.stockprice').textContent = price(bike);
   get('.catalog-monthly').textContent = estimate(bike);
+  const km = mileage(bike);
+  const rating = grade(bike);
+  const specs = get('.stockspecs');
+  specs.textContent = [km && Number(km.replaceAll(',', '')).toLocaleString('ms-MY') + ' km', rating && 'Gred ' + rating].filter(Boolean).join(' · ');
+  specs.hidden = !specs.textContent;
   const loan = get('a');
   loan.href = quoteLink(bike);
   loan.hidden = bike.p == null;
   item.onclick = event => {
     const action = event.target.closest('a, button');
-    if (!action || action === photo || action.classList.contains('viewcar')) openBike(bike);
+    if (!action || action.classList.contains('viewcar')) openBike(bike);
   };
-  const share = get('.outline-dark');
+  const share = get('button.outline-dark');
   share.onclick = () => shareBike(bike, share);
   return item;
 }
 function next() {
-  el('bikes').append(...matches.slice(shown, shown + 12).map(card));
+  el('cars').append(...matches.slice(shown, shown + 12).map(card));
   shown = Math.min(matches.length, shown + 12);
-  el('count').textContent = matches.length ? matches.length + ' unit ditemui · ' + shown + ' dipaparkan' : 'Tiada unit sepadan.';
+  el('results').textContent = matches.length ? matches.length + ' unit ditemui · ' + shown + ' dipaparkan' : 'Tiada unit sepadan.';
   el('more').hidden = shown >= matches.length;
+  el('more').textContent = 'Tunjuk lagi (' + (matches.length - shown) + ' unit)';
   el('copy-search').hidden = !matches.length || !catalogueUrl().search;
 }
 function render() {
   const query = el('q').value.trim();
   const terms = query.split(/\s+/).map(clean).filter(Boolean);
   const sort = el('order').value;
+  const stockQuery = clean(el('stock').value);
+  const active = Object.entries(filters).filter(([id]) => el(id).value);
+  el('amount').textContent = budget.value === budget.max ? 'Semua' : money(+budget.value);
   matches = bikes.filter(bike => {
     const searchable = clean([bike.m, bike.s, bike.c, bike.y, bike.f].join(' '));
-    return (!brand || brandOf(bike) === brand) &&
-      (!el('bikeStatus').value || bike.status === el('bikeStatus').value) &&
+    return active.every(([id, {value}]) => value(bike) === el(id).value) &&
+      (!stockQuery || clean(bike.s).includes(stockQuery)) &&
+      (budget.value === budget.max || (bike.p != null && bike.p <= +budget.value)) &&
       (stockKey(bike) === clean(query) || terms.every(term => searchable.includes(term)));
   });
   if (sort === 'year') matches.sort((a,b) => b.y.localeCompare(a.y, 'en', {numeric:true}));
   else if (sort) matches.sort((a,b) => Number(a.p == null) - Number(b.p == null) || (sort === 'asc' ? a.p - b.p : b.p - a.p));
   else matches.sort((a,b) => Number(a.status === 'Incoming') - Number(b.status === 'Incoming'));
   shown = 0;
-  el('bikes').replaceChildren();
+  el('cars').replaceChildren();
   next();
 }
 function applyFilters() {
   history.replaceState(null, '', catalogueUrl());
   render();
 }
-for (const name of ['', ...brands]) {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.textContent = name || 'Semua';
-  button.setAttribute('aria-pressed', String(brand === name));
-  button.classList.toggle('active', brand === name);
-  button.onclick = () => {
-    brand = name;
-    for (const option of el('brand-filters').children) {
-      option.classList.toggle('active', option === button);
-      option.setAttribute('aria-pressed', String(option === button));
-    }
-    applyFilters();
-  };
-  el('brand-filters').append(button);
-}
+el('reset-search').onclick = () => {
+  el('catalog-search').reset();
+  el('order').value = '';
+  budget.value = budget.max;
+  applyFilters();
+};
 el('copy-search').onclick = () => copyLink(catalogueUrl(), el('copy-search'));
 el('more').onclick = next;
 el('close').onclick = () => el('detail').close();
-el('q').oninput = render;
-el('bikeStatus').onchange = el('order').onchange = applyFilters;
+el('q').oninput = el('stock').oninput = applyFilters;
+budget.oninput = applyFilters;
+el('order').onchange = applyFilters;
+for (const id of Object.keys(filters)) el(id).onchange = applyFilters;
 el('catalog-search').onsubmit = event => {
   event.preventDefault();
   el('q').blur();
   applyFilters();
-  el('count').scrollIntoView({block:'start'});
+  el('results').scrollIntoView({block:'start'});
 };
 render();
 const requested = params.get('unit');

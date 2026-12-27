@@ -19,7 +19,7 @@ nav a{display:flex;align-items:center;min-height:44px;padding:.3rem .65rem;borde
 nav a:hover,nav a[aria-current="page"]{background:var(--gold);color:var(--navy)}
 .motor-hero{padding-block:clamp(3.2rem,10vw,7.2rem);color:white;background:radial-gradient(ellipse at 85% 20%,#174db7,var(--deep) 67%)}
 .motor-eyebrow{margin:0 0 .65rem;color:var(--gold);font-weight:800;font-size:.8rem;letter-spacing:.15em}
-h1,h2,h3{line-height:1.12;text-wrap:balance}
+.motor-hero h1{line-height:1.12;text-wrap:balance}
 h1{font-size:clamp(2.75rem,8vw,5rem);letter-spacing:-.055em;margin:0}
 h1 span{color:var(--gold)}
 .motor-intro{color:#eef4ff;max-width:34rem;font-size:clamp(1rem,2vw,1.18rem)}
