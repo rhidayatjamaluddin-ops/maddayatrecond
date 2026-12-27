@@ -22,8 +22,8 @@
     ];
     const breakdown = typeof motorQuote !== 'undefined' && motorQuote ? [
       ['Harga motosikal', format(quote.body)],
-      ['Insurans', format(data.insurance)],
-      ['Road tax', format(data.roadtax)],
+      ['Insurans', data.hasInsurance ? format(data.insurance) : 'Belum dimasukkan'],
+      ['Road tax', data.hasRoadTax ? format(data.roadtax) : 'Belum dimasukkan'],
       ['Caj lain', format(data.fee)],
       ['Markup loan', format(data.markup)],
     ] : [
@@ -115,9 +115,9 @@
     box(42, y, 796, 191, 16, '#e5eeff', '#cbd9ed');
     drawRow(['Deposit', format(data.deposit)], y + 36);
     drawRow(['Jumlah loan selepas deposit', format(data.principal)], y + 72);
-    label('Anggaran bulanan · 2.3% rata · ' + data.years + ' tahun', 70, y + 115, 22, navy, 720);
+    label('Anggaran bulanan · ' + data.rateLabel + ' rata · ' + data.years + ' tahun', 70, y + 115, 22, navy, 720);
     label(format(data.monthly) + ' / bulan', 70, y + 165, 38, blue, 850, 'left', 740);
-    label('Anggaran tertakluk kepada pengesahan SA dan tawaran bank.', 50, height - 128, 20, '#445a7c', 500, 'left', 780);
+    label(data.omittedCosts?.length ? 'Anggaran belum termasuk ' + data.omittedCosts.join(' dan ') + '.' : 'Anggaran tertakluk kepada pengesahan SA dan tawaran bank.', 50, height - 128, 20, '#445a7c', 500, 'left', 780);
     box(42, height - 102, 796, 65, 14, blue);
     label('WhatsApp 018-349 6909', 63, height - 61, 23, yellow, 820);
     label('maddayatrecond.com', 818, height - 61, 23, '#fff', 700, 'right');

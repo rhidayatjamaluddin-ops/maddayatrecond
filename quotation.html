@@ -60,10 +60,10 @@
       </section>
       <section class="panel" id="motor-costs" hidden>
         <h2>Kos motosikal</h2>
-        <p class="muted">Masukkan kos berdasarkan sebut harga SA.</p>
+        <p class="muted">Masukkan premium asas motosikal daripada insurer sebelum NCD, SST dan duti setem. Road tax dikira ikut cc dan wilayah.</p>
         <div class="field-grid">
-          <label>Insurans selepas NCD (RM)<input id="motor-insurance" type="number" min="0" step=".01" value="0"></label>
-          <label>Road tax (RM)<input id="motor-roadtax" type="number" min="0" step=".01" value="0"></label>
+          <label>Premium asas (RM)<input id="motor-insurance" type="number" min=".01" step=".01" inputmode="decimal" placeholder="Harga daripada insurer"></label><label>NCD motosikal (%)<select id="motor-ncd"><option>0</option><option>15</option><option>20</option><option>25</option></select></label>
+          <label>Kapasiti enjin (cc)<input id="motor-cc" type="number" min="1" step="1" inputmode="numeric" placeholder="Semak geran"></label><label>Wilayah pendaftaran<select id="motor-region"><option value="peninsula">Semenanjung</option><option value="east">Sabah / Sarawak</option><option value="langkawi">Langkawi / Pangkor</option><option value="labuan">Labuan</option></select></label>
           <label>Caj lain (RM)<input id="motor-fee" type="number" min="0" step=".01" value="0"></label>
         </div>
       </section>
@@ -73,7 +73,7 @@
           <label>Deposit (RM)<input id="deposit" type="number" min="0" step=".01" inputmode="decimal" value="0"></label><label>Cara deposit<select id="deposit-mode"><option value="auto">10% daripada OTR</option><option value="manual">Jumlah sendiri</option></select></label>
           <label>Tempoh loan<select id="years"><option value="5">5 tahun</option><option value="7">7 tahun</option><option value="9" selected>9 tahun</option></select></label>
         </div>
-        <p class="muted">Anggaran guna kadar rata 2.3% setahun. Ansuran sebenar ikut kaedah dan tawaran bank.</p>
+        <p class="muted" id="rate-description">Anggaran guna kadar rata 2.3% setahun. Ansuran sebenar ikut kaedah dan tawaran bank.</p>
       </section>
     </div>
     <section class="panel summary" id="quotation-summary" aria-labelledby="summary-title">
@@ -95,6 +95,7 @@
         <div><dt>Jumlah loan selepas deposit</dt><dd id="loan-principal"></dd></div>
       </dl>
       <div class="total monthly">ANGGARAN BAYARAN BULANAN <output id="monthly" aria-live="polite"></output></div>
+      <p id="motor-incomplete" class="muted" role="status" hidden></p>
       <p id="quote-error" class="muted" role="status" hidden></p>
       <div class="summary-actions">
         <button id="open-image" class="image-action primary" type="button">Lihat ringkasan bergambar</button>
@@ -117,15 +118,19 @@
     <p id="share-hint" class="muted" role="status" hidden></p>
   </div>
 </dialog>
-<script src="assets/quotation-finance.js"></script>
+<script src="assets/quotation-finance.js?v=motor2"></script>
 <script>
 const finance = window.QuotationFinance;
 const motorQuote = new URLSearchParams(location.search).get('jenis') === 'motor';
+const annualRate = motorQuote ? finance.motorRate : finance.rate;
+const rateLabel = (annualRate * 100).toFixed(motorQuote ? 0 : 1) + '%';
 if (motorQuote) {
   document.getElementById('quote-heading').textContent = 'Quotation motosikal anda';
   document.querySelectorAll('[data-car-only]').forEach(element => { element.hidden = true; });
   document.getElementById('motor-costs').hidden = false;
   document.getElementById('fee-label').textContent = 'Caj lain';
+  document.querySelector('#deposit-mode option[value="auto"]').textContent = '20% daripada OTR';
+  document.getElementById('rate-description').textContent = 'Kadar rata 7% setahun. Deposit minimum 20% daripada OTR. Tempoh sebenar ikut tawaran pembiaya.';
 }
 let quote = {stock: '', name: 'Kalkulator quotation', body: 0, mpv: false};
 let stock = [];
@@ -167,24 +172,32 @@ function update() {
   const body = quote.body - discount;
   const addOns = sum(added);
   const premium = centsFrom('premium');
-  const ncd = Number(byId('ncd').value);
+  const ncd = Number(byId(motorQuote ? 'motor-ncd' : 'ncd').value);
   const ncdDiscount = Math.round(premium * ncd / 100);
-  const insurance = motorQuote ? centsFrom('motor-insurance') : finance.insuranceCost(premium, ncd);
-  const cc = byId('cc').valueAsNumber;
-  const roadtax = motorQuote ? centsFrom('motor-roadtax') : finance.annualRoadTax(cc, byId('region').value, byId('vehicle-type').value);
+  const motorPremium = centsFrom('motor-insurance');
+  const cc = byId(motorQuote ? 'motor-cc' : 'cc').valueAsNumber;
+  const hasInsurance = !motorQuote || motorPremium > 0;
+  const hasRoadTax = !motorQuote || Number.isInteger(cc) && cc > 0;
+  const insurance = motorQuote ? (hasInsurance ? finance.motorInsuranceCost(motorPremium, ncd) : 0) : finance.insuranceCost(premium, ncd);
+  const roadtax = motorQuote ? (hasRoadTax ? finance.motorRoadTax(cc, byId('motor-region').value) : 0) : finance.annualRoadTax(cc, byId('region').value, byId('vehicle-type').value);
+  const omittedCosts = [!hasInsurance && 'insurans', !hasRoadTax && 'road tax'].filter(Boolean);
+  byId('motor-incomplete').hidden = !omittedCosts.length;
+  byId('motor-incomplete').textContent = 'Anggaran semasa belum termasuk ' + omittedCosts.join(' dan ') + '.';
   const fee = motorQuote ? centsFrom('motor-fee') : finance.fee;
   const markup = centsFrom('loan');
   const total = body + addOns + insurance + roadtax + fee + markup;
   const automaticDeposit = byId('deposit-mode').value === 'auto';
-  const deposit = automaticDeposit ? Math.round(total * .1) : centsFrom('deposit');
+  const minimumDeposit = motorQuote ? Math.ceil(total * 20 / 100) : 0;
+  const deposit = automaticDeposit ? (motorQuote ? minimumDeposit : Math.round(total * .1)) : centsFrom('deposit');
+  byId('deposit').min = Number.isFinite(minimumDeposit) ? (minimumDeposit / 100).toFixed(2) : '0';
   byId('deposit').readOnly = automaticDeposit;
   if (automaticDeposit) byId('deposit').value = Number.isFinite(deposit) ? (deposit / 100).toFixed(2) : '';
   const principal = Math.max(0, total - deposit);
   const years = Number(byId('years').value);
-  const monthly = finance.monthly(principal, years);
-  const costFields = motorQuote ? ['motor-insurance', 'motor-roadtax', 'motor-fee'] : ['premium', 'cc'];
+  const monthly = finance.monthly(principal, years, annualRate);
+  const costFields = motorQuote ? ['motor-insurance', 'motor-cc', 'motor-fee'] : ['premium', 'cc'];
   const valid = [...costFields, 'deposit', 'loan'].every(id => byId(id).validity.valid) && Number.isSafeInteger(total) && quote.body > 0 && body >= 0;
-  const financingValid = valid && deposit <= total;
+  const financingValid = valid && deposit >= minimumDeposit && deposit <= total;
   const figures = {
     'body-original': quote.body, 'body-net': body, 'extra-total': addOns,
     'loan-total': markup, 'insurance-total': insurance, 'roadtax-total': roadtax, 'fee-total': fee,
@@ -192,18 +205,18 @@ function update() {
   };
   for (const [id, amount] of Object.entries(figures)) {
     const canShow = id === 'monthly' || id === 'loan-principal' ? financingValid : valid;
-    byId(id).textContent = canShow ? format(amount) + (id === 'monthly' ? ' / bulan' : '') : '—';
+    byId(id).textContent = canShow && (id !== 'insurance-total' || hasInsurance) && (id !== 'roadtax-total' || hasRoadTax) ? format(amount) + (id === 'monthly' ? ' / bulan' : '') : '—';
   }
   byId('discount').textContent = discount ? '−' + format(discount) : format(0);
   byId('ncd-discount').textContent = valid ? ncd + '% · −' + format(ncdDiscount) : '—';
   const error = byId('quote-error');
   error.hidden = financingValid;
-  error.textContent = valid ? 'Deposit mesti sama atau kurang daripada jumlah OTR.' : motorQuote ? 'Semak harga dan kos motosikal yang dimasukkan.' : 'Semak premium, cc dan amaun yang dimasukkan.';
+  error.textContent = motorQuote && deposit < minimumDeposit ? 'Deposit minimum ialah ' + format(minimumDeposit) + ' (20% daripada OTR).' : valid ? 'Deposit mesti sama atau kurang daripada jumlah OTR.' : motorQuote ? 'Semak harga dan kos motosikal yang dimasukkan.' : 'Semak premium, cc dan amaun yang dimasukkan.';
   byId('summary-title').closest('section').setAttribute('aria-invalid', String(!financingValid));
   byId('open-image').disabled = !financingValid;
   imageQuote = financingValid ? {
     removed, added, discount, body, addOns, ncd, insurance, cc, roadtax, fee, markup,
-    total, deposit, principal, years, monthly,
+    total, deposit, principal, years, monthly, rateLabel, hasInsurance, hasRoadTax, omittedCosts,
   } : undefined;
   if (!financingValid) {
     byId('send').removeAttribute('href');
@@ -218,14 +231,14 @@ function update() {
       'Harga body selepas potongan: ' + format(body),
       'Aksesori tambahan: ' + format(addOns),
     ] : []),
-    'Insurans: ' + format(insurance),
-    'Road tax: ' + format(roadtax),
+    'Insurans: ' + (hasInsurance ? format(insurance) : 'Belum dimasukkan'),
+    'Road tax: ' + (hasRoadTax ? format(roadtax) : 'Belum dimasukkan'),
     (motorQuote ? 'Caj lain: ' : 'Caj tetap: ') + format(fee),
     'Markup loan: ' + format(markup),
     'Total On The Road: ' + format(total),
     'Deposit: ' + format(deposit),
     'Jumlah loan: ' + format(principal),
-    'Anggaran 2.3% rata · ' + years + ' tahun: ' + format(monthly) + ' / bulan',
+    'Anggaran ' + rateLabel + ' rata · ' + years + ' tahun: ' + format(monthly) + ' / bulan',
   ].join('\n');
   byId('send').href = 'https://wa.me/60183496909?text=' + encodeURIComponent(message);
 }
@@ -256,6 +269,12 @@ function useUnit(stockNumber, writeUrl = true) {
   }
   byId('premium').value = quote.body ? (finance.indicativePremium(quote.body) / 100).toFixed(2) : '';
   byId('cc').value = unit?.cc ?? '';
+  if (motorQuote) {
+    byId('motor-cc').value = finance.motorCapacity(unit) ?? '';
+    byId('motor-insurance').value = '';
+    byId('motor-ncd').value = '0';
+    byId('motor-fee').value = '0';
+  }
   byId('vehicle-type').value = unit?.roadClass ?? 'saloon';
   byId('ncd').value = '55';
   byId('years').value = '9';
@@ -315,6 +334,6 @@ fetch(motorQuote ? '/motor-recon/' : 'stock.json', {cache: 'no-cache'}).then(asy
 });
 useUnit('', false);
 </script>
-<script src="assets/quotation-image.js?v=motor1"></script>
+<script src="assets/quotation-image.js?v=motor2"></script>
 </body>
 </html>
