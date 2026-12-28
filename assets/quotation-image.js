@@ -37,7 +37,8 @@
       ['Markup loan', format(data.markup)],
     ];
     const width = 880;
-    const height = 1320 + selection.length * 37 + (selection.length ? 55 : 0);
+    const termNoticeHeight = data.motorTermNotice ? 29 : 0;
+    const height = 1320 + selection.length * 37 + (selection.length ? 55 : 0) + termNoticeHeight;
     const canvas = Object.assign(document.createElement('canvas'), {width, height});
     const pen = canvas.getContext('2d');
     const navy = '#102958';
@@ -117,7 +118,8 @@
     drawRow(['Jumlah loan selepas deposit', format(data.principal)], y + 72);
     label('Anggaran bulanan · ' + data.rateLabel + ' rata · ' + data.years + ' tahun', 70, y + 115, 22, navy, 720);
     label(format(data.monthly) + ' / bulan', 70, y + 165, 38, blue, 850, 'left', 740);
-    label(data.omittedCosts?.length ? 'Anggaran belum termasuk ' + data.omittedCosts.join(' dan ') + '.' : 'Anggaran tertakluk kepada pengesahan SA dan tawaran bank.', 50, height - 128, 20, '#445a7c', 500, 'left', 780);
+    label(data.omittedCosts?.length ? 'Anggaran belum termasuk ' + data.omittedCosts.join(' dan ') + '.' : 'Anggaran tertakluk kepada pengesahan SA dan tawaran bank.', 50, height - 128 - termNoticeHeight, 20, '#445a7c', 500, 'left', 780);
+    if (data.motorTermNotice) label(data.motorTermNotice, 50, height - 128, 20, '#445a7c', 500, 'left', 780);
     box(42, height - 102, 796, 65, 14, blue);
     label('WhatsApp 018-349 6909', 63, height - 61, 23, yellow, 820);
     label('maddayatrecond.com', 818, height - 61, 23, '#fff', 700, 'right');

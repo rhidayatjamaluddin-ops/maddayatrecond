@@ -9,8 +9,8 @@
   <link rel="stylesheet" href="/assets/motor-recon.css">
   <meta name="ga4-measurement-id" content="G-MBMNR46T16">
   <script src="/assets/analytics.js" defer></script>
-  <script src="/assets/quotation-finance.js?v=motor2"></script>
-  <script src="/assets/unit-story.js?v=motor1" defer></script>
+  <script src="/assets/quotation-finance.js?v=motor3"></script>
+  <script src="/assets/unit-story.js?v=motor2" defer></script>
 <link rel="stylesheet" href="/assets/catalog-base.css">
 <link rel="stylesheet" href="/assets/home.css">
 <link rel="stylesheet" href="/assets/catalog-search.css">
@@ -123,11 +123,14 @@ const money = value => 'RM ' + value.toLocaleString('en-MY');
 const price = bike => bike.p == null ? 'Harga atas pertanyaan' : money(bike.p);
 const mileage = bike => bike.f.match(/([\d,]+)\s*KM\b/i)?.[1];
 const grade = bike => bike.f.match(/\bGRADE\s*:?\s*([\d.]+[A-Z]?)/i)?.[1];
+const motorFinance = QuotationFinance;
+const motorEstimateNote = '7% rata, deposit 20% harga body. Kos OTR tidak termasuk. Tertakluk pada unit dan kelulusan pembiaya.';
 function estimate(bike) {
-  if (bike.p == null) return 'ANGGARAN BULANAN · Semak dengan SA';
-  const amount = QuotationFinance.monthly(bike.p * 80, 9, QuotationFinance.motorRate);
-  return 'ANGGARAN BULANAN · ' + money(Math.round(amount / 100)) + ' / bulan · harga body sahaja';
+  if (bike.p == null) return 'Semak ansuran dengan SA';
+  const amount = motorFinance.monthly(Math.round(bike.p * 100 * (1 - motorFinance.motorDepositRate)), motorFinance.motorMaxYears, motorFinance.motorRate);
+  return 'Anggaran ' + motorFinance.motorMaxYears + ' tahun · ' + money(Math.round(amount / 100)) + ' / bulan';
 }
+const displayEstimate = bike => estimate(bike) + (bike.p == null ? '' : ' · ' + motorEstimateNote);
 function quoteLink(bike) {
   return '/quotation.html?' + new URLSearchParams({jenis: 'motor', stok: bike.s});
 }
@@ -215,7 +218,7 @@ function openBike(bike) {
   el('dd').textContent = 'Stok ' + bike.s;
   el('unit-incoming').hidden = bike.status !== 'Incoming';
   el('unit-price-value').textContent = price(bike);
-  el('unit-monthly').textContent = estimate(bike);
+  el('unit-monthly').textContent = displayEstimate(bike);
   el('carSpecs').textContent = [bike.c, bike.f].filter(Boolean).join(' · ');
   el('unit-status').textContent = [bike.status, bike.note, bike.priceNote, 'Status dan harga tertakluk kepada pengesahan.'].filter(Boolean).join(' · ');
   const details = [['Tahun', bike.y], ['Perbatuan', mileage(bike) && Number(mileage(bike).replaceAll(',', '')).toLocaleString('en-MY') + ' km'], ['Gred', grade(bike)]];
@@ -258,7 +261,7 @@ function openBike(bike) {
     feedback.hidden = false;
     feedback.textContent = 'Menjana gambar Story…';
     try {
-      await window.downloadUnitStory({...bike, st: bike.status, km: Number(mileage(bike)?.replaceAll(',', '')) || null, g: grade(bike), monthlyLabel: estimate(bike)}, current);
+      await window.downloadUnitStory({...bike, st: bike.status, km: Number(mileage(bike)?.replaceAll(',', '')) || null, g: grade(bike), monthlyLabel: estimate(bike), monthlyNote: bike.p == null ? '' : motorEstimateNote}, current);
       feedback.textContent = 'Gambar Story dah dijana.';
     } catch { feedback.textContent = 'Gambar belum dapat dijana. Cuba gambar lain.'; }
     finally { story.disabled = false; }
@@ -289,7 +292,7 @@ function card(bike) {
   get('h3').textContent = bike.m;
   get('.muted').textContent = [bike.s, bike.y, bike.c].filter(Boolean).join(' · ');
   get('.stockprice').textContent = price(bike);
-  get('.catalog-monthly').textContent = estimate(bike);
+  get('.catalog-monthly').textContent = displayEstimate(bike);
   const km = mileage(bike);
   const rating = grade(bike);
   const specs = get('.stockspecs');
