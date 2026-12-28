@@ -3,6 +3,7 @@ const fee = 300000;
 const rate = .023;
 const motorRate = .07;
 const motorDepositRate = .2;
+const motorMaxYears = 7;
 const insuranceMarkup = 45000;
 
 // JPJ LKM, in cents. Rows contain upper cc, base cents and cents per extra cc.
@@ -58,5 +59,5 @@ function estimate(unit) {
     annualRoadTax(unit.cc, 'peninsula', unit.roadClass) + fee;
   return monthly(total - Math.round(total * .1), 9);
 }
-return {fee, rate, motorRate, motorDepositRate, motorRoadTax, motorInsuranceCost, motorCapacity, indicativePremium, insuranceCost, monthly, annualRoadTax, estimate};
+return {fee, rate, motorRate, motorDepositRate, motorMaxYears, motorRoadTax, motorInsuranceCost, motorCapacity, indicativePremium, insuranceCost, monthly, annualRoadTax, estimate};
 })();

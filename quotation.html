@@ -118,19 +118,24 @@
     <p id="share-hint" class="muted" role="status" hidden></p>
   </div>
 </dialog>
-<script src="assets/quotation-finance.js?v=motor2"></script>
+<script src="assets/quotation-finance.js?v=motor3"></script>
 <script>
 const finance = window.QuotationFinance;
 const motorQuote = new URLSearchParams(location.search).get('jenis') === 'motor';
 const annualRate = motorQuote ? finance.motorRate : finance.rate;
 const rateLabel = (annualRate * 100).toFixed(motorQuote ? 0 : 1) + '%';
+const motorTermNotice = 'Tempoh dan ansuran sebenar tertakluk pada unit dan kelulusan pembiaya.';
+const motorTerms = [5, finance.motorMaxYears];
 if (motorQuote) {
   document.getElementById('quote-heading').textContent = 'Quotation motosikal anda';
   document.querySelectorAll('[data-car-only]').forEach(element => { element.hidden = true; });
   document.getElementById('motor-costs').hidden = false;
   document.getElementById('fee-label').textContent = 'Caj lain';
   document.querySelector('#deposit-mode option[value="auto"]').textContent = '20% daripada OTR';
-  document.getElementById('rate-description').textContent = 'Kadar rata 7% setahun. Deposit minimum 20% daripada OTR. Tempoh sebenar ikut tawaran pembiaya.';
+  document.getElementById('rate-description').textContent = 'Kadar rata 7% setahun. Deposit minimum 20% daripada OTR. Simulasi maksimum ' + finance.motorMaxYears + ' tahun. ' + motorTermNotice;
+  const yearsField = document.getElementById('years');
+  yearsField.replaceChildren(...motorTerms.map(years => new Option(years + ' tahun', String(years))));
+  yearsField.value = String(finance.motorMaxYears);
 }
 let quote = {stock: '', name: 'Kalkulator quotation', body: 0, mpv: false};
 let stock = [];
@@ -193,7 +198,12 @@ function update() {
   byId('deposit').readOnly = automaticDeposit;
   if (automaticDeposit) byId('deposit').value = Number.isFinite(deposit) ? (deposit / 100).toFixed(2) : '';
   const principal = Math.max(0, total - deposit);
-  const years = Number(byId('years').value);
+  const yearsField = byId('years');
+  let years = Number(yearsField.value);
+  if (motorQuote && !motorTerms.includes(years)) {
+    years = finance.motorMaxYears;
+    yearsField.value = String(years);
+  }
   const monthly = finance.monthly(principal, years, annualRate);
   const costFields = motorQuote ? ['motor-insurance', 'motor-cc', 'motor-fee'] : ['premium', 'cc'];
   const valid = [...costFields, 'deposit', 'loan'].every(id => byId(id).validity.valid) && Number.isSafeInteger(total) && quote.body > 0 && body >= 0;
@@ -217,6 +227,7 @@ function update() {
   imageQuote = financingValid ? {
     removed, added, discount, body, addOns, ncd, insurance, cc, roadtax, fee, markup,
     total, deposit, principal, years, monthly, rateLabel, hasInsurance, hasRoadTax, omittedCosts,
+    motorTermNotice: motorQuote ? motorTermNotice : '',
   } : undefined;
   if (!financingValid) {
     byId('send').removeAttribute('href');
@@ -239,6 +250,7 @@ function update() {
     'Deposit: ' + format(deposit),
     'Jumlah loan: ' + format(principal),
     'Anggaran ' + rateLabel + ' rata · ' + years + ' tahun: ' + format(monthly) + ' / bulan',
+    ...(motorQuote ? [motorTermNotice] : []),
   ].join('\n');
   byId('send').href = 'https://wa.me/60183496909?text=' + encodeURIComponent(message);
 }
@@ -277,7 +289,7 @@ function useUnit(stockNumber, writeUrl = true) {
   }
   byId('vehicle-type').value = unit?.roadClass ?? 'saloon';
   byId('ncd').value = '55';
-  byId('years').value = '9';
+  byId('years').value = motorQuote ? String(finance.motorMaxYears) : '9';
   byId('deposit-mode').value = 'auto';
   if (writeUrl) {
     const url = new URL(location.href);
@@ -334,6 +346,6 @@ fetch(motorQuote ? '/motor-recon/' : 'stock.json', {cache: 'no-cache'}).then(asy
 });
 useUnit('', false);
 </script>
-<script src="assets/quotation-image.js?v=motor2"></script>
+<script src="assets/quotation-image.js?v=motor3"></script>
 </body>
 </html>

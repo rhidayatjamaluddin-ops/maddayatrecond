@@ -54,8 +54,9 @@ function makeStory(unit, logo, photo) {
   box(566, 1058, 420, 101, yellow, 19, blue);
   label('Harga jualan', 590, 1095, 27, navy);
   label(unit.p == null ? 'Atas pertanyaan' : 'RM ' + format.format(unit.p), 590, 1140, 42, navy, 850, 370);
-  const monthly = unit.p == null ? NaN : window.QuotationFinance?.estimate(unit);
+  const monthly = unit.p == null || unit.monthlyLabel ? NaN : window.QuotationFinance?.estimate(unit);
   label(unit.monthlyLabel || ('ANGGARAN BULANAN · ' + (Number.isFinite(monthly) ? 'RM ' + format.format(monthly / 100) + ' / bulan' : 'Semak dengan SA')), 78, 1230, 31, blue, 800);
+  if (unit.monthlyNote) label(unit.monthlyNote, 78, 1257, 20, blue, 650);
   const specs = [
     ['Tahun', unit.y || '—'],
     ['Perbatuan', unit.km == null ? '—' : format.format(unit.km) + ' km'],
